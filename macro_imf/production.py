@@ -50,10 +50,29 @@ def normalize(raw, flow, dims, retrieved):
 class Store:
     def __init__(self):
         from google.cloud import bigquery as b
-        self.b=b; self.client=b.Client(project=os.environ['GCP_PROJECT_ID'],location=os.environ.get('BIGQUERY_LOCATION') or 'US'); self.prefix=self.client.project+'.macro_imf'; d=b.Dataset(self.prefix); d.location=self.client.location; self.client.create_dataset(d,exists_ok=True)
+        self.b=b
+        self.client=b.Client(project=os.environ['GCP_PROJECT_ID'],location=os.environ.get('BIGQUERY_LOCATION') or 'US')
+        dataset=os.environ.get('BIGQUERY_DATASET') or 'fundamental_us'
+        if not re.fullmatch(r'[A-Za-z0-9_]+',dataset): raise ValueError('Invalid existing dataset ID')
+        self.prefix=self.client.project+'.'+dataset
+        self.client.get_dataset(self.prefix)
+        schema=[b.SchemaField('id','STRING',mode='REQUIRED'),b.SchemaField('payload','STRING'),b.SchemaField('retrieved','TIMESTAMP')]
+        for table in ('agencies','dataflows','data_structures','metadata','series','observations','dataset_coverage','collection_checkpoint','ingestion_log'):
+            self.client.create_table(b.Table(self.prefix+'.imf_'+table,schema=schema),exists_ok=True)
+        self.publish_views()
+    def publish_views(self):
+        source=self.prefix+'.imf_observations'
+        views={
+            'imf_v_observations': f"SELECT id AS revision_id, JSON_VALUE(payload,'$.observation_id') AS observation_id, JSON_VALUE(payload,'$.series_id') AS series_id, JSON_VALUE(payload,'$.agency') AS agency, JSON_VALUE(payload,'$.dataset') AS dataset, JSON_VALUE(payload,'$.version') AS version, JSON_VALUE(payload,'$.country') AS country, JSON_VALUE(payload,'$.frequency') AS frequency, JSON_VALUE(payload,'$.period') AS period, SAFE_CAST(JSON_VALUE(payload,'$.value') AS BIGNUMERIC) AS value, JSON_VALUE(payload,'$.value') AS raw_value, JSON_QUERY(payload,'$.dimensions') AS dimensions, JSON_QUERY(payload,'$.source') AS source, retrieved FROM `{source}`",
+            'imf_v_latest_observations': f"SELECT * FROM `{self.prefix}.imf_v_observations` QUALIFY ROW_NUMBER() OVER(PARTITION BY observation_id ORDER BY retrieved DESC, revision_id DESC)=1",
+            'imf_v_dataflows': f"SELECT JSON_VALUE(payload,'$.agency') AS agency, JSON_VALUE(payload,'$.flow_id') AS dataset, JSON_VALUE(payload,'$.version') AS version, payload, retrieved FROM `{self.prefix}.imf_dataflows`",
+            'imf_v_coverage': f"SELECT JSON_VALUE(payload,'$.flow') AS flow, SAFE_CAST(JSON_VALUE(payload,'$.observations') AS INT64) AS observations, SAFE_CAST(JSON_VALUE(payload,'$.series') AS INT64) AS series, JSON_VALUE(payload,'$.first') AS first_period, JSON_VALUE(payload,'$.last') AS last_period, JSON_VALUE(payload,'$.status') AS status, retrieved FROM `{self.prefix}.imf_dataset_coverage`"
+        }
+        for name,query in views.items():
+            self.client.query(f'CREATE OR REPLACE VIEW `{self.prefix}.{name}` AS {query}').result()
     def put(self, table, rows):
         if not rows:return
-        b=self.b; target=self.prefix+'.'+table
+        b=self.b; target=self.prefix+'.imf_'+table
         schema=[b.SchemaField('id','STRING',mode='REQUIRED'),b.SchemaField('payload','STRING'),b.SchemaField('retrieved','TIMESTAMP')]
         self.client.create_table(b.Table(target,schema=schema),exists_ok=True)
         import uuid
@@ -65,7 +84,7 @@ class Store:
         finally:self.client.delete_table(stage,not_found_ok=True)
     def done(self):
         from google.api_core.exceptions import NotFound
-        try:return {r.id for r in self.client.query(f'SELECT id FROM `{self.prefix}.collection_checkpoint`',job_config=self.b.QueryJobConfig(maximum_bytes_billed=2*1024**3)).result()}
+        try:return {r.id for r in self.client.query(f'SELECT id FROM `{self.prefix}.imf_collection_checkpoint`',job_config=self.b.QueryJobConfig(maximum_bytes_billed=2*1024**3)).result()}
         except NotFound:return set()
 
 def run(args):

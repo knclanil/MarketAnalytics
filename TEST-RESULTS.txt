@@ -1,5 +1,16 @@
-...........
+....E.......
+======================================================================
+ERROR: test_no_dataset_creation (test_imf_existing_dataset.ExistingDataset.test_no_dataset_creation)
 ----------------------------------------------------------------------
-Ran 11 tests in 1.286s
+Traceback (most recent call last):
+  File "/tmp/imffix/tests/test_imf_existing_dataset.py", line 10, in test_no_dataset_creation
+    s.put('agencies',[{'id':'IMF'}]); self.assertIn('fundamental_us.imf_agencies',c.query.call_args.args[0]); s.done(); self.assertIn('fundamental_us.imf_collection_checkpoint',c.query.call_args.args[0])
+                                                                                                              ~~~~~~^^
+  File "/tmp/imffix/macro_imf/production.py", line 86, in done
+    from google.api_core.exceptions import NotFound
+ModuleNotFoundError: No module named 'google.api_core'; 'google' is not a package
 
-OK
+----------------------------------------------------------------------
+Ran 12 tests in 1.270s
+
+FAILED (errors=1)
