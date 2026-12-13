@@ -1,0 +1,17 @@
+test_bad_csv (test_imf_discovery.DiscoveryTests.test_bad_csv) ... ok
+test_catalog (test_imf_discovery.DiscoveryTests.test_catalog) ... ok
+test_csv (test_imf_discovery.DiscoveryTests.test_csv) ... ok
+test_metadata (test_imf_discovery.DiscoveryTests.test_metadata) ... ok
+test_no_dataset_creation (test_imf_existing_dataset.ExistingDataset.test_no_dataset_creation) ... ok
+test_catalogue (test_imf_production.Production.test_catalogue) ... ok
+test_dimensions (test_imf_production.Production.test_dimensions) ... ok
+test_duplicate (test_imf_production.Production.test_duplicate) ... ok
+test_idempotence (test_imf_production.Production.test_idempotence) ... ok
+test_observations (test_imf_production.Production.test_observations) ... ok
+test_revision (test_imf_production.Production.test_revision) ... ok
+test_wrong_version (test_imf_production.Production.test_wrong_version) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.148s
+
+OK
