@@ -1,25 +1,65 @@
-name: IMF | Catalogue and connectivity pilot
+name: IMF | Catalogue, backfill and refresh
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [catalogue, backfill, refresh]
+        default: catalogue
+      dataset:
+        description: Optional exact dataset ID
+        type: string
+      start:
+        description: Optional start period
+        type: string
+      end:
+        description: Optional end period
+        type: string
+      limit:
+        description: Maximum dataflows per run
+        default: '10'
+        type: string
+  schedule:
+    - cron: '43 8 * * *'
 permissions:
   contents: read
+  id-token: write
 concurrency:
-  group: imf-discovery
+  group: imf-production
   cancel-in-progress: false
 jobs:
-  discovery:
+  collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 180
+    env:
+      GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+      BIGQUERY_LOCATION: ${{ secrets.BIGQUERY_LOCATION }}
+      MODE: ${{ inputs.mode || 'refresh' }}
+      DATASET: ${{ inputs.dataset }}
+      START: ${{ inputs.start }}
+      END: ${{ inputs.end }}
+      LIMIT: ${{ inputs.limit || '10' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -p test_imf_discovery.py
-      - run: python -m macro_imf.discovery
+      - run: pip install -r requirements-bigquery.txt
+      - run: python -m unittest discover -s tests -p 'test_imf*.py'
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+      - shell: bash
+        run: |
+          args=(--mode "$MODE" --limit "$LIMIT" --cloud)
+          if [[ "$MODE" != catalogue || -n "$DATASET" ]]; then args+=(--dataset "${DATASET:-CPI}"); fi
+          [[ -z "$START" ]] || args+=(--start "$START")
+          [[ -z "$END" ]] || args+=(--end "$END")
+          python -m macro_imf.production "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: imf-discovery-${{ github.run_id }}
-          path: imf-discovery/
-          retention-days: 30
+          name: imf-production-${{ github.run_id }}
+          path: imf-production/
