@@ -636,3 +636,23 @@ Simple return = price(t)/price(t−1) − 1. Positive finite prices only; identi
 Weekly/monthly expected count = round(daily count × 52 or 12 / 252). Minimum valid pairs = max(20, ceiling(90% × expected count)); snapshot metrics also require valid returns for both instruments at the final shared endpoint. Constant series have undefined correlation. Short weekly/monthly windows can therefore be unavailable by design. Inspect effective endpoint, observation count and coverage before interpreting. Missing data is not zero correlation.
 
 Published price bases and currencies may differ; no FX conversion or international close-time adjustment. Global holiday differences can reduce coverage. Existing stale USA prices and unmapped securities limit results. No predictive validation, partial correlation, clustering, correlation network, lead-lag, YTD or regime model in V1. Code: rotation/correlation.py; frontend/correlation.py. All examples are hypothetical.
+
+## 26 · IMF World Economic Outlook
+
+### What are we doing?
+Compare growth, inflation, economic size and balances.
+
+### How does it work?
+Retrieve five IMF series and calculate adjacent-year rate changes
+
+### Why does it matter?
+Identify divergence and macroeconomic regime transitions
+
+### How to read the result
+Select years and economies; inspect missing values and retrieval status
+
+**Keep in mind:** Release vintage and forecast revisions are not verified; scenarios are not IMF forecasts.
+
+### Detailed methodology
+
+Open Macro Outlook. The five annual indicators come from IMF DataMapper (https://www.imf.org/external/datamapper/api/v1/). Real GDP growth and headline inflation are annual percentage changes; nominal GDP is current USD billions; current account and government net lending are percentages of GDP. Tables show N/A for unavailable observations, not zero. Growth and inflation charts compare annual rates, not price levels. Regime table subtracts the previous calendar year's rate in percentage points; changes smaller than 0.1 percentage point are neutral. Rising growth/falling inflation = Goldilocks; both rising = Reflation; falling growth/rising inflation = Stagflationary; both falling = Disinflationary slowdown. These are analyst classifications, not IMF designations. Forecast-implied regimes are not observed outcomes. Risk matrix is illustrative, with no calibrated likelihoods. DataMapper retrieval time is not a WEO release date; prior-vintage revisions and point-in-time backtests are not supported by this workspace. Fiscal balance alone cannot establish debt sustainability. World current account may reflect statistical discrepancies. India reporting periods follow IMF conventions. No causal market or holding exposure is inferred. Source retrieval is cached for six hours; errors are displayed. CSV retains raw source units.
