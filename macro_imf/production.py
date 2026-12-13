@@ -82,6 +82,15 @@ class Store:
             self.client.load_table_from_json(data,stage,job_config=b.LoadJobConfig(schema=schema)).result()
             self.client.query(f'MERGE `{target}` T USING `{stage}` S ON T.id=S.id WHEN NOT MATCHED THEN INSERT (id,payload,retrieved) VALUES(S.id,S.payload,S.retrieved)',job_config=b.QueryJobConfig(maximum_bytes_billed=2*1024**3)).result()
         finally:self.client.delete_table(stage,not_found_ok=True)
+    def reconcile(self, table, ids):
+        """Verify each expected identity exists exactly once, in bounded batches."""
+        if table not in ('observations','series','metadata'): raise ValueError('Unsupported reconciliation table')
+        ids=sorted(set(ids))
+        for offset in range(0,len(ids),5000):
+            batch=ids[offset:offset+5000]
+            config=self.b.QueryJobConfig(maximum_bytes_billed=2*1024**3,query_parameters=[self.b.ArrayQueryParameter('ids','STRING',batch)])
+            rows=self.client.query(f'SELECT id, COUNT(*) AS n FROM `{self.prefix}.imf_{table}` WHERE id IN UNNEST(@ids) GROUP BY id',job_config=config).result()
+            if {r.id:r.n for r in rows}!={i:1 for i in batch}: raise RuntimeError('BigQuery identity reconciliation failed')
     def done(self):
         from google.api_core.exceptions import NotFound
         try:return {r.id for r in self.client.query(f'SELECT id FROM `{self.prefix}.imf_collection_checkpoint`',job_config=self.b.QueryJobConfig(maximum_bytes_billed=2*1024**3)).result()}

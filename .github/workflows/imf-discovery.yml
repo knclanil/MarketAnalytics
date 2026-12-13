@@ -35,7 +35,7 @@ jobs:
       GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
       BIGQUERY_DATASET: ${{ secrets.BIGQUERY_DATASET || vars.BIGQUERY_DATASET }}
       BIGQUERY_LOCATION: ${{ secrets.BIGQUERY_LOCATION }}
-      MODE: ${{ inputs.mode || 'refresh' }}
+      MODE: ${{ inputs.mode || 'catalogue' }}
       DATASET: ${{ inputs.dataset }}
       START: ${{ inputs.start }}
       END: ${{ inputs.end }}
@@ -54,6 +54,10 @@ jobs:
           project_id: ${{ secrets.GCP_PROJECT_ID }}
       - shell: bash
         run: |
+          if [[ "$MODE" == catalogue && -z "$DATASET" ]]; then
+            python -m macro_imf.automation --limit "$LIMIT"
+            exit $?
+          fi
           args=(--mode "$MODE" --limit "$LIMIT" --cloud)
           if [[ "$MODE" != catalogue || -n "$DATASET" ]]; then args+=(--dataset "${DATASET:-CPI}"); fi
           [[ -z "$START" ]] || args+=(--start "$START")

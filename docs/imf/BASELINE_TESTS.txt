@@ -1,0 +1,273 @@
+..............E..EE.....EE............EE......E...E.........E..EEE...................EE.E
+======================================================================
+ERROR: test_core (unittest.loader._FailedTest.test_core)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_core
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_core.py", line 4, in <module>
+    from src.collect import due
+  File "/tmp/marketv2/MarketAnalytics-main/src/collect.py", line 6, in <module>
+    from pymongo import MongoClient, ASCENDING
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_financial_accuracy_v4327 (unittest.loader._FailedTest.test_financial_accuracy_v4327)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_financial_accuracy_v4327
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_financial_accuracy_v4327.py", line 2, in <module>
+    from fundamentals.financial_repair import verified_equity_replacement, eps_gap_reviews
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/financial_repair.py", line 13, in <module>
+    from pymongo import MongoClient
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_financial_repair_v430 (unittest.loader._FailedTest.test_financial_repair_v430)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_financial_repair_v430
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_financial_repair_v430.py", line 2, in <module>
+    from fundamentals.financial_repair import plan,check_candidate_balance,safe_update
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/financial_repair.py", line 13, in <module>
+    from pymongo import MongoClient
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_full_collection_v43218 (unittest.loader._FailedTest.test_full_collection_v43218)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_full_collection_v43218
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_full_collection_v43218.py", line 5, in <module>
+    from fundamentals.automated_universe import collection_plan, set_action_outputs
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/automated_universe.py", line 13, in <module>
+    from pymongo import MongoClient
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_identity_audit_v4325 (unittest.loader._FailedTest.test_identity_audit_v4325)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_identity_audit_v4325
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_identity_audit_v4325.py", line 2, in <module>
+    from fundamentals.quality_audit import identity, generate
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/quality_audit.py", line 13, in <module>
+    from pymongo import MongoClient
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_largecap (unittest.loader._FailedTest.test_largecap)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_largecap
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_largecap.py", line 4, in <module>
+    from fundamentals.collect import aware,due
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/collect.py", line 7, in <module>
+    from pymongo import MongoClient,UpdateOne,ReplaceOne,ASCENDING
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_migration_indexes (unittest.loader._FailedTest.test_migration_indexes)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_migration_indexes
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_migration_indexes.py", line 4, in <module>
+    from fundamentals.migrate import migrate_collection
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/migrate.py", line 7, in <module>
+    from pymongo import ASCENDING
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_partial_history_v4184 (unittest.loader._FailedTest.test_partial_history_v4184)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_partial_history_v4184
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_partial_history_v4184.py", line 5, in <module>
+    from fundamentals.collect import classify_periods
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/collect.py", line 7, in <module>
+    from pymongo import MongoClient,UpdateOne,ReplaceOne,ASCENDING
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_pipeline (unittest.loader._FailedTest.test_pipeline)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_pipeline
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_pipeline.py", line 1, in <module>
+    from src.pipeline import parse_statistics, parse_financials, symbol_slug, parse_exchange
+  File "/tmp/marketv2/MarketAnalytics-main/src/pipeline.py", line 17, in <module>
+    import duckdb
+ModuleNotFoundError: No module named 'duckdb'
+
+
+======================================================================
+ERROR: test_quality_audit (unittest.loader._FailedTest.test_quality_audit)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_quality_audit
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_quality_audit.py", line 6, in <module>
+    from fundamentals.quality_audit import analyze_company,generate,write_reports
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/quality_audit.py", line 13, in <module>
+    from pymongo import MongoClient
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_refresh (unittest.loader._FailedTest.test_refresh)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_refresh
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_refresh.py", line 4, in <module>
+    from fundamentals.collect import due
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/collect.py", line 7, in <module>
+    from pymongo import MongoClient,UpdateOne,ReplaceOne,ASCENDING
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_repair_v4326 (unittest.loader._FailedTest.test_repair_v4326)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_repair_v4326
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_repair_v4326.py", line 4, in <module>
+    from fundamentals.financial_repair import plan, repair_company
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/financial_repair.py", line 13, in <module>
+    from pymongo import MongoClient
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_repair_validation_v431 (unittest.loader._FailedTest.test_repair_validation_v431)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_repair_validation_v431
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_repair_validation_v431.py", line 2, in <module>
+    from fundamentals.repair_validation import validate
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/repair_validation.py", line 4, in <module>
+    from .quality_audit import reconcile
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/quality_audit.py", line 13, in <module>
+    from pymongo import MongoClient
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_v311 (unittest.loader._FailedTest.test_v311)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_v311
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_v311.py", line 9, in <module>
+    from pipeline import parse_exchange
+  File "/tmp/marketv2/MarketAnalytics-main/src/pipeline.py", line 17, in <module>
+    import duckdb
+ModuleNotFoundError: No module named 'duckdb'
+
+
+======================================================================
+ERROR: test_v432_balance (unittest.loader._FailedTest.test_v432_balance)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_v432_balance
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_v432_balance.py", line 3, in <module>
+    from fundamentals.quality_audit import analyze_company
+  File "/tmp/marketv2/MarketAnalytics-main/fundamentals/quality_audit.py", line 13, in <module>
+    from pymongo import MongoClient
+ModuleNotFoundError: No module named 'pymongo'
+
+
+======================================================================
+ERROR: test_repository_inventory (test_workflow_inventory_v43216.WorkflowInventoryTests.test_repository_inventory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/marketv2/MarketAnalytics-main/tests/test_workflow_inventory_v43216.py", line 8, in test_repository_inventory
+    verify()
+    ~~~~~~^^
+  File "/tmp/marketv2/MarketAnalytics-main/scripts/verify_workflows.py", line 16, in verify
+    raise RuntimeError(f"Workflow mismatch: extra={sorted(actual-set(EXPECTED))}; missing={sorted(set(EXPECTED)-actual)}")
+RuntimeError: Workflow mismatch: extra=['automated-tests.yml', 'bigquery-connection-test.yml', 'bigquery-single-company-pilot.yml', 'dashboard-ui-tests.yml', 'fundamental-bigquery-audit.yml', 'fundamental-engine.yml', 'global.yml', 'imf-discovery.yml', 'investment-intelligence.yml']; missing=[]
+
+----------------------------------------------------------------------
+Ran 89 tests in 1.191s
+
+FAILED (errors=16)
