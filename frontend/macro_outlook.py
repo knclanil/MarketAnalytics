@@ -120,4 +120,6 @@ def render():
     with st.expander('Underlying observations (optional)'):
         st.dataframe(df[['Economy','year','indicator','value']],hide_index=True)
         st.download_button('Download observations',df.to_csv(index=False),'weo_snapshot.csv','text/csv')
+    from frontend.macro_extensions import render_extensions
+    render_extensions(selected,economies,start,end,year,focus)
     help_topic('26 · IMF World Economic Outlook')

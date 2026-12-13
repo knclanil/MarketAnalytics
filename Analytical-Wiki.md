@@ -662,3 +662,6 @@ Visual guide: At a glance cards show the selected economy and comparison year, w
 
 ### Top 20 economies — Macro Outlook
 Rank individual economies by IMF nominal GDP in current US dollars for the comparison year. Global and regional aggregates are excluded from ranking but retained as benchmarks; USA, China and India remain available. Missing GDP is excluded, and retrieval failure falls back to the original benchmarks with a warning. Historical charts follow the selected year's cohort, not changing historical membership. Ranking by nominal GDP is not ranking by purchasing power parity or growth.
+
+## Extended macro intelligence
+WEO purchasing-power GDP, GDP per capita, unemployment, investment and saving, government debt, primary balance, revenue and expenditure are displayed as annual trend and ranking charts. Missing values are not imputed. The hypothetical debt stabilization scenario uses debt × (interest − nominal growth)/(100 + nominal growth), with percentage inputs, excluding stock-flow adjustments. Current account is not a reserve adequacy measure. Trade and commodity workspaces are explicitly unavailable pending verified series mappings. Release vintage is not verified.
