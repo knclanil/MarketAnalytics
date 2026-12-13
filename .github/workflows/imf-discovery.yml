@@ -1,0 +1,25 @@
+name: IMF | Catalogue and connectivity pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: imf-discovery
+  cancel-in-progress: false
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_imf_discovery.py
+      - run: python -m macro_imf.discovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imf-discovery-${{ github.run_id }}
+          path: imf-discovery/
+          retention-days: 30
