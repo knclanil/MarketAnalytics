@@ -1,5 +1,5 @@
 """Visual-first IMF outlook; missing observations remain missing."""
-from macro_imf.weo import INDICATORS, ECONOMIES, collect, changes, fetch, country_catalogue, top_economies
+from frontend.weo_backend import INDICATORS, ECONOMIES, collect, changes, fetch, country_catalogue, top_economies
 import pandas as pd
 import plotly.graph_objects as go
 
