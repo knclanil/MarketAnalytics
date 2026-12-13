@@ -659,3 +659,6 @@ Open Macro Outlook. The five annual indicators come from IMF DataMapper (https:/
 
 ### Visual guide
 Visual guide: At a glance cards show the selected economy and comparison year, with prior-year percentage-point changes for rates and ratios (not nominal GDP). Ranked horizontal bars compare the selected year; colors identify economies consistently, not good or bad performance. Trend lines show annual observations without bridging missing values. The regime timeline uses categorical colors, not a numerical score; hover for full labels. Coverage bars show available observations divided by selected observations. Risk watchlist is qualitative. Raw observations and CSV are optional under an expander. Aggregates overlap and must not be summed.
+
+### Top 20 economies — Macro Outlook
+Rank individual economies by IMF nominal GDP in current US dollars for the comparison year. Global and regional aggregates are excluded from ranking but retained as benchmarks; USA, China and India remain available. Missing GDP is excluded, and retrieval failure falls back to the original benchmarks with a warning. Historical charts follow the selected year's cohort, not changing historical membership. Ranking by nominal GDP is not ranking by purchasing power parity or growth.
