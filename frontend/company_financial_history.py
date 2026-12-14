@@ -65,12 +65,34 @@ def render(reader):
         scoped=pd.read_parquet(io.BytesIO(reader.get('history-India-NSE.parquet','investment-data')))
     except Exception:
         scoped=pd.DataFrame()
-    options=['Existing publication (scope unknown)']
-    if not scoped.empty:
-        options=[s for s in ('CONSOLIDATED','STANDALONE') if ((scoped['isin']==company)&(scoped.scope==s)).any()]+options
+    source=st.selectbox('Financial source',['Canonical database','NSE filings'])
+    if source=='Canonical database':
+        try:
+            data=pd.read_parquet(io.BytesIO(reader.get('history-India-Canonical.parquet','investment-data')))
+        except Exception as exc:
+            st.warning(f'Currency-aware publication unavailable ({type(exc).__name__}). Rerun Investment Intelligence.');return
+        data=data[(data['isin']==company)&(data.frequency==frequency)]
+        currencies=sorted(set(data.currency)-{'NON-MONETARY'})
+        if not currencies:st.info('No monetary observations at this frequency.');return
+        currency=st.selectbox('Reporting currency',currencies)
+        st.caption('Canonical reporting scope is unverified. No currency conversion or NSE gap filling is applied.')
+        data=data[data.currency.isin([currency,'NON-MONETARY'])].copy()
+        scale=st.radio('Display amounts',['Actual','Millions','Crores'],horizontal=True)
+        divisor={'Actual':1,'Millions':1e6,'Crores':1e7}[scale]
+        data.loc[data.unit.eq(currency),'value']/=divisor
+        data.loc[data.unit.eq('RATIO'),'value']*=100
+        data.loc[data.unit.eq('RATIO'),'unit']='%'
+        for statement,part in data.groupby('statement'):
+            with st.expander({'PNL':'Income statement','BS':'Balance sheet','CF':'Cash flow','RATIOS':'Financial ratios'}.get(statement,statement),expanded=True):
+                v=part.pivot(index=['metric','unit'],columns='period_end',values='value').sort_index(axis=1,ascending=False)
+                v.columns=pd.to_datetime(v.columns).strftime('%Y-%m-%d')
+                st.dataframe(v.style.format('{:,.2f}',na_rep='—'),use_container_width=True)
+                st.download_button('Download table',v.to_csv(),f'{company}-{currency}-{frequency}-{statement}.csv',key='canonical_'+statement)
+        return
+    options=[s for s in ('CONSOLIDATED','STANDALONE') if not scoped.empty and ((scoped['isin']==company)&(scoped.scope==s)).any()]
+    if not options:st.info('No verified NSE scope available.');return
     source=st.selectbox('Financial reporting scope',options)
-    if source in ('CONSOLIDATED','STANDALONE'):
-        history=scoped[scoped.scope.eq(source)]
+    history=scoped[scoped.scope.eq(source)]
     try:h=prepare(history,ids.loc[company,'company_id'],frequency,isin=company)
     except ValueError as exc:st.warning(str(exc));return
     if h.empty:

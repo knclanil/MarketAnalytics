@@ -54,7 +54,7 @@ def main():
             if cap>remaining:raise RuntimeError('Investment query budget exceeded')
             remaining-=cap;f=pd.DataFrame([dict(r.items()) for r in c.query(sql,job_config=bq.QueryJobConfig(maximum_bytes_billed=cap)).result()]);f['market']=market;f['company_id']=f.company_id.astype(str);frames.append(f)
         return pd.concat(frames,ignore_index=True)
-    ref=lambda n:f'`{ds}.{n}`';raw=read(queries(ref));meta=read(metadata_queries(ref));today=pd.Timestamp.utcnow().date().isoformat();meta['price']=pd.to_numeric(meta.price,errors='coerce').where((pd.Timestamp(today)-pd.to_datetime(meta.price_date)).dt.days.between(0,7));meta['return_3m']=pd.to_numeric(meta.return_3m,errors='coerce').where(meta.price.notna());meta['relative_3m']=meta.return_3m-meta.groupby('market').return_3m.transform('mean');meta['per_share_verified']=False;meta['bridge_verified']=False
+    ref=lambda n:f'`{ds}.{n}`';raw=read(queries(ref, all_india=True));meta=read(metadata_queries(ref));today=pd.Timestamp.utcnow().date().isoformat();meta['price']=pd.to_numeric(meta.price,errors='coerce').where((pd.Timestamp(today)-pd.to_datetime(meta.price_date)).dt.days.between(0,7));meta['return_3m']=pd.to_numeric(meta.return_3m,errors='coerce').where(meta.price.notna());meta['relative_3m']=meta.return_3m-meta.groupby('market').return_3m.transform('mean');meta['per_share_verified']=False;meta['bridge_verified']=False
     # Only independently certified inputs can enable valuation. Never auto-certify from ticker matching.
     cert=Path('investment_intelligence/valuation_certifications.csv')
     if cert.exists():
@@ -77,10 +77,12 @@ def main():
     scoped,conflicts=build(records,meta)
     scoped.to_parquet(out/'history-India-NSE.parquet',index=False,compression='zstd')
     conflicts.to_csv(out/'india-nse-conflicts.csv',index=False)
-    if table is not None:
-        recovered=candidates(records,meta)
-        raw,added=merge_history(raw,recovered)
-        added.to_csv(out/'india-nse-history-recovered.csv',index=False)
+    from .currency_history import canonical, ratios
+    canonical_rows,audit=canonical(raw,meta)
+    ratios(canonical_rows).to_parquet(out/'history-India-Canonical.parquet',index=False,compression='zstd')
+    audit.to_csv(out/'india-canonical-conflicts.csv',index=False)
+    if (out/'history-India-Canonical.parquet').stat().st_size>=95*2**20:
+        raise RuntimeError('Canonical history exceeds publication size guard')
     raw_history, india_ids = resolve_history(raw, meta)
     hist=attach_isin(calculate(raw_history), india_ids)
     for market,g in hist.groupby('market'):
