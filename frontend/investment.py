@@ -31,7 +31,7 @@ def render(reader):
     a,b=st.columns([1,2]);market=a.selectbox('Market',['All','USA','India'],key='investment_market')
     if view=='Historical Holdings Comparison':
         from frontend.historical import render as historical
-        historical(reader,market);return
+        historical(reader,market if market!='All' else st.radio('Comparison market',['India','USA'],horizontal=True));return
     search=b.text_input('Search company, ticker or peer group',key='investment_search')
     try:
         report=json.loads(reader.get('report.json','investment-data'))
@@ -56,4 +56,9 @@ def render(reader):
         idx=st.selectbox('Company',x.index,format_func=lambda i:f"{x.loc[i,'ticker']} — {x.loc[i,'name']}")
         row=x.loc[idx];st.subheader(str(row['name']));st.caption(f"{row['market']} • {row['ticker']} • {row['industry']}")
         render_table(x.loc[[idx]],'Business Quality',COLS['Business Quality']);return
+    if view=='Opportunity Scanner' and st.checkbox('Explore published India financial metrics',key='scanner_shared'):
+        from frontend.financial_consumption import render as shared
+        ids=pd.read_csv(io.BytesIO(reader.get('history-identities.csv','investment-data')),dtype={'company_id':str})
+        u=x.loc[x.market.eq('India'),['market','company_id','ticker','name']].merge(ids[['market','company_id','isin']].drop_duplicates(),on=['market','company_id'],validate='many_to_one')
+        shared(reader,u,'scanner_shared_');return
     render_table(x.sort_values('quality',ascending=False),view,COLS[view])
