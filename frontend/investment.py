@@ -6,6 +6,9 @@ from frontend.investment_table import render_table
 
 def render(reader):
     st.title('Investment Intelligence')
+    if st.radio('Workspace',['Investment research','Historical Financials — India'],horizontal=True,key='investment_workspace')=='Historical Financials — India':
+        from frontend.company_financial_history import render as financial_history
+        financial_history(reader);return
     try:
         report=json.loads(reader.get('report.json','investment-data'))
         x=pd.read_csv(io.BytesIO(reader.get('opportunities.csv','investment-data')),dtype={'company_id':str})
