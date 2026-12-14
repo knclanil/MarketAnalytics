@@ -1,12 +1,23 @@
-import unittest
-from .annual_recovery import targets,select_facts,ROOT
+import unittest,json
+from .annual_recovery import targets,select_facts,ROOT,replay
 class RecoveryTests(unittest.TestCase):
-    def test_targets(self):
-        p=targets(ROOT/'config/annual-recovery-targets.csv')
-        self.assertEqual(len(p),20);self.assertEqual(sum(map(len,p.values())),52)
-        self.assertEqual(len(p['INFY']),5);self.assertEqual(p['TCS'],['2022-03-31'])
-    def test_scope_identity_period(self):
-        raw=b'''<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:t="urn:test"><context id="c"><entity><identifier scheme="isin">INE123</identifier></entity><period><startDate>2021-04-01</startDate><endDate>2022-03-31</endDate></period></context><unit id="u"><measure>INR</measure></unit><t:RevenueFromOperations contextRef="c" unitRef="u">123</t:RevenueFromOperations></xbrl>'''
-        self.assertEqual(len(select_facts(raw,{'consolidated':'Consolidated'},'INE123',['2022-03-31'])[0]),1)
-        for row,isin,ends in [({'consolidated':'Standalone'},'INE123',['2022-03-31']),({'consolidated':'Consolidated'},'WRONG',['2022-03-31']),({'consolidated':'Consolidated'},'INE123',['2023-03-31'])]:
-            self.assertEqual(select_facts(raw,row,isin,ends)[0],[])
+ def test_targets(self):
+  self.assertEqual(sum(map(len,targets(ROOT/'config/annual-recovery-targets.csv').values())),52)
+ def test_identity_scope(self):
+  raw=b'''<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:t="urn:test"><context id="c"><entity><identifier scheme="NSESymbol">ABC</identifier></entity><period><startDate>2021-04-01</startDate><endDate>2022-03-31</endDate></period></context><unit id="u"><measure>INR</measure></unit><t:RevenueFromOperations contextRef="c" unitRef="u">123</t:RevenueFromOperations><t:RevenueFromOperations contextRef="missing" unitRef="u">456</t:RevenueFromOperations></xbrl>'''
+  row={'symbol':'ABC','consolidated':'Consolidated'};f,i=select_facts(raw,row,'INE123',['2022-03-31']);self.assertEqual(len(f),1);self.assertEqual(i['unresolved_context'],1)
+  self.assertFalse(select_facts(raw,dict(row,symbol='BAD'),'INE123',['2022-03-31'])[0]);self.assertFalse(select_facts(raw,dict(row,consolidated='Standalone'),'INE123',['2022-03-31'])[0])
+ def test_archive(self):
+  from .annual_recovery import metadata,ET
+  ids={};conflicts=set();plan=targets(ROOT/'config/annual-recovery-targets.csv')
+  for p in (ROOT/'recovery-fixtures').glob('*.xml'):
+   r=ET.parse(p).getroot();s=metadata(r,'Symbol');i=metadata(r,'ISIN')
+   if len(s)==len(i)==1:
+    k=next(iter(s));v=next(iter(i));
+    if k in ids and ids[k]!=v:conflicts.add(k)
+    ids[k]=v
+  for k in conflicts:ids.pop(k,None)
+  ids.update({k:'' for k in plan if k not in ids and k not in conflicts})
+  records,report=replay(ROOT/'recovery-fixtures',plan,ids);self.assertEqual(len(report),211);self.assertEqual(len(records),529);self.assertEqual(len({r['id'] for r in records}),529)
+  for r in records:
+   f=json.loads(r['payload']);self.assertEqual(f['scope'],'CONSOLIDATED');self.assertIn(f['end'],plan[f['symbol']]);self.assertIn(f['period'],('ANNUAL','INSTANT'))

@@ -5,7 +5,8 @@ from datetime import datetime, timezone
 from .india_store import Warehouse
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'india'))
-from nse_extractor import NSE, parse, scope
+from nse_extractor import NSE, scope
+from .xbrl_recovery import extract, metadata, ET
 FINANCIAL={'AXISBANK','BAJAJFINSV','HDFCBANK','ICICIBANK','KOTAKBANK','SBIN'}
 
 def targets(path):
@@ -13,8 +14,22 @@ def targets(path):
         return {r['ticker']: sorted(k for k,v in r.items() if k.startswith('20') and not v.strip()) for r in csv.DictReader(f) if r['market']=='India'}
 
 def select_facts(raw,row,isin,ends):
-    facts,issues=parse(raw,scope(row.get('consolidated') or row.get('consolidation') or row.get('resultType')))
-    return [f for f in facts if f['entity']==isin and f['scope']=='CONSOLIDATED' and f['dimensions']=='[]' and f['end'] in ends and f['period'] in ('ANNUAL','INSTANT')],issues
+    return extract(raw,row.get('symbol',''),isin,ends,scope(row.get('consolidated') or row.get('consolidation') or row.get('resultType')))
+
+def replay(folder,plan,identities):
+    records=[]; report=[]
+    for path in sorted(folder.glob('*.xml')):
+        raw=path.read_bytes(); sha=hashlib.sha256(raw).hexdigest()
+        try:
+            symbols=metadata(ET.fromstring(raw),'Symbol'); symbol=next(iter(symbols)) if len(symbols)==1 else ''
+            if symbol not in plan or symbol not in identities:
+                report.append({'sha':sha,'symbol':symbol,'issues':{'unmatched_dimension':1},'facts':0});continue
+            facts,issues=extract(raw,symbol,identities[symbol],plan[symbol]);report.append({'sha':sha,'symbol':symbol,'issues':issues,'facts':len(facts)})
+            for fact in facts:
+                payload=json.dumps(dict(fact,symbol=symbol,sha=sha,source='NSE archived workflow document'),sort_keys=True)
+                records.append({'id':hashlib.sha256(payload.encode()).hexdigest(),'payload':payload})
+        except Exception as e:report.append({'sha':sha,'error':str(e),'facts':0})
+    return list({r['id']:r for r in records}.values()),report
 
 def recover(client, plan, identities, out, seconds=2400):
     deadline=time.monotonic()+seconds; records=[]; report=[]; out.mkdir(parents=True,exist_ok=True)
@@ -66,16 +81,35 @@ def publish(w,records):
     finally:w.client.delete_table(stage,not_found_ok=True)
     return len(records)
 
+def coverage_metrics(records,plan):
+    from collections import defaultdict
+    from decimal import Decimal
+    groups=defaultdict(lambda:defaultdict(set))
+    for r in records:
+        f=json.loads(r['payload']);groups[(f['symbol'],f['end'])][f['code']].add(Decimal(f['value']))
+    result=[]
+    for symbol,ends in plan.items():
+        for end in ends:
+            g=groups[(symbol,end)]; conflicts=sorted(k for k,v in g.items() if len(v)>1)
+            def get(k):return next(iter(g[k])) if len(g[k])==1 else None
+            rev,gp,cogs=get('REVENUE'),get('GROSS_PROFIT'),get('COGS'); margin=None
+            if gp is None and cogs is not None and rev is not None:gp=rev-cogs
+            if symbol not in FINANCIAL and not conflicts and rev is not None and rev>0 and gp is not None:margin=str(100*gp/rev)
+            a,l,e=get('ASSETS'),get('LIABILITIES'),get('EQUITY')
+            result.append(dict(symbol=symbol,end=end,codes=sorted(k for k,v in g.items() if v),conflicts=conflicts,gross_margin_candidate=margin,balance_sheet_residual=str(a-l-e) if None not in (a,l,e) else None,status='REVIEW_REQUIRED'))
+    return result
+
 def main():
     out=ROOT/'annual-recovery';out.mkdir(exist_ok=True)
     w=Warehouse();state=w.manifest()
     if not state:raise RuntimeError('Existing India migration required')
     company=state['tables']['dm_company']['target']; identities={r['symbol']:r['isin'] for r in w.client.list_rows(w.client.get_table(company))}
     plan=targets(ROOT/'config/annual-recovery-targets.csv');client=NSE()
-    records,report=recover(client,plan,identities,out)
+    archive=ROOT/'recovery-fixtures'
+    records,report=replay(archive,plan,identities) if archive.exists() else recover(client,plan,identities,out)
     (out/'report.json').write_text(json.dumps({'targets':report,'unique_facts':len(records),'source_blocked':client.blocked,'status':'STAGED_UNVERIFIED'},indent=2))
     (out/'diagnostics.json').write_text(json.dumps(client.diagnostics,indent=2))
     (out/'facts.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in records))
-    count=publish(w,records);(out/'publication.json').write_text(json.dumps({'reconciled_evidence':count,'dashboard_updated':False}))
+    (out/'coverage.json').write_text(json.dumps(coverage_metrics(records,plan),indent=2));count=publish(w,records);(out/'publication.json').write_text(json.dumps({'reconciled_evidence':count,'dashboard_updated':False}))
     if not count:raise RuntimeError('No eligible annual evidence recovered; inspect report')
 if __name__=='__main__':main()
