@@ -20,18 +20,20 @@ def render(reader,market):
     except Exception as e:
         failure('history-identities.csv','investment-data',e);return
     mappings=[]; histories=[]
+    canonical_mode = market in ('India','All') and st.radio('Financial history source',['India — currency-aware canonical','Legacy calculated history (USA / India)'] if market=='All' else ['India — currency-aware canonical','Legacy calculated history (USA / India)'],horizontal=True).startswith('India')
+    if canonical_mode: markets=['India']
     for m in markets:
         path=f'flow/{m.lower()}-mapping.parquet'
         try:
             mapping=reader.read(ref,manifest,path).assign(market=m)
         except Exception as e:
             failure(path,'dashboard-data',e);continue
-        path=f'history-{m}.parquet'
+        path='history-India-Canonical.parquet' if canonical_mode else f'history-{m}.parquet'
         try:
             history=pd.read_parquet(io.BytesIO(reader.get(path,'investment-data')))
         except Exception as e:
             failure(path,'investment-data',e);continue
-        mappings.append(mapping);histories.append(history)
+        mappings.append(mapping);histories.append(history.assign(market=m))
     if not mappings:
         st.info('No market has both historical financial data and holdings mapping. Check the Investment Intelligence and Global and India Market Acquisition workflows.');return
     links=pd.concat(mappings,ignore_index=True);hist=pd.concat(histories,ignore_index=True)
@@ -42,7 +44,12 @@ def render(reader,market):
         if choices:
             z=links[links.level.eq(level)&links.group.isin(choices)]; counts=z.groupby(['market','ticker']).group.nunique(); keep=counts[counts.ge(len(choices) if level=='Factor' and match else 1)].reset_index()[['market','ticker']];universe=universe.merge(keep,on=['market','ticker'])
     ids=ids.dropna(subset=['ticker']).drop_duplicates(['market','ticker','company_id']);ids=ids[~ids.duplicated(['market','ticker'],False)]
-    universe=universe.merge(ids[['market','ticker','company_id']],how='left',on=['market','ticker']);st.metric('Underlying holdings',len(universe));st.caption(f'{universe.company_id.notna().sum()} mapped to financial identities; unmapped holdings retained.')
+    universe=universe.merge(ids[['market','ticker','company_id']+(['isin'] if canonical_mode else [])],how='left',on=['market','ticker']);
+    search=st.text_input('Search holdings by company or ticker');universe=universe[universe.name.fillna('').str.contains(search,case=False,regex=False)|universe.ticker.fillna('').str.contains(search,case=False,regex=False)]
+    if canonical_mode:
+        from frontend.historical_canonical import render as canonical_render
+        canonical_render(hist,universe);return
+    st.metric('Underlying holdings',len(universe));st.caption(f'{universe.company_id.notna().sum()} mapped to financial identities; unmapped holdings retained.')
     hist.company_id=hist.company_id.astype(str);hist.period_end=pd.to_datetime(hist.period_end).dt.strftime('%Y-%m-%d');hist=hist.merge(universe.dropna(subset=['company_id']),on=['market','company_id'],how='inner')
     dims=st.multiselect('Financial dimensions',list(GROUPS),default=['Profitability','Capital efficiency']); opts=list(dict.fromkeys(k for d in dims for k in GROUPS[d])); metrics=st.multiselect('Metrics',opts,default=opts,format_func=lambda k:LABELS.get(k,k)); freq=st.multiselect('Reporting frequency',['quarterly','annual','ttm','half-yearly'],default=['quarterly','annual']); mode=st.selectbox('Analysis',['Actual values','Peer rank','Peer percentile','Relative to peer median','Consistency']);
     if not metrics:return
