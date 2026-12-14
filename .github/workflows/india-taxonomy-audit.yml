@@ -1,0 +1,19 @@
+name: India | Taxonomy registry and filing audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest global_core.test_taxonomy_registry
+      - run: python -m global_core.taxonomy_registry taxonomy-source/archive.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: india-taxonomy-audit
+          path: taxonomy-output/

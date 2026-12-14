@@ -6,7 +6,7 @@ import json
 EXTRA={'EmployeeBenefitExpense':('PNL','EMPLOYEE_EXPENSE'),'EmployeesCost':('PNL','EMPLOYEE_EXPENSE'),'PurchasesOfStockInTrade':('PNL','STOCK_PURCHASES'),'ChangesInInventoriesOfFinishedGoodsWorkInProgressAndStockInTrade':('PNL','INVENTORY_CHANGE'),'ProfitLossForThePeriod':('PNL','NET_PROFIT'),'GrossProfit':('PNL','GROSS_PROFIT'),'CostOfSales':('PNL','COGS')}
 def metadata(root,tag):
     return {e.text.strip().upper() for e in root if local(e.tag)==tag and e.text and e.text.strip()}
-def extract(raw,symbol,isin,ends,filing_scope='UNKNOWN'):
+def extract(raw,symbol,isin,ends,filing_scope='UNKNOWN',all_periods=False):
     root=ET.fromstring(raw); issues=Counter(); facts=[]
     if root.tag!=f'{{{X}}}xbrl': raise ValueError('Not XBRL')
     symbols=metadata(root,'Symbol'); isins=metadata(root,'ISIN'); scopes={scope(s) for s in metadata(root,'NatureOfReportStandaloneConsolidated')}
@@ -30,16 +30,18 @@ def extract(raw,symbol,isin,ends,filing_scope='UNKNOWN'):
         measures=[local(e.text or '') for e in u.iter() if local(e.tag)=='measure']; units[u.get('id')]='INR/share' if measures==['INR','shares'] and u.find(f'{{{X}}}divide') is not None else 'INR' if measures==['INR'] else 'OTHER'
     for e in root:
         if not e.get('unitRef'):continue
-        tag=local(e.tag); mapping=EXTRA.get(tag,MAP.get(tag)); c=contexts.get(e.get('contextRef'))
+        tag=local(e.tag); mapping=EXTRA.get(tag,MAP.get(tag));
+        if tag=='BankBalanceOtherThanCashAndCashEquivalents':mapping=('BS','OTHER_BANK_BALANCES')
+        c=contexts.get(e.get('contextRef'))
         if c is None:issues['unresolved_context']+=1;continue
         if not mapping:issues['unmapped_tag']+=1;continue
         valid,start,end,cs,dims,entity,scheme=c
         if not valid:issues['identity_unverified']+=1;continue
-        if cs!='CONSOLIDATED':issues['not_consolidated']+=1;continue
+        if cs not in (('CONSOLIDATED','STANDALONE') if all_periods else ('CONSOLIDATED',)):issues['not_consolidated']+=1;continue
         if dims:issues['dimensional_fact']+=1;continue
         try:
             pt=period(start,end); statement,code=mapping; unit=units.get(e.get('unitRef'))
-            if end not in ends or pt not in ('ANNUAL','INSTANT'):issues['outside_annual_target']+=1;continue
+            if end not in ends or pt not in (('ANNUAL','INSTANT','QUARTERLY','HALF_YEARLY','NINE_MONTHS') if all_periods else ('ANNUAL','INSTANT')):issues['outside_annual_target']+=1;continue
             if (statement=='BS')!=(pt=='INSTANT') and code!='CASH_BALANCE':issues['statement_period_mismatch']+=1;continue
             if unit!=('INR/share' if code.endswith('EPS') else 'INR'):issues['unit_mismatch']+=1;continue
             v=Decimal((e.text or '').strip());

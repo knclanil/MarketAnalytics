@@ -1,0 +1,14 @@
+...F...
+======================================================================
+FAIL: test_archive (global_core.test_annual_recovery.RecoveryTests.test_archive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/marec/MarketAnalytics-main/global_core/test_annual_recovery.py", line 21, in test_archive
+    records,report=replay(ROOT/'recovery-fixtures',plan,ids);self.assertEqual(len(report),211);self.assertEqual(len(records),529);self.assertEqual(len({r['id'] for r in records}),529)
+                                                                                               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 541 != 529
+
+----------------------------------------------------------------------
+Ran 7 tests in 11.706s
+
+FAILED (failures=1)
