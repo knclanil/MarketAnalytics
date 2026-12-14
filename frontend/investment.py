@@ -40,6 +40,8 @@ def render(reader):
         st.info('No investment snapshot published yet. Run the existing Investment Intelligence workflow.');return
     if market!='All':x=x[x.market==market]
     x=x[x[['company_id','ticker','name','industry']].fillna('').astype(str).apply(lambda s:s.str.contains(search,case=False,regex=False)).any(axis=1)]
+    from frontend.investment_factors import render as factor_filter
+    x=factor_filter(reader,x,market)
     st.caption(f"As of {report.get('as_of','unknown')} • Latest-revision data, not point-in-time certified • USA peer groups use sector proxies")
     st.subheader(view)
     a,b,c=st.columns(3);a.metric('Matching companies',len(x));b.metric('Quality assessed',x.quality.notna().sum());c.metric('Discounted cash flow available',x.dcf_base.notna().sum())
