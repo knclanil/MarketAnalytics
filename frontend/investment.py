@@ -6,9 +6,17 @@ from frontend.investment_table import render_table
 
 def render(reader):
     st.title('Investment Intelligence')
-    if st.radio('Workspace',['Investment research','Historical Financials — India'],horizontal=True,key='investment_workspace')=='Historical Financials — India':
+    views=['Historical Financials — India','Historical Holdings Comparison','Opportunity Scanner','Business Quality','Economic Moats','Industry Leaders','Intrinsic Valuation','Fundamental Lifecycle','Market Alignment','Watchlists','Monitoring','Data Coverage','Company Research','Methodology','Historical Validation']
+    a,b,c=st.columns(3)
+    view=b.selectbox('Research view',views,key='investment_research_view')
+    if view=='Historical Financials — India':
+        a.caption('Market: India')
         from frontend.company_financial_history import render as financial_history
         financial_history(reader);return
+    market=a.selectbox('Market',['All','USA','India']);search=c.text_input('Company / ticker / peer group')
+    if view=='Historical Holdings Comparison':
+        from frontend.historical import render as historical
+        historical(reader,market);return
     try:
         report=json.loads(reader.get('report.json','investment-data'))
         x=pd.read_csv(io.BytesIO(reader.get('opportunities.csv','investment-data')),dtype={'company_id':str})
@@ -16,10 +24,6 @@ def render(reader):
         st.info('No investment snapshot published yet. The Investment Intelligence workflow must complete successfully.');return
     st.caption(f"As of {report['as_of']} • Annual latest-revision data, not point-in-time certified • USA peer groups use sector proxies")
     a,b,c=st.columns(3);a.metric('Companies',len(x));b.metric('Quality assessed',x.quality.notna().sum());c.metric('DCF available',x.dcf_base.notna().sum())
-    a,b,c=st.columns(3);market=a.selectbox('Market',['All','USA','India']);view=b.selectbox('Research view',['Historical Holdings Comparison','Opportunity Scanner','Business Quality','Economic Moats','Industry Leaders','Intrinsic Valuation','Fundamental Lifecycle','Market Alignment','Watchlists','Monitoring','Data Coverage','Company Research','Methodology','Historical Validation']);search=c.text_input('Company / ticker / peer group')
-    if view=='Historical Holdings Comparison':
-        from frontend.historical import render as historical
-        historical(reader,market);return
     if market!='All':x=x[x.market==market]
     x=x[x[['company_id','ticker','name','industry']].fillna('').astype(str).apply(lambda s:s.str.contains(search,case=False,regex=False)).any(axis=1)]
     if view in ['Watchlists','Monitoring']:
