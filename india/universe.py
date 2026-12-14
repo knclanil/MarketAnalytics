@@ -1,7 +1,7 @@
 """Official constituent CSV; index names do not guarantee exact security counts."""
 import csv,io,re,requests
 from pathlib import Path
-URL='https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv'
+URL='https://www.niftyindices.com/IndexConstituent/ind_niftytotalmarket_list.csv'
 MICRO_URL='https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv'
 def parse(raw,minimum=500,maximum=510):
     reader=csv.DictReader(io.StringIO(raw.lstrip('\ufeff')))
@@ -75,10 +75,7 @@ PILOT = {
 }
 
 def fetch():
-    large=fetch_source(URL,500,510,'constituents.csv')
-    micro=fetch_source(MICRO_URL,250,255,'microcap_constituents.csv')
-    try:return merge_members(large,micro,{s:r for s,r in PILOT.items() if r[0] not in {v[0] for v in list(large.values())+list(micro.values())}})
-    except ValueError as e:raise RuntimeError(str(e)) from e
+    return fetch_source(URL,740,780,'total_market_constituents.csv')
 
 def refresh(db,out):
     import json
