@@ -20,11 +20,11 @@ IDENTITY=['market','ticker','name','industry']
 def coverage_table(x, keys):
  return pd.DataFrame([{'Metric':LABELS.get(k,k),'Available':int(x[k].notna().sum()) if k in x else 0,'Missing':int(x[k].isna().sum()) if k in x else len(x),'Coverage (%)':round(100*x[k].notna().mean(),1) if k in x and len(x) else None,'Status':'Published' if k in x else 'Not implemented in snapshot'} for k in keys])
 def render_table(x,view,defaults):
- with st.expander('Filters and financial dimensions',expanded=True):
+ with st.expander('Filters and financial dimensions',expanded=False):
   a,b=st.columns(2)
   for col,label,box in [('industry','Peer groups',a),('classification','Research classifications',b),('lifecycle','Fundamental lifecycle',a),('moat','Moat evidence',b)]:
    if col in x:
-    choices=box.multiselect(label,sorted(x[col].dropna().unique()),key='iv_'+col)
+    choices=box.multiselect(label,sorted(x[col].dropna().unique()),key='iv_'+view+'_'+col)
     if choices:x=x[x[col].isin(choices)]
   groups=st.multiselect('Financial dimensions',list(GROUPS),default=['Profitability','Capital efficiency'] if view=='Business Quality' else [],key='iv_dimensions_'+view)
   requested=list(dict.fromkeys(k for g in groups for k in GROUPS[g]))
@@ -41,7 +41,10 @@ def render_table(x,view,defaults):
   checks=x.reindex(columns=keys).notna()
   x=x[checks.any(axis=1) if mode.startswith('At least') else checks.all(axis=1)] if keys else x
  cols=[k for k in IDENTITY if k in x]+(present if hide else keys)
- st.caption(f'{len(x):,} companies • {len(present)} of {len(keys)} selected columns contain data before availability filtering • Financial amounts in local currency (USA: USD; India: INR).')
+ sort_options=[k for k in present if pd.api.types.is_numeric_dtype(x[k])]
+ if sort_options:
+  a,b=st.columns(2);sort=a.selectbox('Sort by',sort_options,format_func=lambda k:LABELS.get(k,k),key='iv_sort_'+view);ascending=b.checkbox('Lowest first',value=sort=='revenue_rank',key='iv_ascending_'+view);x=x.sort_values(sort,ascending=ascending,na_position='last')
+ st.caption(f'{len(x):,} companies • {len(present)} of {len(keys)} selected columns contain data before availability filtering • Legacy snapshot amounts use published units; currency is not independently certified here.')
  z=x.reindex(columns=cols).copy(); config={}
  for k in cols:
   label=LABELS.get(k,k.replace('_',' ').title())
@@ -49,8 +52,8 @@ def render_table(x,view,defaults):
    z[k]=pd.to_numeric(z[k],errors='coerce')*100;config[k]=st.column_config.NumberColumn(label,format='%.2f%%')
   elif k in ['quality','coverage']:config[k]=st.column_config.NumberColumn(label,format='%.1f')
   elif k in ['fcf','debt','dividends','revenue']:
-   z[k]=pd.to_numeric(z[k],errors='coerce')/1e6;config[k]=st.column_config.NumberColumn(label+' (local millions)',format='%.2f')
+   z[k]=pd.to_numeric(z[k],errors='coerce')/1e6;config[k]=st.column_config.NumberColumn(label+' (millions; legacy units)',format='%.2f')
   elif pd.api.types.is_numeric_dtype(z[k]):config[k]=st.column_config.NumberColumn(label,format='%.2f')
-  else:config[k]=st.column_config.Column(label)
+  else:config[k]=st.column_config.Column(label,pinned=k in IDENTITY)
  st.dataframe(z,column_config=config,height=460,use_container_width=True,hide_index=True)
  st.download_button('Download filtered research (raw units)',x.reindex(columns=cols).to_csv(index=False),'research.csv',key='iv_download_'+view)

@@ -44,7 +44,6 @@ def render(reader):
     st.caption('Published latest-revision financials • reporting scope not certified • exact reported period ends • no synthetic values')
     try:
         ids=pd.read_csv(io.BytesIO(reader.get('history-identities.csv','investment-data')),dtype={'company_id':str})
-        history=pd.read_parquet(io.BytesIO(reader.get('history-India.parquet','investment-data')))
     except Exception as exc:
         st.warning(f'Historical publication unavailable ({type(exc).__name__}). Run the existing Investment Intelligence workflow.');return
     from investment_intelligence.india_identity import dimension
@@ -61,11 +60,8 @@ def render(reader):
     company=b.selectbox('Company',ids.index.tolist(),format_func=lambda k:f"{ids.loc[k,'name']} — {ids.loc[k,'ticker']}")
     frequency=c.selectbox('Reporting frequency',['annual','quarterly','ttm','half-yearly'],format_func=lambda x:{'annual':'Annual','quarterly':'Quarterly','ttm':'Trailing twelve months','half-yearly':'Half-yearly'}[x])
     st.caption(f'ISIN: {company} | Company ID: {ids.loc[company,"company_id"]}')
-    try:
-        scoped=pd.read_parquet(io.BytesIO(reader.get('history-India-NSE.parquet','investment-data')))
-    except Exception:
-        scoped=pd.DataFrame()
-    source=st.selectbox('Financial source',['Canonical database','NSE filings'])
+    source=st.radio('Financial source',['Canonical database','NSE filings'],horizontal=True)
+    st.caption('Choose canonical for broader financial metrics; choose NSE for verified reporting scope. Sources are not blended.')
     if source=='Canonical database':
         try:
             data=pd.read_parquet(io.BytesIO(reader.get('history-India-Canonical.parquet','investment-data')))
@@ -74,21 +70,39 @@ def render(reader):
         data=data[(data['isin']==company)&(data.frequency==frequency)]
         currencies=sorted(set(data.currency)-{'NON-MONETARY'})
         if not currencies:st.info('No monetary observations at this frequency.');return
-        currency=st.selectbox('Reporting currency',currencies)
+        a,b=st.columns(2)
+        currency=a.selectbox('Reporting currency',currencies,index=currencies.index('INR') if 'INR' in currencies else 0)
         st.caption('Canonical reporting scope is unverified. No currency conversion or NSE gap filling is applied.')
         data=data[data.currency.isin([currency,'NON-MONETARY'])].copy()
-        scale=st.radio('Display amounts',['Actual','Millions','Crores'],horizontal=True)
+        scale=b.selectbox('Display amounts',['Millions','Crores','Actual'])
         divisor={'Actual':1,'Millions':1e6,'Crores':1e7}[scale]
         data.loc[data.unit.eq(currency),'value']/=divisor
         data.loc[data.unit.eq('RATIO'),'value']*=100
         data.loc[data.unit.eq('RATIO'),'unit']='%'
-        for statement,part in data.groupby('statement'):
-            with st.expander({'PNL':'Income statement','BS':'Balance sheet','CF':'Cash flow','RATIOS':'Financial ratios'}.get(statement,statement),expanded=True):
-                v=part.pivot(index=['metric','unit'],columns='period_end',values='value').sort_index(axis=1,ascending=False)
-                v.columns=pd.to_datetime(v.columns).strftime('%Y-%m-%d')
-                st.dataframe(v.style.format('{:,.2f}',na_rep='—'),use_container_width=True)
-                st.download_button('Download table',v.to_csv(),f'{company}-{currency}-{frequency}-{statement}.csv',key='canonical_'+statement)
+        labels={'PNL':'Income statement','BS':'Balance sheet','CF':'Cash flow','RATIOS':'Financial ratios'}
+        statements=sorted(data.statement.unique(),key=lambda k:(list(labels).index(k) if k in labels else 99,k))
+        statement=st.radio('Financial statement',statements,format_func=lambda k:labels.get(k,k),horizontal=True)
+        part=data[data.statement.eq(statement)]
+        v=part.pivot(index=['metric','unit'],columns='period_end',values='value').sort_index(axis=1,ascending=False)
+        v.columns=pd.to_datetime(v.columns).strftime('%Y-%m-%d')
+        a,b,c=st.columns(3);a.metric('Reported periods',len(v.columns));b.metric('Metric / unit pairs',len(v));c.metric('Published cells',f'{v.notna().sum().sum():,}')
+        st.caption(f'Monetary amounts: {currency} {scale.lower()}; per-share values and share counts are unscaled. Blank means unavailable.')
+        query=st.text_input('Find a financial metric',key='canonical_metric_search')
+        visible=v[v.index.get_level_values('metric').str.contains(query,case=False,regex=False)]
+        st.dataframe(visible.style.format('{:,.2f}',na_rep='—'),use_container_width=True,height=480)
+        choices=visible.index.tolist()
+        if choices:
+            metric=st.selectbox('Chart a metric',choices,format_func=lambda k:f'{k[0]} ({k[1]})',key='canonical_trend_'+statement)
+            st.line_chart(visible.loc[metric].iloc[::-1].rename(metric[0]))
+        st.download_button('Download statement (display units)',visible.to_csv(),f'{company}-{currency}-{frequency}-{scale}-{statement}.csv',key='canonical_'+statement)
+        with st.expander('Coverage and interpretation'):
+            st.dataframe(v.notna().sum(axis=1).rename('Available periods').reset_index(),hide_index=True,use_container_width=True)
+            st.caption('Counts refer to published periods only, not expected fiscal periods. Ratios use compatible observations; reporting scope remains unverified.')
         return
+    try:
+        scoped=pd.read_parquet(io.BytesIO(reader.get('history-India-NSE.parquet','investment-data')))
+    except Exception:
+        scoped=pd.DataFrame()
     options=[s for s in ('CONSOLIDATED','STANDALONE') if not scoped.empty and ((scoped['isin']==company)&(scoped.scope==s)).any()]
     if not options:st.info('No verified NSE scope available.');return
     source=st.selectbox('Financial reporting scope',options)
