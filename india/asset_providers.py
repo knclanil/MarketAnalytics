@@ -37,7 +37,11 @@ def mcx(a,start,end,deadline,api=None):
  return sorted(rows.values()),f'MCX:SPOT:{location}:{unit}'
 
 def tv(a,start,end):
- from tvDatafeed import TvDatafeed,Interval
+ try:
+  from tvDatafeed import TvDatafeed,Interval
+ except ModuleNotFoundError as exc:
+  if exc.name != "tvDatafeed":raise
+  raise RuntimeError("Optional TradingView provider not installed; price recovery pending") from exc
  from fleet import normalize_extended
  frame=TvDatafeed().get_hist(symbol=a['ticker'],exchange='MYX',interval=Interval.in_daily,n_bars=1800)
  if frame is None or frame.empty:raise ValueError('Empty FCPO history')
