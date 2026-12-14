@@ -18,6 +18,15 @@ class RecoveryTests(unittest.TestCase):
     ids[k]=v
   for k in conflicts:ids.pop(k,None)
   ids.update({k:'' for k in plan if k not in ids and k not in conflicts})
-  records,report=replay(ROOT/'recovery-fixtures',plan,ids);self.assertEqual(len(report),211);self.assertEqual(len(records),529);self.assertEqual(len({r['id'] for r in records}),529)
+  records,report=replay(ROOT/'recovery-fixtures',plan,ids);self.assertEqual(len(report),211);self.assertEqual(len(records),541);self.assertEqual(len({r['id'] for r in records}),541)
   for r in records:
    f=json.loads(r['payload']);self.assertEqual(f['scope'],'CONSOLIDATED');self.assertIn(f['end'],plan[f['symbol']]);self.assertIn(f['period'],('ANNUAL','INSTANT'))
+  other=[json.loads(r['payload']) for r in records if json.loads(r['payload'])['code']=='OTHER_BANK_BALANCES']
+  self.assertEqual(len(other),12)
+  self.assertEqual({(f['symbol'],f['end']) for f in other}, {(symbol,f'{year}-03-31') for symbol in ('INFY','HCLTECH','BAJAJFINSV') for year in range(2023,2027)})
+  self.assertEqual(len(records)-len(other),529)
+  for f in other:
+   self.assertEqual(f['tag'].split('}')[-1],'BankBalanceOtherThanCashAndCashEquivalents')
+   self.assertEqual((f['statement'],f['period'],f['unit']),('BS','INSTANT','INR'))
+   root=ET.parse(ROOT/'recovery-fixtures'/(f['sha']+'.xml')).getroot()
+   self.assertTrue(any(e.tag==f['tag'] and e.get('contextRef')==f['context_ref'] and e.text==f['raw_value'] for e in root))
