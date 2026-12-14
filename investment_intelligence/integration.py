@@ -9,7 +9,7 @@ from .monitor import memberships,events
 
 def metadata_queries(r):
     yield 'USA',f'''WITH i AS (SELECT company_id,instrument_id,ticker FROM {r('v52_dm_instrument')} WHERE currency='USD' QUALIFY COUNT(*) OVER(PARTITION BY company_id)=1), h AS (SELECT ticker,ANY_VALUE(sector) industry FROM {r('market_holdings_current')} WHERE location='United States' AND UPPER(asset_class)='EQUITY' AND sector IS NOT NULL GROUP BY ticker HAVING COUNT(DISTINCT sector)=1), p AS (SELECT instrument_id,trading_date,close,adjusted_close FROM {r('v52_ft_daily_price')} WHERE trading_date>=DATE_SUB(CURRENT_DATE(),INTERVAL 120 DAY) QUALIFY COUNT(*) OVER(PARTITION BY instrument_id,trading_date)=1) SELECT CAST(i.company_id AS STRING) company_id,i.ticker,c.name,h.industry,p.trading_date price_date,p.close price,SAFE_DIVIDE(p.adjusted_close,LAG(p.adjusted_close,63) OVER(PARTITION BY i.instrument_id ORDER BY p.trading_date))-1 return_3m FROM i JOIN {r('v52_dm_company')} c USING(company_id) LEFT JOIN h USING(ticker) LEFT JOIN p USING(instrument_id) QUALIFY ROW_NUMBER() OVER(PARTITION BY i.company_id ORDER BY p.trading_date DESC)=1'''
-    yield 'India',f'''WITH p AS (SELECT entity_id,trading_date,close,adjusted_close FROM {r('ind_current_ft_company_daily_price')} WHERE CAST(trading_date AS DATE)>=DATE_SUB(CURRENT_DATE(),INTERVAL 120 DAY) QUALIFY ROW_NUMBER() OVER(PARTITION BY entity_id,trading_date ORDER BY retrieved DESC,source)=1) SELECT CAST(c.id AS STRING) company_id,c.symbol ticker,c.name,c.industry,p.trading_date price_date,p.close price,SAFE_DIVIDE(p.adjusted_close,LAG(p.adjusted_close,63) OVER(PARTITION BY c.id ORDER BY p.trading_date))-1 return_3m FROM {r('ind_current_dm_company')} c LEFT JOIN p ON c.id=p.entity_id QUALIFY ROW_NUMBER() OVER(PARTITION BY c.id ORDER BY p.trading_date DESC)=1'''
+    yield 'India',f'''WITH p AS (SELECT entity_id,trading_date,close,adjusted_close FROM {r('ind_current_ft_company_daily_price')} WHERE CAST(trading_date AS DATE)>=DATE_SUB(CURRENT_DATE(),INTERVAL 120 DAY) QUALIFY ROW_NUMBER() OVER(PARTITION BY entity_id,trading_date ORDER BY retrieved DESC,source)=1) SELECT CAST(c.id AS STRING) company_id,c.isin,c.symbol ticker,c.name,c.industry,p.trading_date price_date,p.close price,SAFE_DIVIDE(p.adjusted_close,LAG(p.adjusted_close,63) OVER(PARTITION BY c.id ORDER BY p.trading_date))-1 return_3m FROM {r('ind_current_dm_company')} c LEFT JOIN p ON c.id=p.entity_id QUALIFY ROW_NUMBER() OVER(PARTITION BY c.id ORDER BY p.trading_date DESC)=1'''
 
 def enrich(x):
     x=x.copy(); x['gross_margin']=x.gross/x.revenue.where(x.revenue>0);x['net_margin']=x.income/x.revenue.where(x.revenue>0);x['fcf_margin']=x.fcf/x.revenue.where(x.revenue>0);x['current_ratio']=x.current_assets/x.current_liabilities.where(x.current_liabilities>0);x['debt_assets']=x.debt/x.assets.where(x.assets>0);x['margin_change']=x.operating_margin-x.prior_margin
@@ -65,10 +65,13 @@ def main():
     history=out/'events.csv';e=pd.DataFrame(events(old,x,today),columns=['market','company_id','watchlist','event','as_of']);e=pd.concat([pd.read_csv(history,dtype={'company_id':str}),e],ignore_index=True).drop_duplicates() if history.exists() else e;e.to_csv(history,index=False)
     pd.DataFrame(sorted(memberships(x)),columns=['market','company_id','watchlist']).to_csv(out/'watchlists.csv',index=False);x.to_csv(prev,index=False);x[['market','company_id','coverage','missing_inputs']].to_csv(out/'coverage.csv',index=False)
     from .history import calculate
-    hist=calculate(raw)
+    from .india_identity import resolve_history, attach_isin
+    raw_history, india_ids = resolve_history(raw, meta)
+    hist=attach_isin(calculate(raw_history), india_ids)
     for market,g in hist.groupby('market'):
         g.to_parquet(out/f'history-{market}.parquet',index=False,compression='zstd')
-    meta[['market','company_id','ticker','name','industry']].to_csv(out/'history-identities.csv',index=False)
+    meta[['market','company_id','isin','ticker','name','industry']].to_csv(out/'history-identities.csv',index=False)
+    india_ids.assign(history_rows=india_ids['isin'].map(hist[hist.market.eq('India')].groupby('isin').size()).fillna(0).astype(int)).to_csv(out/'india-identity-coverage.csv',index=False)
     if os.getenv('INVESTMENT_ENABLE_WRITES')=='true':persist(c,ds,x,os.environ['GITHUB_RUN_ID'])
     (out/'report.json').write_text(json.dumps({'as_of':today,'companies':len(x),'quality_available':int(x.quality.notna().sum()),'valuation_available':int(x.dcf_base.notna().sum()),'vintage':'LATEST_NOT_PIT','query_budget_remaining':remaining,'peer_basis':'reported sector proxy in USA; India source industry; market relative return vs covered equal-weight universe'},indent=2))
 if __name__=='__main__':main()

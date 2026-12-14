@@ -10,8 +10,12 @@ GROUPS = {
 }
 PERCENT=set(GROUPS['Financial ratios'])-{'current_ratio','interest_coverage','cash_conversion'}
 
-def prepare(history, company, frequency):
-    h=history.loc[history.market.eq('India') & history.company_id.astype(str).eq(str(company)) & history.frequency.eq(frequency)].copy()
+def prepare(history, company, frequency, isin=None):
+    identity=history.company_id.astype(str).eq(str(company))
+    if isin is not None:
+        if 'isin' not in history: raise ValueError('ISIN publication required: rerun Investment Intelligence workflow.')
+        identity=history['isin'].astype('string').str.strip().str.upper().eq(isin)
+    h=history.loc[history.market.eq('India') & identity & history.frequency.eq(frequency)].copy()
     h['period_end']=pd.to_datetime(h.period_end,errors='coerce')
     h=h.dropna(subset=['period_end']).drop_duplicates()
     if h.period_end.duplicated().any():
@@ -43,17 +47,25 @@ def render(reader):
         history=pd.read_parquet(io.BytesIO(reader.get('history-India.parquet','investment-data')))
     except Exception as exc:
         st.warning(f'Historical publication unavailable ({type(exc).__name__}). Run the existing Investment Intelligence workflow.');return
-    ids=ids[ids.market.eq('India')].drop_duplicates('company_id');ids=ids.fillna('Unknown')
+    from investment_intelligence.india_identity import dimension
+    try:
+        verified=dimension(ids)
+    except (ValueError,KeyError) as exc:
+        st.warning(f'ISIN identity publication unavailable: {exc}. Rerun Investment Intelligence workflow.');return
+    ids=ids[ids.market.eq('India')].drop(columns='isin').merge(verified,on='company_id',validate='one_to_one').fillna('Unknown')
     if ids.empty:st.info('No India company identities published.');return
     a,b,c=st.columns(3)
     industry=a.selectbox('Industry',['All']+sorted(ids.industry.unique().tolist()))
     if industry!='All':ids=ids[ids.industry.eq(industry)]
-    ids=ids.sort_values('name').set_index('company_id')
+    ids=ids.sort_values('name').set_index('isin')
     company=b.selectbox('Company',ids.index.tolist(),format_func=lambda k:f"{ids.loc[k,'name']} — {ids.loc[k,'ticker']}")
     frequency=c.selectbox('Reporting frequency',['annual','quarterly','ttm','half-yearly'],format_func=lambda x:{'annual':'Annual','quarterly':'Quarterly','ttm':'Trailing twelve months','half-yearly':'Half-yearly'}[x])
-    try:h=prepare(history,company,frequency)
+    st.caption(f'ISIN: {company} | Company ID: {ids.loc[company,"company_id"]}')
+    try:h=prepare(history,ids.loc[company,'company_id'],frequency,isin=company)
     except ValueError as exc:st.warning(str(exc));return
-    if h.empty:st.info('No published financial observations for this company and frequency.');return
+    if h.empty:
+        available=history.loc[history.market.eq('India') & history['isin'].eq(company),'frequency'].unique().tolist()
+        st.info(f'No published financial observations for {company} at this frequency. Available frequencies: {available or "none"}.');return
     a,b=st.columns(2);unit=a.radio('Amount units',['INR crores','INR millions'],horizontal=True);mode=b.radio('Table mode',['Actual values','Year-over-year growth (%)'],horizontal=True)
     divisor=1e7 if unit=='INR crores' else 1e6
     st.caption('Earnings per share in INR; share counts unscaled; margins and returns in percent; other ratios in multiples. Quarterly cash flow is suppressed upstream until certified.')

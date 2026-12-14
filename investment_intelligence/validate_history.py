@@ -12,6 +12,10 @@ def validate(root):
         assert not frame.empty and set(frame.market)=={market}, path
         assert not frame.duplicated(['market','company_id','frequency','period_end']).any(), path
         assert not ids[ids.market.eq(market)].empty, market
+        if market=='India':
+            from .india_identity import dimension
+            mapping=dimension(ids).set_index('company_id')['isin']
+            assert 'isin' in frame and frame['isin'].eq(frame.company_id.astype(str).map(mapping)).fillna(False).all(), 'India history identity mismatch'
         assert path.stat().st_size < 95*1024**2, f'{path} exceeds safe GitHub file size'
         print(f'{market}: {len(frame)} historical rows; {path.stat().st_size} bytes')
 
