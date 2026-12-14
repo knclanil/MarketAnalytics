@@ -1,5 +1,6 @@
 name: 03 | Investment intelligence and publication
 on:
+  workflow_call:
   workflow_dispatch:
   schedule:
     - cron: '43 11 * * *'

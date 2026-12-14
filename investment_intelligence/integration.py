@@ -66,6 +66,16 @@ def main():
     pd.DataFrame(sorted(memberships(x)),columns=['market','company_id','watchlist']).to_csv(out/'watchlists.csv',index=False);x.to_csv(prev,index=False);x[['market','company_id','coverage','missing_inputs']].to_csv(out/'coverage.csv',index=False)
     from .history import calculate
     from .india_identity import resolve_history, attach_isin
+    from .nse_history import candidates, merge_history
+    from google.api_core.exceptions import NotFound
+    try:
+        table=c.get_table(ds+'.ind_annual_recovery_evidence')
+    except NotFound:
+        table=None
+    if table is not None:
+        recovered=candidates(c.list_rows(table),meta)
+        raw,added=merge_history(raw,recovered)
+        added.to_csv(out/'india-nse-history-recovered.csv',index=False)
     raw_history, india_ids = resolve_history(raw, meta)
     hist=attach_isin(calculate(raw_history), india_ids)
     for market,g in hist.groupby('market'):

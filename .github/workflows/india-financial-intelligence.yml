@@ -1,0 +1,54 @@
+name: India | Financial Data Recovery
+on:
+  workflow_dispatch:
+    inputs:
+      isin:
+        description: India Total Market ISIN or ALL
+        default: ALL
+        type: string
+      start_year:
+        description: Earliest calendar year
+        default: '2022'
+        type: string
+  schedule:
+    - cron: '15 3 * * *' 
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: fundamental-global-writer
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID || vars.GCP_PROJECT_ID }}
+      BIGQUERY_DATASET: ${{ secrets.BIGQUERY_DATASET || vars.BIGQUERY_DATASET }}
+      BIGQUERY_LOCATION: ${{ secrets.BIGQUERY_LOCATION || vars.BIGQUERY_LOCATION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-bigquery-pilot.txt -r india/requirements.txt
+      - run: python -m unittest global_core.test_annual_recovery global_core.test_taxonomy_financial global_core.test_taxonomy_registry
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER || vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT || vars.GCP_SERVICE_ACCOUNT }}
+          project_id: ${{ secrets.GCP_PROJECT_ID || vars.GCP_PROJECT_ID }}
+      - run: python -m global_core.financial_recovery --isin "$RECOVERY_ISIN" --start-year "$START_YEAR"
+        env:
+          RECOVERY_ISIN: ${{ inputs.isin || 'ALL' }}
+          START_YEAR: ${{ inputs.start_year || '2022' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: india-financial-recovery-${{ github.run_id }}
+          path: |
+            financial-recovery-output/
+  publication:
+    needs: recover
+    uses: ./.github/workflows/investment-intelligence.yml
+    secrets: inherit
