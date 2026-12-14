@@ -72,8 +72,13 @@ def main():
         table=c.get_table(ds+'.ind_annual_recovery_evidence')
     except NotFound:
         table=None
+    from .nse_scoped import build
+    records=list(c.list_rows(table)) if table is not None else []
+    scoped,conflicts=build(records,meta)
+    scoped.to_parquet(out/'history-India-NSE.parquet',index=False,compression='zstd')
+    conflicts.to_csv(out/'india-nse-conflicts.csv',index=False)
     if table is not None:
-        recovered=candidates(c.list_rows(table),meta)
+        recovered=candidates(records,meta)
         raw,added=merge_history(raw,recovered)
         added.to_csv(out/'india-nse-history-recovered.csv',index=False)
     raw_history, india_ids = resolve_history(raw, meta)

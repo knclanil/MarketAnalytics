@@ -1,6 +1,10 @@
 name: 03 | Investment intelligence and publication
 on:
   workflow_call:
+    inputs:
+      recovery_isin:
+        type: string
+        default: ALL
   workflow_dispatch:
   schedule:
     - cron: '43 11 * * *'
@@ -42,6 +46,10 @@ jobs:
       - name: Validate historical publication files
         run: |
           python -m investment_intelligence.validate_history
+      - name: Verify targeted annual financial recovery
+        env:
+          RECOVERY_ISIN: ${{ inputs.recovery_isin || 'ALL' }}
+        run: python -m investment_intelligence.validate_nse
       - name: Publish research branch
         run: |
           set -euo pipefail

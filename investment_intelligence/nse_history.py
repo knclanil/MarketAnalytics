@@ -3,19 +3,19 @@ import json
 from decimal import Decimal
 import pandas as pd
 from .engine import REGISTRY
+from .india_identity import dimension
 
 # Only directly comparable concepts. Total equity/profit are not parent-only equity/profit.
 MAP={'REVENUE':'revenue','ASSETS':'assets','CASH':'cash','CURRENT_ASSETS':'current_assets','CURRENT_LIABILITIES':'current_liabilities','PBT':'pretax','TAX':'tax','DILUTED_EPS':'eps','CFO':'ocf','CAPEX':'capex','GROSS_PROFIT':'gross'}
 
 def candidates(records, meta):
-    ids=meta[meta.market.eq('India')].set_index('isin')
+    ids=dimension(meta).set_index('isin')
     rows=[]
     records=[json.loads(r["payload"]) for r in records]
     periods={(f.get("isin"),f.get("end"),f.get("period")) for f in records if f.get("taxonomy_verified") and f.get("scope")=="CONSOLIDATED"}
     for f in records:
         if f.get('isin') not in ids.index or f.get('scope')!='CONSOLIDATED' or f.get('dimensions')!='[]' or not f.get('taxonomy_verified'):continue
         ident=ids.loc[f['isin']]
-        if f.get('symbol')!=ident.ticker:continue
         k=MAP.get(f.get('code')); freq=f.get('period')
         if not k or freq not in ('ANNUAL','QUARTERLY','INSTANT'):continue
         unit='INR/share' if k=='eps' else 'INR'

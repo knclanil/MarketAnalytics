@@ -3,10 +3,10 @@ import io
 import pandas as pd
 
 GROUPS = {
- 'Income statement': {'revenue':'Total revenue','gross':'Gross profit','ebit':'Operating income','interest':'Interest expense','pretax':'Profit before tax','tax':'Income tax','income':'Net income','eps':'Diluted earnings per share'},
- 'Balance sheet': {'assets':'Total assets','current_assets':'Current assets','cash':'Cash and cash equivalents','equity':'Common stock equity','debt':'Total debt','current_liabilities':'Current liabilities','shares':'Ordinary shares'},
- 'Cash flow': {'ocf':'Operating cash flow','capex':'Capital expenditure','da':'Depreciation and amortization','dividends':'Cash dividends paid','fcf':'Free cash flow'},
- 'Financial ratios': {'gross_margin':'Gross profit margin','operating_margin':'Operating profit margin','net_margin':'Net profit margin','roe':'Return on equity','roa':'Return on assets','roic':'Return on invested capital (proxy)','roce':'Return on capital employed','current_ratio':'Current ratio','debt_assets':'Debt to assets','interest_coverage':'Interest coverage','cash_conversion':'Operating cash flow / net income','fcf_margin':'Free cash flow margin','revenue_growth':'Revenue growth','income_growth':'Net income growth','eps_growth':'Earnings per share growth'}
+ 'Income statement': {'revenue':'Total revenue','gross':'Gross profit','ebit':'Operating income','interest':'Interest expense','pretax':'Profit before tax','tax':'Income tax','income':'Net income attributable to parent','total_profit':'Total reported profit','other_income':'Other income','total_income':'Total income','finance_cost':'Finance costs','employee_expense':'Employee expenses','material_cost':'Material costs','total_expenses':'Total expenses','depreciation_expense':'Depreciation expense','eps':'Diluted earnings per share'},
+ 'Balance sheet': {'assets':'Total assets','current_assets':'Current assets','cash':'Cash and cash equivalents','equity':'Common stock equity','total_equity':'Total reported equity','liabilities':'Total liabilities','debt':'Total debt','current_liabilities':'Current liabilities','shares':'Ordinary shares'},
+ 'Cash flow': {'ocf':'Operating cash flow','capex':'Capital expenditure','da':'Depreciation and amortization','dividends':'Cash dividends paid','fcf':'Free cash flow','investing_cash_flow':'Investing cash flow','financing_cash_flow':'Financing cash flow'},
+ 'Financial ratios': {'gross_margin':'Gross profit margin','operating_margin':'Operating profit margin','net_margin':'Net profit margin (parent)','total_profit_margin':'Total reported profit margin','roe':'Return on equity','roa':'Return on assets','roic':'Return on invested capital (proxy)','roce':'Return on capital employed','current_ratio':'Current ratio','debt_assets':'Debt to assets','interest_coverage':'Interest coverage','cash_conversion':'Operating cash flow / net income','fcf_margin':'Free cash flow margin','revenue_growth':'Revenue growth','income_growth':'Net income growth','eps_growth':'Earnings per share growth'}
 }
 PERCENT=set(GROUPS['Financial ratios'])-{'current_ratio','interest_coverage','cash_conversion'}
 
@@ -61,6 +61,16 @@ def render(reader):
     company=b.selectbox('Company',ids.index.tolist(),format_func=lambda k:f"{ids.loc[k,'name']} — {ids.loc[k,'ticker']}")
     frequency=c.selectbox('Reporting frequency',['annual','quarterly','ttm','half-yearly'],format_func=lambda x:{'annual':'Annual','quarterly':'Quarterly','ttm':'Trailing twelve months','half-yearly':'Half-yearly'}[x])
     st.caption(f'ISIN: {company} | Company ID: {ids.loc[company,"company_id"]}')
+    try:
+        scoped=pd.read_parquet(io.BytesIO(reader.get('history-India-NSE.parquet','investment-data')))
+    except Exception:
+        scoped=pd.DataFrame()
+    options=['Existing publication (scope unknown)']
+    if not scoped.empty:
+        options=[s for s in ('CONSOLIDATED','STANDALONE') if ((scoped['isin']==company)&(scoped.scope==s)).any()]+options
+    source=st.selectbox('Financial reporting scope',options)
+    if source in ('CONSOLIDATED','STANDALONE'):
+        history=scoped[scoped.scope.eq(source)]
     try:h=prepare(history,ids.loc[company,'company_id'],frequency,isin=company)
     except ValueError as exc:st.warning(str(exc));return
     if h.empty:
@@ -68,7 +78,7 @@ def render(reader):
         st.info(f'No published financial observations for {company} at this frequency. Available frequencies: {available or "none"}.');return
     a,b=st.columns(2);unit=a.radio('Amount units',['INR crores','INR millions'],horizontal=True);mode=b.radio('Table mode',['Actual values','Year-over-year growth (%)'],horizontal=True)
     divisor=1e7 if unit=='INR crores' else 1e6
-    st.caption('Earnings per share in INR; share counts unscaled; margins and returns in percent; other ratios in multiples. Quarterly cash flow is suppressed upstream until certified.')
+    st.caption('Earnings per share in INR; share counts unscaled; margins and returns in percent; other ratios in multiples. Quarterly cash flow in NSE scope views uses explicit quarterly durations; legacy quarterly cash flow remains suppressed.')
     tabs=st.tabs(list(GROUPS)+['Data coverage & methodology'])
     for tab,group in zip(tabs,GROUPS):
         with tab:
@@ -81,4 +91,4 @@ def render(reader):
     with tabs[-1]:
         keys={k:v for g in GROUPS.values() for k,v in g.items()};z=h.reindex(columns=list(keys));coverage=pd.DataFrame({'Metric':list(keys.values()),'Available periods':z.notna().sum().values,'Missing periods':z.isna().sum().values})
         st.dataframe(coverage,hide_index=True,use_container_width=True)
-        st.caption('Coverage denominator is published period rows, not expected fiscal periods. Missing values are not zero. Source scope and filing-level lineage are not present in this snapshot. Growth uses a unique prior period 350–380 days earlier and a positive denominator. No new financial data is collected by this view.')
+        st.caption('Coverage denominator is published period rows, not expected fiscal periods. Missing values are not zero. NSE scope views are isolated from the legacy publication. Conflicting values are omitted. Filing-level lineage remains in the evidence store. Growth uses a unique prior period 350–380 days earlier and a positive denominator. No new financial data is collected by this view.')

@@ -47,6 +47,7 @@ def main():
                                 except Exception as e:report.append(dict(symbol=symbol,source=url,error=str(e)))
                 except Exception as e:report.append(dict(symbol=symbol,route=route,error=str(e)))
     (out/'report.json').write_text(json.dumps(dict(selected=len(ids),attempted=attempted,deferred=len(ids)-len(attempted),blocked=client.blocked,records=len(records),details=report),indent=2))
+    (out/'facts.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in records.values()))
     publish(w,list(records.values()))
     if not records:raise RuntimeError('No taxonomy-verified evidence recovered')
 if __name__=='__main__':main()

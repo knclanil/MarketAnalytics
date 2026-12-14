@@ -52,3 +52,5 @@ jobs:
     needs: recover
     uses: ./.github/workflows/investment-intelligence.yml
     secrets: inherit
+    with:
+      recovery_isin: ${{ inputs.isin || 'ALL' }}
