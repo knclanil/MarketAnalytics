@@ -48,3 +48,11 @@ def test_shared_storage_counted_once():
     w.guard(); assert calls==[w.dataset]
     w.client.get_table=lambda ref: SimpleNamespace(num_bytes=3*1024**3)
     with pytest.raises(RuntimeError,match='storage guard'): w.guard()
+
+def test_preflight_rejects_count_mismatch():
+    w=Warehouse.__new__(Warehouse);w.dataset='p.d'
+    state={'namespace':'ind_v101','tables':{'a':{'target':'p.d.ind_g_0123456789abcdef_a','stats':{'count':2},'columns':['id']}}}
+    w.client=SimpleNamespace(get_table=lambda _:SimpleNamespace(num_rows=1,schema=[SimpleNamespace(name='id')]))
+    with pytest.raises(RuntimeError,match='metadata mismatch'):w.preflight(state)
+    w.client.get_table=lambda _:SimpleNamespace(num_rows=2,schema=[SimpleNamespace(name='id')])
+    w.preflight(state)

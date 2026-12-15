@@ -8,6 +8,8 @@ def normalize(data):
     x=data.copy(); x['market']='India'; x['company_id']=x.company_id.astype(str)
     x['period_end']=pd.to_datetime(x.period_end,errors='coerce').dt.strftime('%Y-%m-%d')
     x['value']=pd.to_numeric(x.value,errors='coerce')
+    x['frequency']=x.frequency.str.lower().str.replace('_','-',regex=False)
+    x=x[x.frequency.isin(['annual','quarterly','ttm','half-yearly','half-year','nine-monthly','nine-month'])]
     x=x.dropna(subset=KEY+['value']).drop_duplicates(KEY+['value'])
     return x.loc[~x.duplicated(KEY,keep=False),KEY+['value']]
 
@@ -45,7 +47,8 @@ def controls(data,key):
     scope=b.selectbox('Reporting scope',sorted(x.scope.unique()),key=key+'scope');x=x[x.scope.eq(scope)]
     freq=c.selectbox('Reporting frequency',sorted(x.frequency.unique(),key=lambda f:(f!='annual',f)),key=key+'freq');x=x[x.frequency.eq(freq)]
     a,b,c=st.columns(3);currencies=sorted(set(x.currency)-{'NON-MONETARY'}) or ['NON-MONETARY']
-    currency=a.selectbox('Reporting currency',currencies,format_func=lambda v:f'{v} — {x.loc[x.currency.eq(v),"isin"].nunique()} companies',key=key+'currency');x=x[x.currency.eq(currency)]
+    currency=a.selectbox('Reporting currency',['All original currencies']+currencies,key=key+'currency')
+    if currency!='All original currencies':x=x[x.currency.eq(currency)]
     labels={'PNL':'Income statement','BS':'Balance sheet','CF':'Cash flow','RATIOS':'Financial ratios'}
     statement=b.selectbox('Financial statement',sorted(x.statement.unique(),key=lambda s:(s!='PNL',s)),format_func=lambda s:labels.get(s,s),key=key+'statement')
     scale=c.selectbox('Display amounts',['Millions','Crores','Actual'],key=key+'scale')
@@ -58,17 +61,25 @@ def render(reader,universe,key,company=False):
     for error in errors:st.warning(error)
     data=select(data,universe);x,scale=controls(data,key)
     if x.empty:return
-    opts=list(x[['metric','unit']].drop_duplicates().itertuples(index=False,name=None));opts.sort(key=lambda k:(k[0].lower() not in ['total revenue','gross profit margin'], -x.loc[x.metric.eq(k[0]),'isin'].nunique(),k))
-    if company:chosen=opts
-    else:chosen=st.multiselect('Financial metrics',opts,default=opts[:1],format_func=lambda k:f'{k[0]} ({k[1]})',key=key+'metrics')
+    opts=sorted(x.metric.unique(),key=lambda k:(k.lower()!='total revenue',-x.loc[x.metric.eq(k),'isin'].nunique(),k))
+    chosen=opts if company else st.multiselect('Financial metrics',opts,default=opts[:1],key=key+'metrics')
     if not chosen:return
-    x=x.merge(pd.DataFrame(chosen,columns=['metric','unit']),on=['metric','unit']);x=display(x,scale)
-    if x.empty:return
+    x=x[x.metric.isin(chosen)].copy()
+    from investment_intelligence.stage1_coverage import comparison_year
+    x['comparison_year']=comparison_year(x.period_end)
+    x['period_label']=x.period_end
+    if x.frequency.eq('annual').all() and st.radio('Period alignment',['Comparison financial year','Exact reported date'],key=key+'alignment')=='Comparison financial year':
+        x['period_label']='FY'+x.comparison_year.astype(str)
+    x=display(x,scale)
     st.download_button('Download observations with financial metadata',x.to_csv(index=False),'financial-observations.csv',key=key+'download')
-    if company:
-        w=x.pivot(index=['metric','unit'],columns='period_end',values='value').sort_index(axis=1,ascending=False);st.dataframe(w,use_container_width=True);return
-    base=universe.set_index(['market','ticker','name']).index
-    for (metric,unit),z in x.groupby(['metric','unit']):
-        z=z.merge(universe.dropna(subset=['company_id','isin']).assign(company_id=lambda u:u.company_id.astype(str)),on=['market','company_id','isin'])
-        w=z.pivot(index=['market','ticker','name'],columns='period_end',values='value').reindex(base).sort_index(axis=1,ascending=False)
-        st.subheader(metric);st.caption(f'{unit} • {w.notna().any(axis=1).sum()}/{len(w)} holdings • {w.notna().sum().sum()}/{w.size} published cells. Blank is unavailable in selected source, scope and currency.');st.dataframe(w.reset_index(),hide_index=True,use_container_width=True)
+    st.caption('Comparison FY: January–March belongs to prior calendar year. Duration and statutory fiscal year are not certified; multiple dates in one comparison year are excluded from the pivot, not combined.')
+    for metric,z in x.groupby('metric'):
+        z=z.merge(universe.dropna(subset=['company_id','isin']).assign(company_id=lambda u:u.company_id.astype(str)).drop_duplicates(['market','company_id','isin']),on=['market','company_id','isin'])
+        z['name']=z['name']+' ('+z.currency+')'
+        keys=['market','ticker','name','unit','period_label']
+        conflict=z.duplicated(keys,keep=False)
+        if conflict.any():st.warning(f'{metric}: {conflict.sum()} observations with ambiguous comparison periods omitted from table; retained in download.')
+        w=z.loc[~conflict].pivot(index=keys[:-1],columns='period_label',values='value').sort_index(axis=1,ascending=False)
+        missing=universe.loc[~universe.ticker.isin(z.ticker),['market','ticker','name']].assign(unit='Unavailable').set_index(keys[:-1])
+        w=pd.concat([w,missing],axis=0)
+        st.subheader(metric);st.caption(f'{z.loc[~conflict,"isin"].nunique()}/{len(universe)} holdings with unambiguous published observations. No FX conversion.');st.dataframe(w.reset_index(),hide_index=True,use_container_width=True)

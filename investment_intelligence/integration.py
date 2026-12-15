@@ -54,7 +54,15 @@ def main():
             if cap>remaining:raise RuntimeError('Investment query budget exceeded')
             remaining-=cap;f=pd.DataFrame([dict(r.items()) for r in c.query(sql,job_config=bq.QueryJobConfig(maximum_bytes_billed=cap)).result()]);f['market']=market;f['company_id']=f.company_id.astype(str);frames.append(f)
         return pd.concat(frames,ignore_index=True)
-    ref=lambda n:f'`{ds}.{n}`';raw=read(queries(ref, all_india=True));meta=read(metadata_queries(ref));today=pd.Timestamp.utcnow().date().isoformat();meta['price']=pd.to_numeric(meta.price,errors='coerce').where((pd.Timestamp(today)-pd.to_datetime(meta.price_date)).dt.days.between(0,7));meta['return_3m']=pd.to_numeric(meta.return_3m,errors='coerce').where(meta.price.notna());meta['relative_3m']=meta.return_3m-meta.groupby('market').return_3m.transform('mean');meta['per_share_verified']=False;meta['bridge_verified']=False
+    from global_core.india_store import Warehouse
+    warehouse=Warehouse(); state=warehouse.manifest()
+    if not state: raise RuntimeError('India manifest unavailable')
+    warehouse.preflight(state)
+    def ref(n):
+        if n.startswith('ind_current_'):
+            return '`'+state['tables'][n[len('ind_current_'):]]['target']+'`'
+        return f'`{ds}.{n}`'
+    raw=read(queries(ref, all_india=True));meta=read(metadata_queries(ref));today=pd.Timestamp.utcnow().date().isoformat();meta['price']=pd.to_numeric(meta.price,errors='coerce').where((pd.Timestamp(today)-pd.to_datetime(meta.price_date)).dt.days.between(0,7));meta['return_3m']=pd.to_numeric(meta.return_3m,errors='coerce').where(meta.price.notna());meta['relative_3m']=meta.return_3m-meta.groupby('market').return_3m.transform('mean');meta['per_share_verified']=False;meta['bridge_verified']=False
     # Only independently certified inputs can enable valuation. Never auto-certify from ticker matching.
     cert=Path('investment_intelligence/valuation_certifications.csv')
     if cert.exists():
@@ -81,6 +89,9 @@ def main():
     canonical_rows,audit=canonical(raw,meta)
     ratios(canonical_rows).to_parquet(out/'history-India-Canonical.parquet',index=False,compression='zstd')
     audit.to_csv(out/'india-canonical-conflicts.csv',index=False)
+    from .stage1_coverage import coverage
+    coverage(canonical_rows,meta).to_csv(out/'india-financial-coverage.csv',index=False)
+    (out/'india-generation.json').write_text(json.dumps({'generation':state['generation'],'tables':state['tables']},indent=2))
     if (out/'history-India-Canonical.parquet').stat().st_size>=95*2**20:
         raise RuntimeError('Canonical history exceeds publication size guard')
     raw_history, india_ids = resolve_history(raw, meta)

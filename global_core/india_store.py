@@ -103,7 +103,9 @@ class Warehouse:
 
     def publish(self,db,previous=None,next_phase=0):
         if previous is not None: self.check_state(previous)
-        validate(db); self.guard(); generation=uuid.uuid4().hex[:16]
+        validate(db); self.guard();
+        if self.manifest()!=json.loads(json.dumps(previous)): raise RuntimeError("India manifest changed before staging")
+        generation=uuid.uuid4().hex[:16]
         state={'namespace':'ind_v101','generation':generation,'next_phase':next_phase,'objects':inventory(db),'tables':{},'retired':[]}
         created=[]
         try:
@@ -113,6 +115,7 @@ class Warehouse:
                 stats=digest(db.execute('SELECT * FROM '+ident(name)))
                 old=(previous or {}).get('tables',{}).get(name)
                 if old and old['stats']==stats and old['columns']==names:
+                    self.client.get_table(old['target'])
                     state['tables'][name]=old; continue
                 target=self.dataset+'.ind_g_'+generation+'_'+name
                 schema=self.schema(cols); self.client.create_table(self.bq.Table(target,schema=schema)); created.append(target)
@@ -128,7 +131,10 @@ class Warehouse:
                 self.guard()
             # Retain one previous generation of replaced tables for recovery.
             active={v['target'] for v in state['tables'].values()}
-            state['retired']=[v['target'] for v in (previous or {}).get('tables',{}).values() if v['target'] not in active]
+            state['retired']=sorted((set((previous or {}).get('retired',[])) | {v['target'] for v in (previous or {}).get('tables',{}).values()})-active)
+            state['rollback']={k:v for k,v in (previous or {}).items() if k not in ('rollback','retired')}
+            self.preflight(state)
+            if self.manifest()!=json.loads(json.dumps(previous)): raise RuntimeError('India manifest changed during staging')
             # Commit pointer last. Do not delete staged tables on ambiguous commit failure.
             schema=[self.bq.SchemaField('payload','STRING')]
             self.client.load_table_from_json([{'payload':json.dumps(state)}],self.pointer,job_config=self.bq.LoadJobConfig(schema=schema,write_disposition='WRITE_TRUNCATE')).result()
@@ -138,10 +144,15 @@ class Warehouse:
         if self.manifest()!=state:
             # JSON roundtrip converts tuples to lists.
             if self.manifest()!=json.loads(json.dumps(state)): raise RuntimeError('Manifest verification failed')
-        for target in (previous or {}).get('retired',[]):
-            if target not in active and target not in state['retired'] and self.owned(target):
-                self.client.delete_table(target,not_found_ok=True)
+        # No automatic deletion: readers may hold a pinned manifest. Storage guard remains fail-closed.
         return state
+
+    def preflight(self,state):
+        self.check_state(state)
+        for name,entry in state["tables"].items():
+            table=self.client.get_table(entry["target"])
+            if table.num_rows!=entry["stats"]["count"] or [f.name for f in table.schema]!=entry["columns"]:
+                raise RuntimeError("India table metadata mismatch: "+name)
 
     def restore(self,db,state):
         self.check_state(state)
