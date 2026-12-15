@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 from investment_intelligence.fundamental_scores import calculate, MODELS
 from investment_intelligence.fiscal_year import annotate,safe_pivot
+from frontend.financial_health_charts import grouped_bars
 
 STATEMENTS={'Income statement':{'revenue':'Revenue','gross':'Gross profit','ebit':'Operating profit','pretax':'Profit before tax','tax':'Income tax','income':'Net income'},'Balance sheet':{'assets':'Total assets','current_assets':'Current assets','cash':'Cash and equivalents','current_liabilities':'Current liabilities','debt':'Total debt','equity':'Equity'},'Cash flow':{'ocf':'Operating cash flow','capex':'Capital expenditure','fcf':'Free cash flow','dividends':'Dividends'}}
 
@@ -30,8 +31,22 @@ def render(reader):
     for k,label in metrics.items():
         if k not in x:continue
         a=x[['Company','period_label',k]].copy();a[k]=a[k] if tab=='Fundamental scores' else a[k]/scale
-        w,_=safe_pivot(a,['Company'],value=k);st.markdown('**'+label+'**');st.dataframe(w.style.format('{:,.2f}',na_rep='—'),use_container_width=True)
-        if not w.empty:st.line_chart(w.T.sort_index())
+        w,conflicts=safe_pivot(a,['Company'],value=k)
+        st.markdown('**'+label+'**')
+        chart_unit=unit; bounds=None; decimals=2
+        if tab=='Fundamental scores':
+            if k in ('gross_profitability','accruals'):
+                w=w*100; chart_unit='%'
+            elif k=='piotroski':
+                chart_unit='points / 9'; bounds=[0,9]; decimals=0
+            else:
+                chart_unit='points / 100'; bounds=[0,100]
+        st.caption(chart_unit)
+        if conflicts:st.warning(f'{conflicts} ambiguous observations omitted.')
+        st.dataframe(w.style.format('{:,.2f}',na_rep='—'),use_container_width=True)
+        if not w.empty and w.notna().any().any():
+            st.plotly_chart(grouped_bars(w,label,chart_unit,[labels[c] for c in choices],bounds,decimals),use_container_width=True,key=f'health-bars-{market}-{k}')
+        else:st.caption('No available observations to chart.')
     if tab=='Fundamental scores':
         st.caption('Piotroski requires nine verified signals. Custom scores require all components and at least five industry peers per metric. No backtest certification.')
         st.dataframe(x[['Company','period_label','piotroski_inputs']+[k for k in x if k.startswith('f_')]],hide_index=True)
