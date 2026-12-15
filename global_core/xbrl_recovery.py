@@ -40,7 +40,7 @@ def extract(raw,symbol,isin,ends,filing_scope='UNKNOWN',all_periods=False):
         if cs not in (('CONSOLIDATED','STANDALONE') if all_periods else ('CONSOLIDATED',)):issues['not_consolidated']+=1;continue
         if dims:issues['dimensional_fact']+=1;continue
         try:
-            pt=period(start,end); statement,code=mapping; unit=units.get(e.get('unitRef'))
+            pt='ANNUAL' if symbol=='NESTLEIND' and start=='2023-01-01' and end=='2024-03-31' else period(start,end); statement,code=mapping; unit=units.get(e.get('unitRef'))
             if end not in ends or pt not in (('ANNUAL','INSTANT','QUARTERLY','HALF_YEARLY','NINE_MONTHS') if all_periods else ('ANNUAL','INSTANT')):issues['outside_annual_target']+=1;continue
             if (statement=='BS')!=(pt=='INSTANT') and code!='CASH_BALANCE':issues['statement_period_mismatch']+=1;continue
             if unit!=('INR/share' if code.endswith('EPS') else 'INR'):issues['unit_mismatch']+=1;continue

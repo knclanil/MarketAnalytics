@@ -1,0 +1,7 @@
+# NSE recovery patch
+
+The existing daily India Financial Data Recovery workflow now plans annual core evidence gaps (revenue, pretax profit, assets and operating cash flow), prioritizes Nestlé and skips previously stored source URLs. It searches the reporting year and following filing year. Coverage artifacts compare the same bounded grid before and after persistence. The grid assumes March year ends except historical Nestlé calendar years; it is not a statutory expectation and does not cover all metrics or quarters. Existing warehouse evidence remains append-only.
+
+Scoped publication now reports conflict variants, evidence and diagnostic categories. Cross-filing disagreements remain unresolved unless explicit verified supersession metadata is supplied. No live exchange revision verification adapter is included; the resolver contract is tested but existing records lack that metadata. Do not treat a diagnosis as proof of root cause. Nestlé's exact 15-month transition is admitted in extraction and scoped publication; actual recovery depends on accessible filings. Annual comparisons downstream must not assume this transition is twelve months. No canonical financial table changes are made.
+
+Run the existing India Financial Data Recovery workflow after deploying. Inspect coverage-before.json, coverage-after.json, coverage-summary.json, report.json and publication india-nse-conflicts.csv. Live warehouse access was not available during patch development; the 4,740 baseline conflicts and actual recovery remain unverified.

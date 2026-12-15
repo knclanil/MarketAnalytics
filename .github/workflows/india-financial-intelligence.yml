@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements-bigquery-pilot.txt -r india/requirements.txt
-      - run: python -m unittest global_core.test_annual_recovery global_core.test_taxonomy_financial global_core.test_taxonomy_registry
+      - run: python -m unittest global_core.test_annual_recovery global_core.test_taxonomy_financial global_core.test_taxonomy_registry investment_intelligence.test_nse_resolution investment_intelligence.test_nse_scoped
       - uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER || vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}

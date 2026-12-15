@@ -4,6 +4,8 @@ from datetime import date
 from pathlib import Path
 from .annual_recovery import Warehouse,NSE,publish,metadata,ET
 from .taxonomy_financial import registry,index,normalize
+from .recovery_gaps import gaps
+from google.api_core.exceptions import NotFound
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--isin',default='ALL');p.add_argument('--start-year',type=int,default=2022);p.add_argument('--seconds',type=int,default=2400);a=p.parse_args()
@@ -20,17 +22,22 @@ def main():
     for path in sorted(Path('recovery-fixtures').glob('*.xml')):
         raw=path.read_bytes();symbols=metadata(ET.fromstring(raw),'Symbol')
         if len(symbols)==1 and next(iter(symbols)) in ids:process(raw,next(iter(symbols)),str(path))
-    # Prioritize companies with no substantive canonical revenue, then rotate daily for bounded progress.
-    target=state['tables']; ref=lambda n:'`'+target[n]['target']+'`'
-    sql=f"SELECT DISTINCT f.company_id FROM {ref('ft_financials')} f JOIN {ref('dm_metric')} m ON f.metric_id=m.id WHERE m.label='Total Revenue' AND SAFE_CAST(f.value_text AS BIGNUMERIC) IS NOT NULL"
-    covered={r.company_id for r in w.client.query(sql,job_config=w.bq.QueryJobConfig(maximum_bytes_billed=2*1024**3)).result()}
-    company_ids={r['symbol']:r['id'] for r in w.client.list_rows(w.client.get_table(target['dm_company']['target']))}
-    symbols=sorted(ids,key=lambda s:(company_ids[s] in covered,hashlib.sha256((str(date.today())+s).encode()).hexdigest()))
-    seen=set();attempted=[]
+    try:
+        existing=list(w.client.list_rows(w.client.get_table(w.dataset+'.ind_annual_recovery_evidence')))
+    except NotFound:
+        existing=[]
+    before=gaps(ids,existing,a.start_year)
+    (out/'coverage-before.json').write_text(json.dumps(before))
+    pending=gaps(ids,existing+list(records.values()),a.start_year)
+    plan={}
+    for g in pending:
+        if g['status']!='AVAILABLE':plan.setdefault(g['symbol'],set()).add(int(g['end'][:4]))
+    symbols=sorted(plan,key=lambda s:(s!='NESTLEIND',hashlib.sha256((str(date.today())+s).encode()).hexdigest()))
+    seen={json.loads(r['payload']).get('source') for r in existing};attempted=[]
     for symbol in symbols:
         if client.blocked or time.monotonic()>=deadline:break
         attempted.append(symbol)
-        for year in range(date.today().year,a.start_year-1,-1):
+        for year in sorted(plan[symbol] | {y+1 for y in plan[symbol] if y<date.today().year},reverse=True):
             if client.blocked or time.monotonic()>=deadline:break
             for route in ['corporates-financial-results']+(['integrated-filing-results'] if year>=2024 else []):
                 if client.blocked or time.monotonic()>=deadline:break
@@ -49,5 +56,12 @@ def main():
     (out/'report.json').write_text(json.dumps(dict(selected=len(ids),attempted=attempted,deferred=len(ids)-len(attempted),blocked=client.blocked,records=len(records),details=report),indent=2))
     (out/'facts.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in records.values()))
     publish(w,list(records.values()))
-    if not records:raise RuntimeError('No taxonomy-verified evidence recovered')
+    try:
+        persisted=list(w.client.list_rows(w.client.get_table(w.dataset+'.ind_annual_recovery_evidence')))
+    except NotFound:
+        persisted=[]
+    after=gaps(ids,persisted,a.start_year)
+    (out/'coverage-after.json').write_text(json.dumps(after))
+    from collections import Counter
+    (out/'coverage-summary.json').write_text(json.dumps({'before':Counter(g['status'] for g in before),'after':Counter(g['status'] for g in after),'baseline':'core annual NSE evidence only'},indent=2))
 if __name__=='__main__':main()
