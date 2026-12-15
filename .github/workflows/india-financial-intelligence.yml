@@ -32,12 +32,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements-bigquery-pilot.txt -r india/requirements.txt
-      - run: python -m unittest global_core.test_annual_recovery global_core.test_taxonomy_financial global_core.test_taxonomy_registry investment_intelligence.test_nse_resolution investment_intelligence.test_nse_scoped
+      - run: python -m unittest global_core.test_annual_recovery global_core.test_taxonomy_financial global_core.test_taxonomy_registry investment_intelligence.test_nse_resolution investment_intelligence.test_nse_scoped global_core.test_xbrl_context
       - uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER || vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ secrets.GCP_SERVICE_ACCOUNT || vars.GCP_SERVICE_ACCOUNT }}
           project_id: ${{ secrets.GCP_PROJECT_ID || vars.GCP_PROJECT_ID }}
+      - uses: actions/cache@v4
+        with:
+          path: financial-recovery-cache
+          key: nse-xml-v2-${{ github.run_id }}
+          restore-keys: nse-xml-v2-
       - run: python -m global_core.financial_recovery --isin "$RECOVERY_ISIN" --start-year "$START_YEAR"
         env:
           RECOVERY_ISIN: ${{ inputs.isin || 'ALL' }}

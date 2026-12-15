@@ -6,6 +6,7 @@ import pandas as pd
 from .india_identity import dimension
 from .nse_history import MAP
 from .nse_resolution import resolve, evidence
+from .nse_evidence import active_records
 
 # Total profit/equity are deliberately distinct from parent-only measures.
 EXTRA = {'NET_PROFIT':'total_profit','EQUITY':'total_equity','LIABILITIES':'liabilities',
@@ -18,7 +19,7 @@ EXTRA = {'NET_PROFIT':'total_profit','EQUITY':'total_equity','LIABILITIES':'liab
 def build(records, meta):
     ids=dimension(meta).set_index('isin').company_id.to_dict()
     groups=defaultdict(list); periods=set(); inst=[]
-    for r in records:
+    for r in active_records(records):
         f=json.loads(r['payload']); isin=f.get('isin'); scope=f.get('scope'); freq=f.get('period'); code=f.get('code')
         if isin not in ids or scope not in ('CONSOLIDATED','STANDALONE') or not f.get('taxonomy_verified') or f.get('dimensions')!='[]':continue
         key=MAP.get(code) or EXTRA.get(code)
@@ -29,13 +30,13 @@ def build(records, meta):
         except (ValueError,TypeError,InvalidOperation,KeyError):continue
         base=(isin,scope,end)
         if freq=='INSTANT' and f.get('statement')=='BS':inst.append((base,key,f));continue
-        if freq not in ('ANNUAL','QUARTERLY','HALF_YEARLY') or start is None or pd.isna(start):continue
+        if freq not in ('ANNUAL','QUARTERLY','HALF_YEARLY','NINE_MONTHS') or start is None or pd.isna(start):continue
         days=(end-start).days+1
-        if not {'ANNUAL':350<=days<=375 or (isin=='INE239A01024' and str(start.date())=='2023-01-01' and str(end.date())=='2024-03-31'),'QUARTERLY':80<=days<=100,'HALF_YEARLY':170<=days<=195}[freq]:continue
+        if not {'ANNUAL':350<=days<=375 or (isin=='INE239A01024' and str(start.date())=='2023-01-01' and str(end.date())=='2024-03-31'),'QUARTERLY':80<=days<=100,'HALF_YEARLY':170<=days<=195,'NINE_MONTHS':260<=days<=285}[freq]:continue
         if f.get('statement') not in ('PNL','CF'):continue
         freq=freq.lower().replace('_','-'); periods.add(base+(freq,));groups[base+(freq,key)].append(f)
     for base,key,f in inst:
-        for freq in ('annual','quarterly','half-yearly'):
+        for freq in ('annual','quarterly','half-yearly','nine-months'):
             if base+(freq,) in periods:groups[base+(freq,key)].append(f)
     rows={}; conflicts=[]
     for (isin,scope,end,freq,key),values in groups.items():

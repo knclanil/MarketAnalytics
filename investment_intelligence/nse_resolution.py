@@ -25,4 +25,4 @@ def resolve(facts):
 
 
 def evidence(facts):
-    return json.dumps([{k:f.get(k) for k in ('sha','source','tag','start','end','value','decimals','context_ref')} for f in facts],sort_keys=True)
+    return json.dumps([{k:f.get(k) for k in ('sha','source','tag','start','end','value','decimals','context_ref','context_start','context_end','period_evidence','scope','unit','dimensions')} for f in facts],sort_keys=True)

@@ -113,3 +113,5 @@ The workflow also runs Mondays at 06:45 UTC. To run locally after installing `re
 ## Expand beyond S&P 500
 
 See [Company coverage guide](docs/EXPANDING_COMPANY_COVERAGE.md) for adding explicit tickers, mid/small-cap CSV lists, and SEC ticker-feed issuers without changing the database schema.
+
+XBRL period repair and deployment: [XBRL_RELEASE.md](XBRL_RELEASE.md).

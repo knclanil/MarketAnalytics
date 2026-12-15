@@ -3,12 +3,13 @@ from collections import defaultdict
 from datetime import date
 from decimal import Decimal
 import json
+from investment_intelligence.nse_evidence import active_records
 
 CORE={'REVENUE','PBT','ASSETS','CFO'}
 
 def gaps(ids, records, start_year, today=None):
     today=today or date.today(); values=defaultdict(set); observed=defaultdict(set)
-    for r in records:
+    for r in active_records(records):
         f=json.loads(r['payload'])
         if f.get('taxonomy_verified') and f.get('dimensions')=='[]' and f.get('scope') in ('STANDALONE','CONSOLIDATED') and f.get('period') in ('ANNUAL','INSTANT'):
             values[f['isin'],f['end'],f['scope'],f['code']].add(Decimal(f['value'])); observed[f['isin'],f['end']].add(f['scope'])

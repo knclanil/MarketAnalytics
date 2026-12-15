@@ -4,6 +4,7 @@ from decimal import Decimal
 import pandas as pd
 from .engine import REGISTRY
 from .india_identity import dimension
+from .nse_evidence import active_records
 
 # Only directly comparable concepts. Total equity/profit are not parent-only equity/profit.
 MAP={'REVENUE':'revenue','ASSETS':'assets','CASH':'cash','CURRENT_ASSETS':'current_assets','CURRENT_LIABILITIES':'current_liabilities','PBT':'pretax','TAX':'tax','DILUTED_EPS':'eps','CFO':'ocf','CAPEX':'capex','GROSS_PROFIT':'gross'}
@@ -11,7 +12,7 @@ MAP={'REVENUE':'revenue','ASSETS':'assets','CASH':'cash','CURRENT_ASSETS':'curre
 def candidates(records, meta):
     ids=dimension(meta).set_index('isin')
     rows=[]
-    records=[json.loads(r["payload"]) for r in records]
+    records=[json.loads(r["payload"]) for r in active_records(records)]
     periods={(f.get("isin"),f.get("end"),f.get("period")) for f in records if f.get("taxonomy_verified") and f.get("scope")=="CONSOLIDATED"}
     for f in records:
         if f.get('isin') not in ids.index or f.get('scope')!='CONSOLIDATED' or f.get('dimensions')!='[]' or not f.get('taxonomy_verified'):continue

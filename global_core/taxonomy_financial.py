@@ -21,6 +21,9 @@ def normalize(raw,symbol,isin,concepts):
     ends={e.text for c in root.findall(XI+'context') for e in c.iter() if e.tag in (XI+'endDate',XI+'instant') and e.text}
     facts,issues=extract(raw,symbol,isin,ends,all_periods=True)
     issues=Counter(issues); result=[]
+    for e in root:
+        if e.get("unitRef") and local(e.tag) not in MAP and local(e.tag) not in EXTRA and local(e.tag)!="BankBalanceOtherThanCashAndCashEquivalents":
+            issues["unmapped_tag:"+e.tag]+=1
     for f in facts:
         expected='instant' if f['period']=='INSTANT' else 'duration'
         if concepts.get(f['tag'])!={expected}:
