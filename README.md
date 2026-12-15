@@ -1,3 +1,7 @@
+## Fiscal year release deployment
+
+See [deployment instructions](DEPLOYMENT_FY.md).
+
 # Repository operations (v4.3.2.10)
 
 See [repository and database operations](docs/REPOSITORY_AND_DATABASE_OPERATIONS.md) for the read-only storage inventory and cleanup plan. Historical release notes are in `docs/releases/`.

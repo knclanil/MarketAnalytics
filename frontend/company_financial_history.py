@@ -20,7 +20,7 @@ def prepare(history, company, frequency, isin=None):
     h=h.dropna(subset=['period_end']).drop_duplicates()
     if h.period_end.duplicated().any():
         raise ValueError('Conflicting period rows in published history; no arbitrary selection made.')
-    return h.set_index('period_end').sort_index()
+    h=h.set_index('period_end').sort_index();h.attrs['frequency']=frequency;return h
 
 def table(h, group, divisor=1e7, mode='Actual values'):
     keys=list(GROUPS[group]); v=h.reindex(columns=keys).apply(pd.to_numeric,errors='coerce')
@@ -35,7 +35,11 @@ def table(h, group, divisor=1e7, mode='Actual values'):
             if k in PERCENT:v[k]*=100
             elif group!='Financial ratios' and k not in ('eps','shares'):v[k]/=divisor
     v=v.rename(columns=GROUPS[group]).T
-    v.columns=v.columns.strftime('%Y-%m-%d')
+    from investment_intelligence.fiscal_year import period_labels
+    v.columns=period_labels(pd.Series(v.columns),h.attrs.get('frequency')=='annual').tolist()
+    ambiguous=v.columns.duplicated(keep=False)
+    v.loc[:,ambiguous]=float('nan')
+    v=v.loc[:,~v.columns.duplicated()]
     return v.iloc[:,::-1]
 
 def render(reader):

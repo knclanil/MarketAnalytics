@@ -10,7 +10,9 @@ def comparison(data, universe, currency, frequency, statement, metric, unit):
     x=x.merge(u,on=['market','company_id','isin'],validate='many_to_many')
     x['period_end']=pd.to_datetime(x.period_end).dt.strftime('%Y-%m-%d')
     x=x.drop_duplicates(keys+['period_end','value']);x=x[~x.duplicated(keys+['period_end'],keep=False)]
-    return x.pivot(index=keys,columns='period_end',values='value').reindex(base).sort_index(axis=1,ascending=False)
+    from investment_intelligence.fiscal_year import annotate, safe_pivot
+    w,_=safe_pivot(annotate(x),keys)
+    return w.reindex(base)
 
 def render(data,universe):
     import streamlit as st

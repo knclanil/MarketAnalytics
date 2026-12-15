@@ -11,7 +11,7 @@ def normalize(data):
     x['frequency']=x.frequency.str.lower().str.replace('_','-',regex=False)
     x=x[x.frequency.isin(['annual','quarterly','ttm','half-yearly','half-year','nine-monthly','nine-month'])]
     x=x.dropna(subset=KEY+['value']).drop_duplicates(KEY+['value'])
-    return x.loc[~x.duplicated(KEY,keep=False),KEY+['value']]
+    return x.loc[~x.duplicated(KEY,keep=False),KEY+['value']+[k for k in ['period_start'] if k in x]]
 
 def load(reader):
     from frontend.company_financial_history import GROUPS,PERCENT
@@ -24,7 +24,7 @@ def load(reader):
                 for group,metrics in GROUPS.items():
                     for k,label in metrics.items():
                         if k not in x:continue
-                        z=x[keys+[k]].rename(columns={k:'value'}).copy()
+                        z=x[keys+[k]+(['period_start'] if 'period_start' in x else [])].rename(columns={k:'value'}).copy()
                         z['source']='NSE filings';z['currency']='INR';z['statement']={'Income statement':'PNL','Balance sheet':'BS','Cash flow':'CF','Financial ratios':'RATIOS'}[group]
                         z['metric']=label;z['unit']='RATIO' if k in PERCENT else 'MULTIPLE' if group=='Financial ratios' else 'INR/share' if k=='eps' else 'SHARES' if k=='shares' else 'INR';parts.append(z)
                 x=pd.concat(parts,ignore_index=True)
@@ -65,21 +65,20 @@ def render(reader,universe,key,company=False):
     chosen=opts if company else st.multiselect('Financial metrics',opts,default=opts[:1],key=key+'metrics')
     if not chosen:return
     x=x[x.metric.isin(chosen)].copy()
-    from investment_intelligence.stage1_coverage import comparison_year
-    x['comparison_year']=comparison_year(x.period_end)
-    x['period_label']=x.period_end
-    if x.frequency.eq('annual').all() and st.radio('Period alignment',['Comparison financial year','Exact reported date'],key=key+'alignment')=='Comparison financial year':
-        x['period_label']='FY'+x.comparison_year.astype(str)
+    from investment_intelligence.fiscal_year import annotate, safe_pivot
+    x=annotate(x)
+    if x.frequency.eq('annual').all() and st.radio('Period alignment',['Financial year (FY26, FY25…)','Exact reported date'],key=key+'alignment')=='Exact reported date':
+        x['period_label']=x.period_end
     x=display(x,scale)
     st.download_button('Download observations with financial metadata',x.to_csv(index=False),'financial-observations.csv',key=key+'download')
-    st.caption('Comparison FY: January–March belongs to prior calendar year. Duration and statutory fiscal year are not certified; multiple dates in one comparison year are excluded from the pivot, not combined.')
+    st.caption('FY is the reporting period-end year, not a synchronized reporting calendar. Exact dates remain in the observation export. Multiple annual dates in one FY are not combined; duration is unknown unless supplied by the source.')
     for metric,z in x.groupby('metric'):
         z=z.merge(universe.dropna(subset=['company_id','isin']).assign(company_id=lambda u:u.company_id.astype(str)).drop_duplicates(['market','company_id','isin']),on=['market','company_id','isin'])
         z['name']=z['name']+' ('+z.currency+')'
         keys=['market','ticker','name','unit','period_label']
         conflict=z.duplicated(keys,keep=False)
-        if conflict.any():st.warning(f'{metric}: {conflict.sum()} observations with ambiguous comparison periods omitted from table; retained in download.')
-        w=z.loc[~conflict].pivot(index=keys[:-1],columns='period_label',values='value').sort_index(axis=1,ascending=False)
+        if conflict.any():st.warning(f'{metric}: {conflict.sum()} observations with ambiguous financial periods omitted from table; retained in download.')
+        w,_=safe_pivot(z,keys[:-1])
         missing=universe.loc[~universe.ticker.isin(z.ticker),['market','ticker','name']].assign(unit='Unavailable').set_index(keys[:-1])
         w=pd.concat([w,missing],axis=0)
-        st.subheader(metric);st.caption(f'{z.loc[~conflict,"isin"].nunique()}/{len(universe)} holdings with unambiguous published observations. No FX conversion.');st.dataframe(w.reset_index(),hide_index=True,use_container_width=True)
+        st.subheader(metric);st.caption(f'{z.loc[~conflict,"isin"].nunique()}/{len(universe)} holdings with unambiguous published observations. No FX conversion.');st.dataframe(w.reset_index(),hide_index=True,use_container_width=True);st.download_button('Download '+metric+' table',w.reset_index().to_csv(index=False),metric+'-financial-table.csv',key=key+'table_'+metric)

@@ -5,7 +5,7 @@ import streamlit as st
 from frontend.investment_table import GROUPS,LABELS,PERCENT
 
 def render(reader,market):
-    st.caption('Current holdings applied retrospectively • latest-revision financials • exact period ends, not synchronized fiscal quarters. Quarterly cash flow and annualized capital returns are suppressed until certified.')
+    st.caption('Current holdings applied retrospectively • latest-revision financials • annual FY labels use reporting end year; other frequencies use exact dates. Quarterly cash flow and annualized capital returns are suppressed until certified.')
     markets=['USA','India'] if market=='All' else [market]
     def failure(path, branch, exc):
         status=getattr(getattr(exc,'response',None),'status_code',None)
@@ -58,11 +58,14 @@ def render(reader,market):
     dims=st.multiselect('Financial dimensions',list(GROUPS),default=['Profitability','Capital efficiency']); opts=list(dict.fromkeys(k for d in dims for k in GROUPS[d])); metrics=st.multiselect('Metrics',opts,default=opts,format_func=lambda k:LABELS.get(k,k)); freq=st.multiselect('Reporting frequency',['quarterly','annual','ttm','half-yearly'],default=['quarterly','annual']); mode=st.selectbox('Analysis',['Actual values','Peer rank','Peer percentile','Relative to peer median','Consistency']);
     if not metrics:return
     for f in freq:
-        st.subheader(f.title());z=hist[hist.frequency.eq(f)];periods=sorted(z.period_end.unique(),reverse=True)
+        st.subheader(f.title());z=hist[hist.frequency.eq(f)].copy();from investment_intelligence.fiscal_year import annotate, safe_pivot
+        z=annotate(z);periods=sorted(z.period_label.unique(),reverse=True)
         if not periods:st.info('No published observations for this frequency.');continue
         base=universe.set_index(['market','ticker','name']).index
         for k in metrics:
-            st.markdown('**'+LABELS.get(k,k)+'**'); v=z.reindex(columns=['market','ticker','name','period_end',k]);v[k]=pd.to_numeric(v[k],errors='coerce'); w=v.pivot(index=['market','ticker','name'],columns='period_end',values=k).reindex(index=base,columns=periods); coverage=w.notna().sum(axis=1);st.caption(f'{int(coverage.gt(0).sum())}/{len(w)} holdings with observations; {int(w.notna().sum().sum())}/{w.size} cells available.')
+            st.markdown('**'+LABELS.get(k,k)+'**'); v=z.reindex(columns=['market','ticker','name','period_label',k]);v[k]=pd.to_numeric(v[k],errors='coerce'); w,conflicts=safe_pivot(v,['market','ticker','name'],value=k);w=w.reindex(index=base,columns=periods);
+            if conflicts:st.warning(f'{conflicts} ambiguous observations omitted; exact dates retained in source history.')
+            coverage=w.notna().sum(axis=1);st.caption(f'{int(coverage.gt(0).sum())}/{len(w)} holdings with observations; {int(w.notna().sum().sum())}/{w.size} cells available.')
             if mode=='Peer rank':w=w.groupby(level='market').rank(ascending=k in ['debt_assets','earnings_volatility','margin_stability'],method='min')
             elif mode=='Peer percentile':w=w.groupby(level='market').rank(ascending=k not in ['debt_assets','earnings_volatility','margin_stability'],pct=True)*100
             elif mode=='Relative to peer median':w=w-w.groupby(level='market').transform('median')

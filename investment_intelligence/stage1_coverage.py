@@ -2,8 +2,8 @@
 import pandas as pd
 
 def comparison_year(dates):
-    d=pd.to_datetime(dates,errors='coerce')
-    return d.dt.year-d.dt.month.le(3).astype(int)
+    from .fiscal_year import fiscal_year
+    return fiscal_year(dates)
 
 def coverage(rows,meta):
     x=rows[rows.frequency.eq('annual') & rows.unit.eq(rows.currency)].copy()
