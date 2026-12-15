@@ -5,6 +5,7 @@ import streamlit as st
 from frontend.investment_table import render_table,LABELS
 
 SECTIONS={
+ 'Financial health':['Financial Health Overview'],
  'Find companies':['Opportunity Scanner','Business Quality','Economic Moats','Industry Leaders','Fundamental Lifecycle','Market Alignment'],
  'Company financials':['Historical Financials — India','Company Research'],
  'Compare holdings':['Historical Holdings Comparison'],
@@ -20,6 +21,9 @@ def render(reader):
     views=SECTIONS[section]
     view=st.radio('Analysis',views,horizontal=True,key='investment_view_'+section) if len(views)>1 else views[0]
     st.divider()
+    if view=='Financial Health Overview':
+        from frontend.financial_health import render as health
+        health(reader);return
     if view=='Historical Financials — India':
         from frontend.company_financial_history import render as financial_history
         financial_history(reader);return
