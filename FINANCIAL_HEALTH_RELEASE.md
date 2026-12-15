@@ -7,3 +7,6 @@ Not implemented: remaining academic models (Mohanram, original QMJ, Altman, Bene
 
 ### Grouped bar comparison update
 Financial Health historical metric and score charts now use Plotly grouped bars, with fiscal years ascending, stable company colors within a selection, explicit units, missing observations omitted and negative values retained. Ratio scores display as percentages; bounded scores use their native ranges. Other dashboard pages are unchanged. Two chart unit tests passed locally; live Streamlit and production data were not tested. This remains a candidate, not the complete release.
+
+### Company-first grouped bars
+Historical charts now group by company, with chronological financial-year bars within each company and a year-based color legend. Missing values remain blank. Applies to Financial Health only.
