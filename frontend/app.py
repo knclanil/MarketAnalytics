@@ -40,6 +40,14 @@ if scope=='Wiki':
     st.title('Analytical Wiki')
     from frontend.wiki import render_wiki
     render_wiki()
+    from frontend.wiki_company_links import render as render_company_links
+    try:
+        directory_reader = reader(secret('DASHBOARD_REPO','knclanil/MarketAnalytics'),secret('DASHBOARD_TOKEN',''),os.getenv('DASHBOARD_LOCAL',''))
+        directory_ref, directory_manifest = directory_reader.manifest()
+    except Exception:
+        st.info('Published company directory unavailable.')
+    else:
+        render_company_links(directory_reader, directory_ref, directory_manifest)
     for market in BENCH:
         st.subheader(market)
         st.dataframe(pd.DataFrame([{'Category':c,'Exposure':n,'Source identifier':t} for c in (['country','asset','sector','factor'] if market=='Global' else ['asset','sector','factor']) for t,n in universe(market,c).items()]),hide_index=True)
