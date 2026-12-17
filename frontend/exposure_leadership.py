@@ -62,10 +62,11 @@ def render(reader,ref,manifest,scope,cat,links,companies,rows,columns,key):
         f=reader.read(ref,manifest,path); cols=[x for x in ['ticker','as_of','CMF_1W','CMF_1M','CMF_3M','RVOL'] if x in f]
         z=z.merge(f[cols].drop_duplicates('ticker'),on='ticker',how='left'); fields+=cols[1:]
     else: fields+=list(dict.fromkeys(['Relative '+period,'Relative 1M','Relative 3M','Relative 6M','Relative 1Y','Change 3M']))
-    sort='Relative '+period if view=='All companies' else 'Change 3M'
-    z=z.sort_values(sort,ascending=view=='Weakening leaders',na_position='last')
+    order=st.selectbox('Rank sorting',['Best to worst','Worst to best'],key=key+'-rank-sort')
+    z=z.sort_values(['Percentile','Relative '+period,'ticker','group'],ascending=[order=='Worst to best',order=='Worst to best',True,True],na_position='last')
+    fields=list(dict.fromkeys(['Rank','Percentile']+fields))
     if view=='Company history':
-        options=sorted(z.ticker.unique())
+        options=z.ticker.drop_duplicates().tolist()
         names=z.drop_duplicates('ticker').set_index('ticker')['name'].to_dict()
         selected=st.multiselect('Companies to compare',options,default=options[:min(3,len(options))],format_func=lambda t: f'{names[t]} ({t})',key=key+'-history-companies')
         if not selected:
@@ -81,13 +82,15 @@ def render(reader,ref,manifest,scope,cat,links,companies,rows,columns,key):
             else: st.info('No historical percentile observations for the selected relationships.')
         with st.expander('Historical comparison table and export'):
             matrix=q.pivot(index='Company / peer',columns='Date',values='Percentile').sort_index(axis=1)
+            labels=z['name'].astype(str)+' ('+z.ticker.astype(str)+') · '+z.group.astype(str)
+            matrix=matrix.reindex(labels[labels.isin(matrix.index)].drop_duplicates())
             matrix.columns=[d.strftime('%Y-%m-%d') for d in matrix.columns]
             st.dataframe(matrix,use_container_width=True)
             st.download_button('Download historical percentiles',q.to_csv(index=False),f'{scope}-{cat}-company-history.csv','text/csv',key=key+'-history-csv')
     table=z[[f for f in dict.fromkeys(fields) if f in z]].rename(columns={'name':'Company','group':'Peer group','Change 3M':'Rank change (3M)'}).copy()
     # price_returns already produces percentage units; relative returns are percentage points.
     formats={f:st.column_config.NumberColumn(format='%.2f%%' if f.startswith('Relative ') else '%.1f') for f in table.select_dtypes(include='number').columns}
-    st.caption('Relative returns are percentage-point differences against covered peers.')
+    st.caption('Rank 1 is best within its peer group. Sorting uses current peer percentile (100 is strongest), then relative return; missing ranks appear last. Relative returns are percentage-point differences against covered peers.')
     st.dataframe(table,height=380,hide_index=True,use_container_width=True,column_config=formats)
     a,b=st.columns([1,2]); a.download_button('Download results',z.to_csv(index=False),f'{scope}-{cat}-leadership.csv','text/csv',key=key+'-lead-csv')
     with b.expander('How to interpret this view'):
