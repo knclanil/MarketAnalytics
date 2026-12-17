@@ -1,7 +1,7 @@
 """Comparison-first financial charts; missing observations are never zero-filled."""
 import plotly.graph_objects as go
 
-PALETTE = ['#397C89', '#6375A6', '#B8874C', '#758D68', '#A66C82', '#577DAB', '#8D8174', '#7C7199']
+PALETTE = ['#94A3B8','#64748B','#52769A','#334155','#0F766E','#A16207','#7C7199','#8299B0']
 
 
 def grouped_bars(wide, label, unit, companies, bounds=None, decimals=2):

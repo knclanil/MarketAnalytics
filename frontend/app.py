@@ -16,14 +16,18 @@ from rotation.coverage import quilt_rows,shared_global_prices,rotation_status
 from plotly.colors import qualitative
 from frontend.responsive import CSS,shade
 from rotation.hierarchy import classes as asset_classes, subcategories, level, exposures_level, quadrant, unique_colors, PALETTE as ROTATION_COLORS
-st.set_page_config(page_title='Market Intelligence',layout='wide')
+from frontend.design_system import configure_charts, style_chart, metric_ribbon
+st.set_page_config(page_title='MarketAnalytics',layout='wide',initial_sidebar_state='collapsed')
+configure_charts()
 st.markdown(CSS,unsafe_allow_html=True)
 @st.cache_resource
 def reader(repo,token,local):return Reader(repo,token,local)
 def secret(k,d):
     try:return st.secrets.get(k,d)
     except (FileNotFoundError,KeyError):return d
-scope=st.radio('Market',['Global','USA','India','Investment Intelligence','Macro Outlook','Economic Research','Wiki'],horizontal=True,key='market_navigation',label_visibility='collapsed')
+st.markdown('### MarketAnalytics')
+with st.container(key='main_navigation'):
+    scope=st.radio('Market',['Global','USA','India','Investment Intelligence','Macro Outlook','Economic Research','Wiki'],horizontal=True,key='market_navigation',label_visibility='collapsed')
 with st.sidebar:
     st.header('Market navigation')
     for market in ['Global','USA','India','Investment Intelligence','Macro Outlook','Economic Research','Wiki']:
@@ -66,6 +70,7 @@ if scope=='Wiki':
     except Exception:st.info('Published coverage audit unavailable.')
     st.stop()
 cat=st.radio('Rotation',['country','asset','sector','factor','holdings','correlation'] if scope=='Global' else ['asset','sector','factor','holdings','flow','attribution','correlation'],format_func=lambda x:'Correlation & Relationships' if x=='correlation' else 'Leadership & Attribution' if x=='attribution' else 'Money Flow' if x=='flow' else 'Holdings Intelligence' if x=='holdings' else x.title()+' Rotation',horizontal=True,key=scope+'rotation',label_visibility='collapsed')
+st.title(f'{scope} · '+ {'holdings':'Holdings Intelligence','flow':'Money Flow','attribution':'Leadership & Attribution','correlation':'Correlation & Relationships'}.get(cat,cat.title()+' Rotation'))
 key=scope+':'+cat+':'
 try:
     r=reader(secret('DASHBOARD_REPO','knclanil/MarketAnalytics'),secret('DASHBOARD_TOKEN',''),os.getenv('DASHBOARD_LOCAL',''));ref,m=r.manifest()
@@ -227,19 +232,24 @@ def opacity(t):return 1 if not focus or t in focus else .16
 latest=p.apply(lambda s:s.last_valid_index()); stale=latest.map(lambda x:pd.notna(x) and (pd.Timestamp.today().normalize()-x).days>7)
 
 
+valid=q[period].dropna()
+metric_ribbon(st,[('Leading exposure',labels[valid.idxmax()] if len(valid) else '—',f'{valid.max():+.2%}' if len(valid) else None),('Median return',f'{valid.median():+.2%}' if len(valid) else '—',None),('Positive breadth',f'{valid.gt(0).mean():.1%}' if len(valid) else '—',None),('Return coverage',f'{len(valid)} / {len(chosen)}',None)])
+
 def show(f,title):
-    f.update_layout(title=title,height=height,template='plotly_dark',paper_bgcolor='#142131',plot_bgcolor='#142131',margin=dict(l=10,r=10,t=45,b=30),showlegend=legends,legend=dict(font=dict(size=10),orientation='v',x=1,y=1),autosize=True);st.plotly_chart(f,use_container_width=True,key=key+title)
-left,right=st.columns(2) if display in ('Auto','Dashboard') else (st.container(),st.container())
+    f.update_layout(title=title,height=height,template='plotly_white+market_slate',paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',margin=dict(l=10,r=10,t=45,b=30),showlegend=legends,legend=dict(font=dict(size=10),orientation='v',x=1,y=1),autosize=True)
+    with st.container(border=True):
+        st.plotly_chart(style_chart(f, unified=title.startswith('Historical')),use_container_width=True,key=key+title)
+left,right=st.columns([2,1]) if display in ('Auto','Dashboard') else (st.container(),st.container())
 with left:
     if active is None or active=='Market Leadership':
-        with st.container(height=height+30):
-            v=q[period].dropna()*100;f=go.Figure(go.Bar(x=v,y=[labels[t] for t in v.index],orientation='h',marker=dict(color=[color(t) for t in v.index],opacity=[opacity(t) for t in v.index]),text=[f'{x:+.2f}%' for x in v]));f.update_yaxes(autorange='reversed');f.update_layout(height=max(height,len(v)*24+100));f.update_layout(title='Market Leadership by Exposure',template='plotly_dark',paper_bgcolor='#142131',plot_bgcolor='#142131',margin=dict(l=10,r=10,t=45,b=30));st.plotly_chart(f,use_container_width=True,key=key+'bars')
+        with st.container(border=True):
+            v=q[period].dropna()*100;f=go.Figure(go.Bar(x=v,y=[labels[t] for t in v.index],orientation='h',marker=dict(color=[color(t) for t in v.index],opacity=[opacity(t) for t in v.index]),text=[f'{x:+.2f}%' for x in v]));f.update_yaxes(autorange='reversed');f.update_layout(height=max(height,len(v)*24+100));f.update_layout(title='Market Leadership by Exposure',template='plotly_white+market_slate',paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',margin=dict(l=10,r=10,t=45,b=30));st.plotly_chart(f,use_container_width=True,key=key+'bars')
 with right:
     if active is None or active=='Return Quilt':
         st.markdown('**Multi-period Return Quilt (%)**');visible=quilt_rows(q,show_unavailable);table=visible.rename(index=labels)*100;
         st.caption(f'{len(q)-len(visible)} entirely unavailable rows hidden; blank cells indicate missing returns.')
         table.insert(0,'Rotation status',[statuses[t] for t in visible.index])
-        st.dataframe(table.style.apply(lambda row:['border: 2px solid #FBBF24' if any(row.name==labels[t] or row.name.endswith(' / '+labels[t]) for t in focus) else '' for _ in row],axis=1).map(lambda v:'color: '+ROTATION_COLORS[v],subset=['Rotation status']).format('{:+.2f}',subset=list(PERIODS),na_rep='').map(lambda v:'background-color: #245448' if pd.notna(v) and v>0 else 'background-color: #633b40' if pd.notna(v) and v<0 else '',subset=list(PERIODS)),height=height,use_container_width=True,key=key+'quilt')
+        st.dataframe(table.style.apply(lambda row:['border: 2px solid #FBBF24' if any(row.name==labels[t] or row.name.endswith(' / '+labels[t]) for t in focus) else '' for _ in row],axis=1).map(lambda v:'color: '+ROTATION_COLORS[v],subset=['Rotation status']).format('{:+.2f}',subset=list(PERIODS),na_rep='').map(lambda v:'background-color: #DCFCE7; color: #166534' if pd.notna(v) and v>0 else 'background-color: #FEE2E2; color: #991B1B' if pd.notna(v) and v<0 else '',subset=list(PERIODS)),height=height,use_container_width=True,key=key+'quilt')
 left,right=st.columns(2) if display in ('Auto','Dashboard') else (st.container(),st.container())
 with left:
     if active is None or active=='Relative Rotation Graph':
@@ -248,12 +258,12 @@ with left:
         for t in chosen:
             z,reason=rotations[t]
             if proxy[t]==choice and choice is not None and not benchmark.loc[start:end].dropna().empty:
-                f.add_scatter(x=[100],y=[100],mode='markers+text',text=['Benchmark'],textposition='bottom center',name=benchmark_name+' (benchmark)',marker=dict(symbol='diamond',size=13,color='white'),hovertemplate=benchmark_name+' — neutral (100, 100)<extra></extra>')
+                f.add_scatter(x=[100],y=[100],mode='markers+text',text=['Benchmark'],textposition='bottom center',name=benchmark_name+' (benchmark)',marker=dict(symbol='diamond',size=13,color='#475569'),hovertemplate=benchmark_name+' — neutral (100, 100)<extra></extra>')
                 continue
             if z.empty:missing.append({'Exposure':labels[t],'Reason':reason});continue
             add_trail(f,z,labels[t],list(labels).index(t),t in focus,bool(focus),color=color(t),arrows=arrows,rotation_colors=color_mode=='Rotation Quadrant')
         if choice not in [proxy[t] for t in chosen] and not benchmark.loc[start:end].dropna().empty:
-            f.add_scatter(x=[100],y=[100],mode='markers+text',text=['Benchmark'],textposition='bottom center',name=benchmark_name+' (benchmark)',marker=dict(symbol='diamond',size=13,color='white'))
+            f.add_scatter(x=[100],y=[100],mode='markers+text',text=['Benchmark'],textposition='bottom center',name=benchmark_name+' (benchmark)',marker=dict(symbol='diamond',size=13,color='#475569'))
         f.update_xaxes(rangemode='normal');
         f.add_vline(x=100,line_dash='dash');f.add_hline(y=100,line_dash='dash');f.update_xaxes(title='Relative Strength');f.update_yaxes(title='Relative Momentum')
         for x,y,text in [(0,1,'Improving'),(1,1,'Leading'),(0,0,'Lagging'),(1,0,'Weakening')]:f.add_annotation(x=x,y=y,xref='paper',yref='paper',text=text,showarrow=False,xanchor='left' if x==0 else 'right',yanchor='top' if y==1 else 'bottom')
@@ -276,11 +286,11 @@ with right:
                 f.add_scatter(x=z.index,y=z[{'Relative Performance':'relative','Absolute Performance':'p','Excess Return':'excess'}[mode]],name=labels[t],mode='lines',line=line_style(t),opacity=opacity(t))
                 if mode=='Absolute Performance' and t in focus:
                     f.add_scatter(x=z.index,y=z.b,name=benchmark_name+' vs '+labels[t],mode='lines',line=dict(color=color(t),dash='dot'),showlegend=False)
-            if mode!='Absolute Performance':f.add_hline(y=100 if mode=='Relative Performance' else 0,line_dash='dash',line_color='white')
+            if mode!='Absolute Performance':f.add_hline(y=100 if mode=='Relative Performance' else 0,line_dash='dash',line_color='#475569')
             else:
                 z=benchmark.loc[start:end].dropna();
-                if len(z):f.add_scatter(x=z.index,y=z/z.iloc[0]*100,name=benchmark_name,line=dict(color='white',dash='dash'))
-        if mode=='Absolute Performance':st.caption('Pairwise start dates may differ; dotted benchmark lines match highlighted exposures. White dashed line uses the benchmark’s first available date.')
+                if len(z):f.add_scatter(x=z.index,y=z/z.iloc[0]*100,name=benchmark_name,line=dict(color='#475569',dash='dash'))
+        if mode=='Absolute Performance':st.caption('Pairwise start dates may differ; dotted benchmark lines match highlighted exposures. Slate dashed line uses the benchmark’s first available date.')
         show(f,'Historical Performance vs. Benchmark' if mode!='Historical Rank' else 'Historical Leadership Rank')
 if benchmark.empty:st.warning('Comparison benchmark unavailable. Relative charts require publication of benchmark components; absolute returns remain available.')
 if cat in ('sector','factor') and scope != 'Global':

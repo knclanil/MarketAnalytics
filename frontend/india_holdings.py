@@ -77,7 +77,7 @@ def render(reader,ref,manifest,scope="India"):
     for kind,symbol in [(k,'hexagon' if k=='Factor' else 'circle') for k in kinds]:
         g=[k for k in pos if nodes[k]['kind']==kind]
         fig.add_scatter(x=[pos[k][0] for k in g],y=[pos[k][1] for k in g],mode='markers+text' if kind!='Company' or len(g)<=35 else 'markers',text=[nodes[k]['name'] for k in g],textposition='middle right',customdata=g,hovertext=[f"{nodes[k]['name']} | {nodes[k]['status']} | Return: {nodes[k]['return_pct']}%" for k in g],hoverinfo='text',name=kind,marker=dict(symbol=symbol,size=10 if kind=='Company' else 20,color=[PALETTE[nodes[k]['status']] for k in g],opacity=[1 if kind!='Company' or k in active else .2 for k in g]))
-    fig.update_layout(height=760,template='plotly_dark',xaxis=dict(tickvals=list(range(len(kinds))),ticktext=kinds,range=[-.25,len(kinds)-.35]),yaxis=dict(visible=False),margin=dict(l=10,r=10,t=10,b=30),dragmode='pan',clickmode='event+select')
+    fig.update_layout(height=760,template='plotly_white',xaxis=dict(tickvals=list(range(len(kinds))),ticktext=kinds,range=[-.25,len(kinds)-.35]),yaxis=dict(visible=False),margin=dict(l=10,r=10,t=10,b=30),dragmode='pan',clickmode='event+select')
     st.caption(f'{len(companies)} companies calculated • {len(edges)} reported relationships • {len(active)} highlighted • {sum(nodes[k]["status"]!="Unavailable" for k in companies)} with market rotation. Graph paginated, calculations are not.')
     st.caption('Node color = market rotation; edge color = rotation relative to connected index. '+ ' | '.join(PALETTE))
     selection=st.plotly_chart(fig,use_container_width=True,on_select='rerun',selection_mode='points',key='holdings_graph')

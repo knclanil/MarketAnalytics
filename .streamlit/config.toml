@@ -1,6 +1,9 @@
 [theme]
-base="dark"
-primaryColor="#69bba0"
-backgroundColor="#101b29"
-secondaryBackgroundColor="#1c2c3e"
-textColor="#e1e9f1"
+base="light"
+primaryColor="#334155"
+backgroundColor="#F8FAFC"
+secondaryBackgroundColor="#E2E8F0"
+textColor="#0F172A"
+font="sans serif"
+[client]
+toolbarMode="minimal"

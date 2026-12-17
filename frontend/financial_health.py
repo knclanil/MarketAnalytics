@@ -9,6 +9,7 @@ from frontend.financial_health_charts import grouped_bars
 STATEMENTS={'Income statement':{'revenue':'Revenue','gross':'Gross profit','ebit':'Operating profit','pretax':'Profit before tax','tax':'Income tax','income':'Net income'},'Balance sheet':{'assets':'Total assets','current_assets':'Current assets','cash':'Cash and equivalents','current_liabilities':'Current liabilities','debt':'Total debt','equity':'Equity'},'Cash flow':{'ocf':'Operating cash flow','capex':'Capital expenditure','fcf':'Free cash flow','dividends':'Dividends'}}
 
 def render(reader):
+    st.subheader('Financial Health')
     market=st.radio('Financial health market',['India','USA'],horizontal=True)
     try:
         ids=pd.read_csv(io.BytesIO(reader.get('history-identities.csv','investment-data')),dtype={'company_id':str});ids=ids[ids.market.eq(market)]
@@ -22,7 +23,8 @@ def render(reader):
     if x.empty:st.info('No annual observations.');return
     year=st.selectbox('Ranking financial year',sorted(x.year.unique(),reverse=True),format_func=lambda y:f'FY{y%100:02d}')
     z=x[x.year.eq(year)];st.metric('Companies with combined score',f'{z.combined_score.notna().sum()} / {len(u)}')
-    st.dataframe(z[['Company']+list(MODELS)].rename(columns=MODELS).sort_values(MODELS['combined_score'],ascending=False),hide_index=True,use_container_width=True)
+    with st.expander('Fundamental score ranking',expanded=False):
+        st.dataframe(z[['Company']+list(MODELS)].rename(columns=MODELS).sort_values(MODELS['combined_score'],ascending=False),hide_index=True,use_container_width=True)
     choices=st.multiselect('Compare companies',list(labels),default=list(labels)[:3],format_func=lambda k:labels[k]);x=x[x.company_id.isin(choices)];x=annotate(x)
     scale=1e7 if market=='India' else 1e6;unit='₹ crore' if market=='India' else 'USD million'
     st.caption(f'Financial amounts in {unit}; missing values remain blank. Scores are research estimates, not validated return predictions.')
@@ -43,10 +45,12 @@ def render(reader):
                 chart_unit='points / 100'; bounds=[0,100]
         st.caption(chart_unit)
         if conflicts:st.warning(f'{conflicts} ambiguous observations omitted.')
-        st.dataframe(w.style.format('{:,.2f}',na_rep='—'),use_container_width=True)
         if not w.empty and w.notna().any().any():
-            st.plotly_chart(grouped_bars(w,label,chart_unit,[labels[c] for c in choices],bounds,decimals),use_container_width=True,key=f'health-bars-{market}-{k}')
+            with st.container(border=True):
+                st.plotly_chart(grouped_bars(w,label,chart_unit,[labels[c] for c in choices],bounds,decimals),use_container_width=True,key=f'health-bars-{market}-{k}')
         else:st.caption('No available observations to chart.')
+        with st.expander('Detailed '+label+' table'):
+            st.dataframe(w.style.format('{:,.2f}',na_rep='—'),use_container_width=True)
     if tab=='Fundamental scores':
         st.caption('Piotroski requires nine verified signals. Custom scores require all components and at least five industry peers per metric. No backtest certification.')
         st.dataframe(x[['Company','period_label','piotroski_inputs']+[k for k in x if k.startswith('f_')]],hide_index=True)

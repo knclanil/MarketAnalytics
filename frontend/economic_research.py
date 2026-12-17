@@ -18,12 +18,14 @@ def render(repo,token):
         st.caption('Collection timestamp: '+snapshot['updated']+' | Descriptions are publisher feed excerpts, not independent analysis.')
         rows=sorted(snapshot['publications'],key=lambda r:r['last_seen'])
         latest={r['id']:r for r in rows}; rows=list(latest.values())
-        region=st.radio('Source geography',['All','Global','USA','India'],horizontal=True)
-        kinds=st.multiselect('Source type',sorted({r['type'] for r in rows}))
-        q=st.text_input('Search titles, authors, institutions and descriptions').casefold()
+        a,b,c=st.columns([1,1,2])
+        region=a.selectbox('Source geography',['All','Global','USA','India'])
+        kinds=b.multiselect('Source type',sorted({r['type'] for r in rows}))
+        q=c.text_input('Search research').casefold()
         rows=[r for r in rows if (region=='All' or r['region']==region) and (not kinds or r['type'] in kinds) and q in ' '.join(str(r.get(k,'')) for k in ['title','author','institution','description']).casefold()]
         rows.sort(key=lambda r:r.get('published') or '',reverse=True)
-        st.write(f'{len(rows)} publications')
+        from frontend.design_system import metric_ribbon
+        metric_ribbon(st,[('Matching publications',len(rows),None),('Institutions',len({r['institution'] for r in rows}),None),('RBI publications',sum('reserve bank of india' in r['institution'].casefold() or r['institution'].casefold().startswith('rbi') for r in rows),None),('Dated publications',sum(bool(r.get('published')) for r in rows),None)])
         if not rows:st.info('No matching publications. Run the Economic research collection workflow to populate the archive.')
         if rows:
             st.download_button('Export filtered publications',pd.DataFrame(rows).to_csv(index=False),'economic-research.csv','text/csv')
