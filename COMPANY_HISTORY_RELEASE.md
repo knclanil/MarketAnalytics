@@ -1,0 +1,1 @@
+Company history now supports multiple companies, grouped bars or lines, exact peer relationship filtering, historical matrix and CSV. Default first three alphabetical tickers. No calculation changes. Streamlit browser testing pending. Deploy both frontend files together.

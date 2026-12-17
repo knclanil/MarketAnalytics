@@ -3,7 +3,7 @@ import inspect
 import logging
 import pandas as pd
 import streamlit as st
-import plotly.express as px
+from frontend.company_history_comparison import comparison_history, comparison_chart
 from rotation.exposure_leadership import analyze
 from rotation.money_flow import PERIODS
 
@@ -65,10 +65,25 @@ def render(reader,ref,manifest,scope,cat,links,companies,rows,columns,key):
     sort='Relative '+period if view=='All companies' else 'Change 3M'
     z=z.sort_values(sort,ascending=view=='Weakening leaders',na_position='last')
     if view=='Company history':
-        t=st.selectbox('Company',sorted(z.ticker.unique()),format_func=lambda t: str(z.loc[z.ticker.eq(t),'name'].iloc[0])+' ('+str(t)+')',key=key+'-history-ticker')
-        z=z[z.ticker.eq(t)]
-        q=h[h.ticker.eq(t)&h.group.isin(z.group)].sort_values('Date')
-        fig=px.line(q,x='Date',y='Percentile',color='group',markers=True); fig.update_yaxes(range=[0,100]); fig.update_layout(height=280,margin=dict(l=10,r=10,t=10,b=10)); st.plotly_chart(fig,use_container_width=True)
+        options=sorted(z.ticker.unique())
+        names=z.drop_duplicates('ticker').set_index('ticker')['name'].to_dict()
+        selected=st.multiselect('Companies to compare',options,default=options[:min(3,len(options))],format_func=lambda t: f'{names[t]} ({t})',key=key+'-history-companies')
+        if not selected:
+            st.info('Select at least one company to compare.'); return
+        z=z[z.ticker.isin(selected)]
+        q=comparison_history(h,z)
+        with st.container(border=True):
+            st.subheader('Historical peer percentile comparison')
+            mode=st.radio('Chart type',['Grouped bars','Lines'],horizontal=True,key=key+'-history-chart')
+            st.caption('Each series represents a company within its own peer group. Higher percentile is stronger; different peer groups are not identical benchmarks.')
+            if q.Percentile.notna().any():
+                st.plotly_chart(comparison_chart(q,mode),use_container_width=True)
+            else: st.info('No historical percentile observations for the selected relationships.')
+        with st.expander('Historical comparison table and export'):
+            matrix=q.pivot(index='Company / peer',columns='Date',values='Percentile').sort_index(axis=1)
+            matrix.columns=[d.strftime('%Y-%m-%d') for d in matrix.columns]
+            st.dataframe(matrix,use_container_width=True)
+            st.download_button('Download historical percentiles',q.to_csv(index=False),f'{scope}-{cat}-company-history.csv','text/csv',key=key+'-history-csv')
     table=z[[f for f in dict.fromkeys(fields) if f in z]].rename(columns={'name':'Company','group':'Peer group','Change 3M':'Rank change (3M)'}).copy()
     # price_returns already produces percentage units; relative returns are percentage points.
     formats={f:st.column_config.NumberColumn(format='%.2f%%' if f.startswith('Relative ') else '%.1f') for f in table.select_dtypes(include='number').columns}
