@@ -1,0 +1,11 @@
+[
+{"id":"fed","institution":"Federal Reserve","region":"USA","type":"Central bank","url":"https://www.federalreserve.gov/feeds/press_all.xml"},
+{"id":"fed_speeches","institution":"Federal Reserve","region":"USA","type":"Central bank","url":"https://www.federalreserve.gov/feeds/speeches.xml"},
+{"id":"ecb","institution":"European Central Bank","region":"Global","type":"Central bank","url":"https://www.ecb.europa.eu/rss/press.html"},
+{"id":"bis","institution":"Bank for International Settlements","region":"Global","type":"Institution","url":"https://www.bis.org/doclist/all.rss"},
+{"id":"fred","institution":"FRED Blog","region":"USA","type":"Economists","url":"https://fredblog.stlouisfed.org/feed/"},
+{"id":"rbi","institution":"Reserve Bank of India","region":"India","type":"Central bank","url":"https://www.rbi.org.in/Scripts/RSS.aspx"},
+{"id":"ing","institution":"ING Think","region":"Global","type":"Bank","url":"https://think.ing.com/rss/"},
+{"id":"damodaran","institution":"Aswath Damodaran","region":"Global","type":"Economists","url":"https://aswathdamodaran.blogspot.com/feeds/posts/default"},
+{"id":"nber","institution":"NBER","region":"Global","type":"Academic research","url":"https://www.nber.org/rss/new.xml"}
+]

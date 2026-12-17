@@ -1,0 +1,56 @@
+name: Economic research collection
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */2 * * *'
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: economic-research
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests feedparser google-cloud-bigquery
+      - name: Restore archive
+        run: |
+          mkdir -p research-output
+          if git ls-remote --exit-code origin refs/heads/economic-research-data; then
+            git fetch --depth=1 origin refs/heads/economic-research-data
+            git archive FETCH_HEAD | tar -x -C research-output
+          fi
+      - uses: google-github-actions/auth@v2
+        if: vars.RESEARCH_BIGQUERY == '1'
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER || vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT || vars.GCP_SERVICE_ACCOUNT }}
+          project_id: ${{ secrets.GCP_PROJECT_ID || vars.GCP_PROJECT_ID }}
+      - run: python -m economic_research.collect
+        env:
+          RESEARCH_BIGQUERY: ${{ vars.RESEARCH_BIGQUERY }}
+          GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID || vars.GCP_PROJECT_ID }}
+          BIGQUERY_DATASET: ${{ secrets.BIGQUERY_DATASET || vars.BIGQUERY_DATASET }}
+          BIGQUERY_LOCATION: ${{ secrets.BIGQUERY_LOCATION || vars.BIGQUERY_LOCATION }}
+      - name: Publish archive
+        run: |
+          set -euo pipefail
+          old=$(git ls-remote origin refs/heads/economic-research-data | cut -f1)
+          export GIT_INDEX_FILE=$(mktemp)
+          rm "$GIT_INDEX_FILE"
+          root="$PWD"
+          (cd research-output && git --git-dir="$root/.git" --work-tree="$PWD" add -f --all -- .)
+          tree=$(git write-tree)
+          commit=$(git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit-tree "$tree" -m 'Publish economic research')
+          git push --force-with-lease="refs/heads/economic-research-data:$old" origin "$commit:refs/heads/economic-research-data"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: economic-research-${{ github.run_id }}
+          path: research-output/

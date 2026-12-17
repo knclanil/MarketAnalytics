@@ -23,10 +23,10 @@ def reader(repo,token,local):return Reader(repo,token,local)
 def secret(k,d):
     try:return st.secrets.get(k,d)
     except (FileNotFoundError,KeyError):return d
-scope=st.radio('Market',['Global','USA','India','Investment Intelligence','Macro Outlook','Wiki'],horizontal=True,key='market_navigation',label_visibility='collapsed')
+scope=st.radio('Market',['Global','USA','India','Investment Intelligence','Macro Outlook','Economic Research','Wiki'],horizontal=True,key='market_navigation',label_visibility='collapsed')
 with st.sidebar:
     st.header('Market navigation')
-    for market in ['Global','USA','India','Investment Intelligence','Macro Outlook','Wiki']:
+    for market in ['Global','USA','India','Investment Intelligence','Macro Outlook','Economic Research','Wiki']:
         st.button(market, key='nav_'+market, use_container_width=True, disabled=scope==market, on_click=lambda m=market: st.session_state.update(market_navigation=m))
 if scope=='Investment Intelligence':
     from frontend.investment import render
@@ -35,6 +35,10 @@ if scope=='Investment Intelligence':
 if scope=='Macro Outlook':
     from frontend.macro_outlook import render
     render()
+    st.stop()
+if scope=='Economic Research':
+    from frontend.economic_research import render
+    render(secret('DASHBOARD_REPO','knclanil/MarketAnalytics'),secret('DASHBOARD_TOKEN',''))
     st.stop()
 if scope=='Wiki':
     st.title('Analytical Wiki')
