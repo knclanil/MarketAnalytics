@@ -1,0 +1,2 @@
+# Rotation defaults
+Global, USA and India market rotation pages now default to Last 1 Month (calendar month offset from the latest available price date), 1M ranking and Group ranking by rotation enabled. Existing session preferences remain respected; Reset time filters also clears rotation grouping preferences. No calculation or data schema changes. Compile and calendar checks passed; live Streamlit testing not performed. Deploy by merging frontend/app.py and rotation/calendar_filters.py or the full archive.

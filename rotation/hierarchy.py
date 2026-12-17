@@ -30,7 +30,7 @@ def level(scope,labels,p,cls=None,sub=None):
         k='node:'+node;names[k]=node;mapping[k]=t
         out[k]=p[t] if t in p else float('nan')
     return names,out,mapping
-PALETTE={'Leading':'#34D399','Improving':'#60A5FA','Weakening':'#FBBF24','Lagging':'#F87171','Neutral':'#94A3B8','Unavailable':'#64748B'}
+PALETTE={'Leading':'#398574','Improving':'#527DA8','Weakening':'#C49A55','Lagging':'#BC7171','Neutral':'#94A3B8','Unavailable':'#64748B'}
 def quadrant(rs,rm):
     if pd.isna(rs) or pd.isna(rm):return 'Unavailable'
     if abs(rs-100)<1e-9 or abs(rm-100)<1e-9:return 'Neutral'

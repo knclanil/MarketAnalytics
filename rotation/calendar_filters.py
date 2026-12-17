@@ -1,6 +1,6 @@
 """Calendar definitions are stored independently of resolved dates."""
 import pandas as pd
-QUICK={'Last 7 Days':('days',7),'Last 30 Days':('days',30),'Last 90 Days':('days',90),**{f'Last {n} Months':('months',n) for n in (3,6)},**{f'Last {n} Year'+('s' if n!=1 else ''):('years',n) for n in (1,2,3,5,10)}}
+QUICK={'Last 7 Days':('days',7),'Last 30 Days':('days',30),'Last 90 Days':('days',90),'Last 1 Month':('months',1),**{f'Last {n} Months':('months',n) for n in (3,6)},**{f'Last {n} Year'+('s' if n!=1 else ''):('years',n) for n in (1,2,3,5,10)}}
 OPTIONS=list(QUICK)+['Month to Date','Quarter to Date','Year to Date','Previous Month','Previous Quarter','Previous Year','All Available History','Custom Relative','Custom Absolute']
 def resolve(choice,end,first,n=1,unit='months',start=None,finish=None):
     end=pd.Timestamp(end);first=pd.Timestamp(first)

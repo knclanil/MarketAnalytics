@@ -23,25 +23,25 @@ def test_navigation(tmp_path,monkeypatch):
     monkeypatch.setenv('DASHBOARD_LOCAL',str(tmp_path))
     app=AppTest.from_file(str(Path(__file__).with_name('app.py')),default_timeout=90).run()
     for market in ['Global','USA','India','Wiki','Global']:
-        app.radio(key="market_navigation").set_value(market).run()
+        app.button_group(key="market_navigation").set_value(market).run()
         assert not app.exception and not app.error, (market, [e.value for e in app.error], [e.value for e in app.exception])
         if market=='Wiki':continue
         for cat in (['country','asset','sector','factor'] if market=='Global' else ['asset','sector','factor']):
-            app.radio(key=market+"rotation").set_value(cat).run()
+            app.button_group(key=market+"rotation").set_value(cat).run()
             assert not app.exception and not app.error, (market, [e.value for e in app.error], [e.value for e in app.exception])
             prefix='widget:'+market+':'+cat+(':All exposures:None:' if cat=='asset' else ':')
             assert {prefix+'selection',prefix+'rrg_focus'} <= {w.key for w in app.multiselect}
         app.multiselect(key='widget:'+market+':'+cat+':selection').set_value([]).run()
         assert not app.exception and not app.error, (market, [e.value for e in app.error], [e.value for e in app.exception])
-        app.radio(key=market+"rotation").set_value('holdings').run()
+        app.button_group(key=market+"rotation").set_value('holdings').run()
         assert not app.exception and not app.error, (market, [e.value for e in app.error], [e.value for e in app.exception])
         assert any('Holdings membership snapshot unavailable' in w.value for w in app.warning)
 
-        app.radio(key=market+'rotation').set_value('correlation').run()
+        app.button_group(key=market+'rotation').set_value('correlation').run()
         assert not app.exception and not app.error, (market, [e.value for e in app.error], [e.value for e in app.exception])
         assert any(t.value == 'Correlation & Relationships' for t in app.title), (market, [t.value for t in app.title])
 
         if market != 'Global':
-            app.radio(key=market+"rotation").set_value('flow').run()
+            app.button_group(key=market+"rotation").set_value('flow').run()
             assert not app.exception and not app.error
             assert any('Money flow requires' in x.value for x in app.info)

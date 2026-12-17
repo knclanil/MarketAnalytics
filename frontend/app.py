@@ -27,11 +27,12 @@ def secret(k,d):
     except (FileNotFoundError,KeyError):return d
 st.markdown('### MarketAnalytics')
 with st.container(key='main_navigation'):
-    scope=st.radio('Market',['Global','USA','India','Investment Intelligence','Macro Outlook','Economic Research','Wiki'],horizontal=True,key='market_navigation',label_visibility='collapsed')
+    scope=st.segmented_control('Market',['Global','USA','India','Investment Intelligence','Macro Outlook','Economic Research','Wiki'],default='Global',key='market_navigation',label_visibility='collapsed')
 with st.sidebar:
     st.header('Market navigation')
     for market in ['Global','USA','India','Investment Intelligence','Macro Outlook','Economic Research','Wiki']:
         st.button(market, key='nav_'+market, use_container_width=True, disabled=scope==market, on_click=lambda m=market: st.session_state.update(market_navigation=m))
+if scope is None:st.info('Select a market or research workspace.');st.stop()
 if scope=='Investment Intelligence':
     from frontend.investment import render
     render(reader(secret('DASHBOARD_REPO','knclanil/MarketAnalytics'),secret('DASHBOARD_TOKEN',''),os.getenv('INVESTMENT_LOCAL','')))
@@ -69,7 +70,8 @@ if scope=='Wiki':
         else:st.info('Coverage audit requires a new publication.')
     except Exception:st.info('Published coverage audit unavailable.')
     st.stop()
-cat=st.radio('Rotation',['country','asset','sector','factor','holdings','correlation'] if scope=='Global' else ['asset','sector','factor','holdings','flow','attribution','correlation'],format_func=lambda x:'Correlation & Relationships' if x=='correlation' else 'Leadership & Attribution' if x=='attribution' else 'Money Flow' if x=='flow' else 'Holdings Intelligence' if x=='holdings' else x.title()+' Rotation',horizontal=True,key=scope+'rotation',label_visibility='collapsed')
+cat=st.segmented_control('Rotation',['country','asset','sector','factor','holdings','correlation'] if scope=='Global' else ['asset','sector','factor','holdings','flow','attribution','correlation'],format_func=lambda x:'Correlation & Relationships' if x=='correlation' else 'Leadership & Attribution' if x=='attribution' else 'Money Flow' if x=='flow' else 'Holdings Intelligence' if x=='holdings' else x.title()+' Rotation',default='country' if scope=='Global' else 'asset',key=scope+'rotation',label_visibility='collapsed')
+if cat is None:st.stop()
 st.title(f'{scope} · '+ {'holdings':'Holdings Intelligence','flow':'Money Flow','attribution':'Leadership & Attribution','correlation':'Correlation & Relationships'}.get(cat,cat.title()+' Rotation'))
 key=scope+':'+cat+':'
 try:
@@ -123,11 +125,13 @@ def saved(widget, label, name, *args, **kwargs):
     return value
 # Reserve toolbar slots before computing analytics; later widgets render in these slots.
 with st.container(key='compact_filters'):
-    date_col, rank_col, bench_col, filter_col = st.columns([1.2, .8, 1.6, 1])
-    hierarchy_col, selection_col, highlight_col, settings_col = st.columns(4)
+    date_col, rank_col, bench_col, selection_col, advanced_col = st.columns([1.1,.8,1.2,1.1,1])
+    advanced = advanced_col.popover('Advanced filters',use_container_width=True)
+    hierarchy_col = filter_col = highlight_col = settings_col = advanced
     summary_slot=st.empty()
-with date_col.popover('Date range / as-of',use_container_width=True):
-    window=saved(st.selectbox,'Date range','time:window',OPTIONS,index=OPTIONS.index("Last 1 Year"))
+with date_col:
+    window=saved(st.selectbox,'Date range','time:window',OPTIONS,index=OPTIONS.index("Last 1 Month"))
+with advanced:
     endpoint=saved(st.selectbox,'As-of date','time:endpoint',['Latest available','Historical date'])
     if endpoint=='Historical date':end=min(end,pd.Timestamp(saved(st.date_input,'Historical as-of','time:asof',value=end.date())))
     kwargs={}
@@ -137,15 +141,15 @@ with date_col.popover('Date range / as-of',use_container_width=True):
     if window=='Custom Absolute':
         kwargs['start']=saved(st.date_input,'History start','time:start',value=(end-pd.DateOffset(years=1)).date())
         kwargs['finish']=saved(st.date_input,'History end','time:finish',value=end.date())
-rank_menu=rank_col.popover('Ranking',use_container_width=True)
-with rank_menu:
-    period=saved(st.selectbox,'Ranking period','time:period',list(PERIODS),index=6)
-with filter_col.popover('Display / reset',use_container_width=True):
+rank_menu=advanced
+with rank_col:
+    period=saved(st.selectbox,'Ranking period','time:period',list(PERIODS),index=list(PERIODS).index("1M"))
+with advanced:
     display=saved(st.selectbox,'Display mode','time:display',['Auto','Dashboard','Focus','Stacked','Expanded'])
     reset=st.button('Reset time filters')
 if reset:
     for k in list(st.session_state):
-        if k.startswith(('pref:time:','widget:time:')):del st.session_state[k]
+        if k.startswith(('pref:time:','widget:time:')) or (k.startswith(('pref:','widget:')) and k.endswith(':group_rotation')):del st.session_state[k]
     st.rerun()
 start,end=resolve(window,end,first,**kwargs)
 if start>end:st.warning('Start must precede end.');st.stop()
@@ -154,7 +158,7 @@ hierarchy_text=scope+" / "+cat.title()
 source_labels,source_p=labels,p
 proxy={t:t for t in labels}
 if cat=='asset':
-    with hierarchy_col.popover('Asset hierarchy',use_container_width=True):
+    with advanced:
         cls=saved(st.selectbox,'Asset class',key+'drill_class',['All exposures','All asset classes']+asset_classes(scope,labels))
         sub=None
         if cls not in ('All asset classes','All exposures'):
@@ -166,15 +170,13 @@ if cat=='asset':
     else:labels,p,proxy=level(scope,labels,p,cls,sub)
     if not labels:st.info('No registered instruments for this subcategory.');st.stop()
     key+=cls+':'+str(sub)+':'
-else:
-    hierarchy_col.caption(cat.title()+' rotation')
 with rank_menu:
     ascending=saved(st.toggle,'Lowest first',key+'sort')
     show_unavailable=saved(st.toggle,'Show unavailable quilt rows',key+'quilt_missing',value=False)
-    group_rotation=saved(st.toggle,'Group ranking by rotation',key+'group_rotation',value=False)
+    group_rotation=saved(st.toggle,'Group ranking by rotation',key+'group_rotation',value=True)
 with selection_col.popover('Exposures',use_container_width=True):
     chosen=saved(st.multiselect,'Search and select exposures',key+'selection',list(labels),default=list(labels),format_func=labels.get)
-highlight_menu=highlight_col.popover('Highlight',use_container_width=True)
+highlight_menu=advanced
 with highlight_menu:
     focus=saved(st.multiselect,'Highlight exposures',key+'rrg_focus',list(labels),format_func=labels.get)
     focus=[t for t in focus if t in chosen]
@@ -197,7 +199,7 @@ if 'benchmark_price' in d and benchmark_id not in series:
 series={t:v for t,v in series.items() if len(v)>1}
 benchmark=pd.Series(dtype=float)
 choice=None
-with bench_col.popover('Benchmark',use_container_width=True):
+with bench_col:
     if series:
         opts=[t for t in candidates if t in series]+[t for t in series if t not in candidates]
         choice=saved(st.selectbox,'Comparison benchmark',scope+':bench',opts,format_func=lambda t:universe(scope,'asset').get(t,benchmark_name if t==benchmark_id else t))
@@ -205,12 +207,15 @@ with bench_col.popover('Benchmark',use_container_width=True):
     if not series:st.info('No benchmark available')
 panels=['Market Leadership','Return Quilt','Relative Rotation Graph','Historical Performance']
 
-height=620 if display=='Expanded' else 365
-with settings_col.popover('Chart settings',use_container_width=True):
+height=620 if display=='Expanded' else 440
+with advanced:
     active=saved(st.selectbox,'Focus chart',key+'panel',panels) if display in ('Focus','Expanded') else None
     freq=saved(st.selectbox,'RRG frequency','time:freq',['Weekly','Daily','Monthly'])
     trail=saved(st.number_input,'Trail observations','time:trail',min_value=4,max_value=260,value=8)
     mode=saved(st.selectbox,'Historical view','time:mode',['Relative Performance','Absolute Performance','Excess Return','Historical Rank'])
+    rrg_mode=saved(st.selectbox,'Rotation display','time:rrg_mode',['Current position','Selected trails','Full rotation'])
+    history_all=saved(st.toggle,'Show all historical series','time:history_all',value=False)
+    all_bars=saved(st.toggle,'Show all ranked exposures','time:all_bars',value=False)
     arrows=saved(st.toggle,'Directional arrows','time:arrows',value=True)
     legends=saved(st.toggle,'Show chart legends','time:legends',value=False)
     color_mode=saved(st.selectbox,'Color by','time:color_mode',['Rotation Quadrant','Unique Exposure'])
@@ -236,51 +241,74 @@ valid=q[period].dropna()
 metric_ribbon(st,[('Leading exposure',labels[valid.idxmax()] if len(valid) else '—',f'{valid.max():+.2%}' if len(valid) else None),('Median return',f'{valid.median():+.2%}' if len(valid) else '—',None),('Positive breadth',f'{valid.gt(0).mean():.1%}' if len(valid) else '—',None),('Return coverage',f'{len(valid)} / {len(chosen)}',None)])
 
 def show(f,title):
-    f.update_layout(title=title,height=height,template='plotly_white+market_slate',paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',margin=dict(l=10,r=10,t=45,b=30),showlegend=legends,legend=dict(font=dict(size=10),orientation='v',x=1,y=1),autosize=True)
+    f.update_layout(title=title,height=height,margin=dict(l=24,r=24,t=48,b=42),showlegend=legends or title.startswith('Historical'),legend=dict(font=dict(size=12),orientation='h',y=-.18),autosize=True)
     with st.container(border=True):
         st.plotly_chart(style_chart(f, unified=title.startswith('Historical')),use_container_width=True,key=key+title)
-left,right=st.columns([2,1]) if display in ('Auto','Dashboard') else (st.container(),st.container())
+ranked=q[period].dropna().sort_values(ascending=ascending)
+bar_ids=list(q[period].dropna().index) if all_bars else [t for t in q.index if t in ranked.head(10).index]
+if active=='Market Leadership':bar_ids=list(q[period].dropna().index)
+if all_bars or active=='Market Leadership':height=max(height,26*len(bar_ids)+110)
+left,right=st.columns([1,1]) if display in ('Auto','Dashboard') else (st.container(),st.container())
 with left:
     if active is None or active=='Market Leadership':
-        with st.container(border=True):
-            v=q[period].dropna()*100;f=go.Figure(go.Bar(x=v,y=[labels[t] for t in v.index],orientation='h',marker=dict(color=[color(t) for t in v.index],opacity=[opacity(t) for t in v.index]),text=[f'{x:+.2f}%' for x in v]));f.update_yaxes(autorange='reversed');f.update_layout(height=max(height,len(v)*24+100));f.update_layout(title='Market Leadership by Exposure',template='plotly_white+market_slate',paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',margin=dict(l=10,r=10,t=45,b=30));st.plotly_chart(f,use_container_width=True,key=key+'bars')
+        v=q.loc[bar_ids,period]*100
+        f=go.Figure(go.Bar(x=v,y=[labels[t] for t in v.index],orientation='h',marker_color=['#52769A' if x>=0 else '#BC7171' for x in v],text=[f'{x:+.2f}%' for x in v],textposition='outside',cliponaxis=False,customdata=[statuses[t] for t in v.index],hovertemplate='%{y}<br>Return: %{x:+.2f}%<br>Rotation: %{customdata}<extra></extra>'))
+        f.update_yaxes(autorange='reversed',tickfont=dict(size=12));f.update_xaxes(ticksuffix='%',zeroline=True,zerolinecolor='#64748B')
+        if len(v):
+            lo=min(0,v.min());hi=max(0,v.max());pad=max((hi-lo)*.17,1);f.update_xaxes(range=[lo-pad,hi+pad])
+        if all_bars or active=='Market Leadership':
+            # Keep the paired rotation card at the same height; full list is also in the matrix.
+            f.update_layout(bargap=.15)
+        show(f,f'Market Leadership · {period}')
 with right:
-    if active is None or active=='Return Quilt':
-        st.markdown('**Multi-period Return Quilt (%)**');visible=quilt_rows(q,show_unavailable);table=visible.rename(index=labels)*100;
-        st.caption(f'{len(q)-len(visible)} entirely unavailable rows hidden; blank cells indicate missing returns.')
-        table.insert(0,'Rotation status',[statuses[t] for t in visible.index])
-        st.dataframe(table.style.apply(lambda row:['border: 2px solid #FBBF24' if any(row.name==labels[t] or row.name.endswith(' / '+labels[t]) for t in focus) else '' for _ in row],axis=1).map(lambda v:'color: '+ROTATION_COLORS[v],subset=['Rotation status']).format('{:+.2f}',subset=list(PERIODS),na_rep='').map(lambda v:'background-color: #DCFCE7; color: #166534' if pd.notna(v) and v>0 else 'background-color: #FEE2E2; color: #991B1B' if pd.notna(v) and v<0 else '',subset=list(PERIODS)),height=height,use_container_width=True,key=key+'quilt')
-left,right=st.columns(2) if display in ('Auto','Dashboard') else (st.container(),st.container())
-with left:
     if active is None or active=='Relative Rotation Graph':
         f=go.Figure();frequency,n,lag={'Weekly':('W-FRI',12,4),'Daily':('Daily',63,21),'Monthly':('ME',3,1)}[freq];missing=[]
-        st.caption('Arrows point toward the latest observation. Larger markers indicate current positions.')
         for t in chosen:
             z,reason=rotations[t]
             if proxy[t]==choice and choice is not None and not benchmark.loc[start:end].dropna().empty:
                 f.add_scatter(x=[100],y=[100],mode='markers+text',text=['Benchmark'],textposition='bottom center',name=benchmark_name+' (benchmark)',marker=dict(symbol='diamond',size=13,color='#475569'),hovertemplate=benchmark_name+' — neutral (100, 100)<extra></extra>')
                 continue
             if z.empty:missing.append({'Exposure':labels[t],'Reason':reason});continue
+            if rrg_mode=='Current position' or (rrg_mode=='Selected trails' and t not in focus):
+                f.add_scatter(x=[z.rs.iloc[-1]],y=[z.rm.iloc[-1]],mode='markers',name=labels[t],marker=dict(size=11,color=color(t)),hovertemplate='%{fullData.name}<br>RS %{x:.2f}<br>RM %{y:.2f}<extra></extra>')
+                continue
             add_trail(f,z,labels[t],list(labels).index(t),t in focus,bool(focus),color=color(t),arrows=arrows,rotation_colors=color_mode=='Rotation Quadrant')
         if choice not in [proxy[t] for t in chosen] and not benchmark.loc[start:end].dropna().empty:
             f.add_scatter(x=[100],y=[100],mode='markers+text',text=['Benchmark'],textposition='bottom center',name=benchmark_name+' (benchmark)',marker=dict(symbol='diamond',size=13,color='#475569'))
         f.update_xaxes(rangemode='normal');
+
         f.add_vline(x=100,line_dash='dash');f.add_hline(y=100,line_dash='dash');f.update_xaxes(title='Relative Strength');f.update_yaxes(title='Relative Momentum')
         for x,y,text in [(0,1,'Improving'),(1,1,'Leading'),(0,0,'Lagging'),(1,0,'Weakening')]:f.add_annotation(x=x,y=y,xref='paper',yref='paper',text=text,showarrow=False,xanchor='left' if x==0 else 'right',yanchor='top' if y==1 else 'bottom')
-        show(f,'Relative Rotation Graph — Custom')
+        show(f,'Relative Rotation Graph · '+rrg_mode)
+        st.caption('Leading · Improving · Weakening · Lagging — rotation status is independent of absolute return.')
         if missing:
             with st.expander(f'{len(missing)} exposures lack RRG history — reasons'):
                 st.dataframe(pd.DataFrame(missing),hide_index=True,use_container_width=True)
-with right:
+if active is None:
+    matrix_tab,history_tab,raw_tab=st.tabs(['Performance Matrix','Historical Performance','Raw Data & Signals'])
+else:
+    matrix_tab=history_tab=raw_tab=st.container()
+with matrix_tab:
+    if active is None or active=='Return Quilt':
+        with st.container(border=True):
+            st.markdown('**Multi-period Performance Matrix (%)**')
+            visible=quilt_rows(q,show_unavailable);table=visible.rename(index=labels)*100
+            table.insert(0,'Rotation status',[statuses[t] for t in visible.index])
+            st.dataframe(table.style.format('{:+.2f}%',subset=list(PERIODS),na_rep='—').map(lambda v:'background-color: #E7F2EC; color: #166534' if pd.notna(v) and v>0 else 'background-color: #F8E9E9; color: #991B1B' if pd.notna(v) and v<0 else '',subset=list(PERIODS)),height=min(780,38*(len(table)+1)),use_container_width=True,key=key+'quilt')
+            st.download_button('Download performance matrix',table.to_csv(),file_name='performance-matrix.csv',key=key+'matrix_export')
+with raw_tab:
+    if active is None:
+        st.dataframe(pd.DataFrame({'Exposure':[labels[t] for t in q.index],'Rotation':[statuses[t] for t in q.index],'Ranking return (%)':q[period].values*100}),hide_index=True,use_container_width=True)
+with history_tab:
     if active is None or active=='Historical Performance':
         f=go.Figure()
         if mode=='Historical Rank':
             dates=pd.date_range(start,end,freq='W-FRI');ranks=pd.DataFrame({dt:returns(p,dt)[period].rank(ascending=False,method='min') for dt in dates}).T
-            for t in chosen:
+            for t in (chosen if history_all else (focus or list(ranked.head(5).index))):
                 if t in ranks:f.add_scatter(x=ranks.index,y=ranks[t],name=labels[t],mode='lines',line=line_style(t),opacity=opacity(t))
             f.update_yaxes(autorange='reversed')
         elif not benchmark.empty:
-            for t in chosen:
+            for t in (chosen if history_all else (focus or list(ranked.head(5).index))):
                 z=historical(p[t],benchmark,start,end,mode)
                 if z.empty:continue
                 f.add_scatter(x=z.index,y=z[{'Relative Performance':'relative','Absolute Performance':'p','Excess Return':'excess'}[mode]],name=labels[t],mode='lines',line=line_style(t),opacity=opacity(t))

@@ -13,7 +13,9 @@ def configure_charts():
     pio.templates.default='plotly_white+market_slate'
 
 def style_chart(fig, unified=False):
-    fig.update_layout(template='plotly_white+market_slate',paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',font_color='#334155')
+    fig.update_layout(template='plotly_white+market_slate',paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',font=dict(color='#334155',size=13,family='Arial, sans-serif'))
+    fig.update_xaxes(showgrid=False,automargin=True)
+    fig.update_yaxes(gridcolor="#E2E8F0",automargin=True)
     if unified: fig.update_layout(hovermode='x unified')
     return fig
 

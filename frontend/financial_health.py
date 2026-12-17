@@ -10,7 +10,8 @@ STATEMENTS={'Income statement':{'revenue':'Revenue','gross':'Gross profit','ebit
 
 def render(reader):
     st.subheader('Financial Health')
-    market=st.radio('Financial health market',['India','USA'],horizontal=True)
+    market=st.segmented_control('Financial health market',['India','USA'],default='India')
+    if market is None:return
     try:
         ids=pd.read_csv(io.BytesIO(reader.get('history-identities.csv','investment-data')),dtype={'company_id':str});ids=ids[ids.market.eq(market)]
         h=pd.read_parquet(io.BytesIO(reader.get(f'history-{market}.parquet','investment-data')))
@@ -28,7 +29,8 @@ def render(reader):
     choices=st.multiselect('Compare companies',list(labels),default=list(labels)[:3],format_func=lambda k:labels[k]);x=x[x.company_id.isin(choices)];x=annotate(x)
     scale=1e7 if market=='India' else 1e6;unit='₹ crore' if market=='India' else 'USD million'
     st.caption(f'Financial amounts in {unit}; missing values remain blank. Scores are research estimates, not validated return predictions.')
-    tab=st.radio('Financial view',[*STATEMENTS,'Fundamental scores'],horizontal=True)
+    tab=st.segmented_control('Financial view',[*STATEMENTS,'Fundamental scores'],default='Income statement')
+    if tab is None:return
     metrics=MODELS if tab=='Fundamental scores' else STATEMENTS[tab]
     for k,label in metrics.items():
         if k not in x:continue
