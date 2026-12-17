@@ -1,11 +1,218 @@
 [
-{"id":"fed","institution":"Federal Reserve","region":"USA","type":"Central bank","url":"https://www.federalreserve.gov/feeds/press_all.xml"},
-{"id":"fed_speeches","institution":"Federal Reserve","region":"USA","type":"Central bank","url":"https://www.federalreserve.gov/feeds/speeches.xml"},
-{"id":"ecb","institution":"European Central Bank","region":"Global","type":"Central bank","url":"https://www.ecb.europa.eu/rss/press.html"},
-{"id":"bis","institution":"Bank for International Settlements","region":"Global","type":"Institution","url":"https://www.bis.org/doclist/all.rss"},
-{"id":"fred","institution":"FRED Blog","region":"USA","type":"Economists","url":"https://fredblog.stlouisfed.org/feed/"},
-{"id":"rbi","institution":"Reserve Bank of India","region":"India","type":"Central bank","url":"https://www.rbi.org.in/Scripts/RSS.aspx"},
-{"id":"ing","institution":"ING Think","region":"Global","type":"Bank","url":"https://think.ing.com/rss/"},
-{"id":"damodaran","institution":"Aswath Damodaran","region":"Global","type":"Economists","url":"https://aswathdamodaran.blogspot.com/feeds/posts/default"},
-{"id":"nber","institution":"NBER","region":"Global","type":"Academic research","url":"https://www.nber.org/rss/new.xml"}
+  {
+    "id": "rbi",
+    "institution": "Reserve Bank of India",
+    "region": "India",
+    "type": "Central bank",
+    "url": "https://rbi.org.in/Scripts/BS_ViewBulletin.aspx",
+    "method": "html",
+    "pattern": "BS_ViewBulletin\\.aspx\\?Id=|BS_ViewBulletin\\.aspx\\?id=|Bulletin|\\.pdf",
+    "priority": 0
+  },
+  {
+    "id": "fed",
+    "institution": "Federal Reserve",
+    "region": "USA",
+    "type": "Central bank",
+    "url": "https://www.federalreserve.gov/feeds/press_all.xml"
+  },
+  {
+    "id": "fed_speeches",
+    "institution": "Federal Reserve",
+    "region": "USA",
+    "type": "Central bank",
+    "url": "https://www.federalreserve.gov/feeds/speeches.xml"
+  },
+  {
+    "id": "ecb",
+    "institution": "European Central Bank",
+    "region": "Global",
+    "type": "Central bank",
+    "url": "https://www.ecb.europa.eu/rss/press.html"
+  },
+  {
+    "id": "bis",
+    "institution": "Bank for International Settlements",
+    "region": "Global",
+    "type": "Institution",
+    "url": "https://www.bis.org/doclist/all.rss"
+  },
+  {
+    "id": "fred",
+    "institution": "FRED Blog",
+    "region": "USA",
+    "type": "Economists",
+    "url": "https://fredblog.stlouisfed.org/feed/"
+  },
+  {
+    "id": "ing",
+    "institution": "ING Think",
+    "region": "Global",
+    "type": "Bank",
+    "url": "https://think.ing.com/rss/"
+  },
+  {
+    "id": "damodaran",
+    "institution": "Aswath Damodaran",
+    "region": "Global",
+    "type": "Economists",
+    "url": "https://aswathdamodaran.blogspot.com/feeds/posts/default"
+  },
+  {
+    "id": "nber",
+    "institution": "NBER",
+    "region": "Global",
+    "type": "Academic research",
+    "url": "https://www.nber.org/rss/new.xml"
+  },
+  {
+    "id": "marcellus_insights",
+    "institution": "Marcellus",
+    "region": "India",
+    "type": "Asset manager",
+    "url": "https://marcellus.in/insights/?filter=recents",
+    "method": "html",
+    "pattern": "/blog/|/insights/[^/?]+|/newsletter/|/pms-investment-blog/[^/?]+",
+    "priority": 1
+  },
+  {
+    "id": "marcellus_blog",
+    "institution": "Marcellus",
+    "region": "India",
+    "type": "Asset manager",
+    "url": "https://marcellus.in/pms-investment-blog/",
+    "method": "html",
+    "pattern": "/blog/|/pms-investment-blog/[^/?]+",
+    "priority": 1
+  },
+  {
+    "id": "marcellus_news",
+    "institution": "Marcellus",
+    "region": "India",
+    "type": "Asset manager",
+    "url": "https://marcellus.in/newsletter-archives/",
+    "method": "html",
+    "pattern": "/newsletter/|/newsletter-archives/[^/?]+|\\.pdf",
+    "priority": 1
+  },
+  {
+    "id": "crisil",
+    "institution": "CRISIL",
+    "region": "India",
+    "type": "Institution",
+    "url": "https://intelligence.crisil.com/en/homepage/what-we-think/all-our-thinking.html",
+    "method": "html",
+    "pattern": "/what-we-think/|/research/|\\.pdf",
+    "priority": 1
+  },
+  {
+    "id": "icra",
+    "institution": "ICRA",
+    "region": "India",
+    "type": "Institution",
+    "url": "https://www.icra.in/Research/AllResearchReports?isSpecialComments=false",
+    "method": "html",
+    "pattern": "/Research/.*(?:Report|Detail)|\\.pdf",
+    "priority": 1
+  },
+  {
+    "id": "cmie",
+    "institution": "CMIE",
+    "region": "India",
+    "type": "Institution",
+    "url": "https://www.cmie.com/index.php",
+    "method": "html",
+    "pattern": "\\?id=|\\?page=|\\.pdf",
+    "priority": 1
+  },
+  {
+    "id": "sbi",
+    "institution": "State Bank of India",
+    "region": "India",
+    "type": "Bank",
+    "url": "https://sbi.bank.in/web/sbi-in-the-news/research-desk",
+    "method": "html",
+    "pattern": "\\.pdf|/documents/",
+    "priority": 1
+  },
+  {
+    "id": "bob",
+    "institution": "Bank of Baroda",
+    "region": "India",
+    "type": "Bank",
+    "url": "https://bankofbaroda.bank.in/economic-scenario/data-releases",
+    "method": "html",
+    "pattern": "\\.pdf|/data-releases/",
+    "priority": 1
+  },
+  {
+    "id": "dsp",
+    "institution": "DSP Mutual Fund",
+    "region": "India",
+    "type": "Asset manager",
+    "url": "https://www.dspim.com/insights-and-downloads/literature-and-insights/market-insights",
+    "method": "html",
+    "pattern": "/market-insights/|\\.pdf",
+    "priority": 1
+  },
+  {
+    "id": "ppfas",
+    "institution": "PPFAS",
+    "region": "India",
+    "type": "Asset manager",
+    "url": "https://blog.ppfas.in/",
+    "method": "html",
+    "pattern": "/20\\d\\d/",
+    "priority": 1
+  },
+  {
+    "id": "nse_pulse",
+    "institution": "National Stock Exchange of India",
+    "region": "India",
+    "type": "Exchange",
+    "url": "https://www.nseindia.in/research/publications-reports-nse-market-pulse",
+    "method": "html",
+    "pattern": "\\.pdf|market-pulse/",
+    "priority": 1
+  },
+  {
+    "id": "oaktree",
+    "institution": "Oaktree Capital",
+    "region": "USA",
+    "type": "Asset manager",
+    "url": "https://www.oaktreecapital.com/insights",
+    "method": "html",
+    "pattern": "/insights/(?:memo|insight|article|podcast)/|\\.pdf",
+    "priority": 2
+  },
+  {
+    "id": "msci",
+    "institution": "MSCI",
+    "region": "USA",
+    "type": "Index research",
+    "url": "https://www.msci.com/research-and-insights?sortCriteria=%40display_date%20descending%2C%40page_rank%20descending&aq=(%40research_format%3D%3D(%22Blog%20post%22%2C%22Paper%22%2C%22Podcast%22%2C%22Quick%20take%22%2C%22Video%22))%20AND%20(NOT%20%40aem_filetype%20AND%20%40aem_page_path%2F%3D%22%5E%2Fresearch-and-insights.*%22)",
+    "method": "html",
+    "pattern": "/research-and-insights/(?:blog-post|paper|quick-take|podcast|video)/|\\.pdf",
+    "priority": 2
+  },
+  {
+    "id": "ftse_insights",
+    "institution": "FTSE Russell",
+    "region": "USA",
+    "type": "Index research",
+    "url": "https://www.lseg.com/en/insights/ftse-russell",
+    "method": "html",
+    "pattern": "/insights/ftse-russell/[^/?]+|\\.pdf",
+    "priority": 2
+  },
+  {
+    "id": "ftse_research",
+    "institution": "FTSE Russell",
+    "region": "USA",
+    "type": "Index research",
+    "url": "https://www.lseg.com/en/ftse-russell/research",
+    "method": "html",
+    "pattern": "/ftse-russell/research/[^/?]+|\\.pdf",
+    "priority": 2
+  }
 ]
