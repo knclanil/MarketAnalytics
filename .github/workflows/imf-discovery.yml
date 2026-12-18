@@ -45,8 +45,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements-bigquery.txt
-      - run: python -m unittest discover -s tests -p 'test_imf*.py'
+          cache: pip
+          cache-dependency-path: |
+            requirements-bigquery.txt
+            frontend/requirements.txt
+      - name: Install IMF and dashboard dependencies
+        run: |
+          python -m pip install -r requirements-bigquery.txt -r frontend/requirements.txt
+          python -m pip check
+      - name: Run IMF unit tests
+        run: python -m unittest discover -s tests -p 'test_imf*.py' -v
       - uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
