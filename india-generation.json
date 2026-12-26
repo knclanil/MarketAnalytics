@@ -1,0 +1,420 @@
+{
+  "generation": "f47ed37e3b7c4427",
+  "tables": {
+    "br_index_factor": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_ea7b4f3bed5f4d94_br_index_factor",
+      "columns": [
+        "index_id",
+        "factor_id"
+      ],
+      "stats": {
+        "count": 18,
+        "sha256": "d935da8c79e7cef325b2fc91e632aa041b5ef8c68f62b1893baca4e29639e0b5"
+      }
+    },
+    "dm_asset": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_898fe555432c4f61_dm_asset",
+      "columns": [
+        "code",
+        "name",
+        "asset_class",
+        "currency",
+        "price_type",
+        "provider",
+        "ticker",
+        "index_id"
+      ],
+      "stats": {
+        "count": 95,
+        "sha256": "a442d4b364c7d73e8031d9f8ce4508ac506a71add2d287913a6d7d2bc0535c9f"
+      }
+    },
+    "dm_asset_class": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_e654df3ed54d48ca_dm_asset_class",
+      "columns": [
+        "code"
+      ],
+      "stats": {
+        "count": 13,
+        "sha256": "cfc3c7db090397dc3970efcd675b5e1f02b41471cd601e31ed1dd2b566008c35"
+      }
+    },
+    "dm_company": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_7cc839d3b7ff4130_dm_company",
+      "columns": [
+        "id",
+        "isin",
+        "symbol",
+        "name",
+        "industry",
+        "active"
+      ],
+      "stats": {
+        "count": 755,
+        "sha256": "0ffc6651c1ca83f378f356cc73056a6d8c5a86fc06b2cb20a19012dd5d8f1216"
+      }
+    },
+    "dm_data_source": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_4701a94702104d9e_dm_data_source",
+      "columns": [
+        "id",
+        "index_id",
+        "url",
+        "expected",
+        "last_attempt",
+        "last_success",
+        "status",
+        "error"
+      ],
+      "stats": {
+        "count": 35,
+        "sha256": "b6b5c3f1798be0ad4d4f3316db99bce5575aa2e1f8d5e36ac191d094719907c4"
+      }
+    },
+    "dm_factor": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_ea7b4f3bed5f4d94_dm_factor",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "stats": {
+        "count": 10,
+        "sha256": "7183a7e791473deac5d6c920b08eef5ac2473d98d8847a1d27b2bddbdca81a01"
+      }
+    },
+    "dm_index": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_7cc839d3b7ff4130_dm_index",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "category"
+      ],
+      "stats": {
+        "count": 45,
+        "sha256": "8cbe0053e6e266f422218cdebe0f5d94cb4f360ee866d23580de0ea454278767"
+      }
+    },
+    "dm_industry": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_7cc839d3b7ff4130_dm_industry",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "stats": {
+        "count": 20,
+        "sha256": "db4704d9d1b6e2407c98581ac569a66e921b4bd678d0755a1a36151e4ca21169"
+      }
+    },
+    "dm_metric": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_b14c44954e304538_dm_metric",
+      "columns": [
+        "id",
+        "statement",
+        "label",
+        "kind"
+      ],
+      "stats": {
+        "count": 318,
+        "sha256": "7865c6ae6cf22a43593fa68f76ee7611d6882703d9d689a03b0a0e5401ab521c"
+      }
+    },
+    "dm_payload": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_b14c44954e304538_dm_payload",
+      "columns": [
+        "id",
+        "sha",
+        "payload",
+        "original_bytes"
+      ],
+      "stats": {
+        "count": 8731,
+        "sha256": "78c184a8a8cf2e33d0cd0e6c78752802fe16c81328ad2f556c13a9f7d558c6f3"
+      }
+    },
+    "dm_period": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_7cc839d3b7ff4130_dm_period",
+      "columns": [
+        "id",
+        "frequency",
+        "period_end"
+      ],
+      "stats": {
+        "count": 32,
+        "sha256": "1e6dd6a693e84f23567c1c4e36f408aab4b1054c3183298cba1a1aac10af03a6"
+      }
+    },
+    "dm_snapshot": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_b14c44954e304538_dm_snapshot",
+      "columns": [
+        "id",
+        "company_id",
+        "retrieved",
+        "sha",
+        "ticker",
+        "provider",
+        "status"
+      ],
+      "stats": {
+        "count": 2905,
+        "sha256": "a74f6c60a924d26738691ce65fd7a63f510da334ecf51ccc95c49942d564c288"
+      }
+    },
+    "dm_ticker": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_7cc839d3b7ff4130_dm_ticker",
+      "columns": [
+        "company_id",
+        "ticker"
+      ],
+      "stats": {
+        "count": 751,
+        "sha256": "da0b59c226f9d1af3344735a576c80840b0857b0efb6185c0f4a70b6f2a7426a"
+      }
+    },
+    "dm_unit": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_7cc839d3b7ff4130_dm_unit",
+      "columns": [
+        "id",
+        "code"
+      ],
+      "stats": {
+        "count": 7,
+        "sha256": "90cdb3a76c6816dcb312c95e8875f247b17b794a994faac66eed70ad349d35c0"
+      }
+    },
+    "ft_asset_daily_price": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_f47ed37e3b7c4427_ft_asset_daily_price",
+      "columns": [
+        "entity_id",
+        "trading_date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adjusted_close",
+        "volume",
+        "source",
+        "retrieved"
+      ],
+      "stats": {
+        "count": 11748,
+        "sha256": "1e5c38d42d116102cd430c919e18ffecd466d8b47b99c0900799f43e1b54bd49"
+      }
+    },
+    "ft_classification_event": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_7cc839d3b7ff4130_ft_classification_event",
+      "columns": [
+        "snapshot_id",
+        "company_id",
+        "industry_id"
+      ],
+      "stats": {
+        "count": 501,
+        "sha256": "2e4da36589263c917a37d19990da69366b101c7492496ee91b5d850b095cb889"
+      }
+    },
+    "ft_company_daily_price": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_e8279777efc94cb7_ft_company_daily_price",
+      "columns": [
+        "entity_id",
+        "trading_date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adjusted_close",
+        "volume",
+        "source",
+        "retrieved"
+      ],
+      "stats": {
+        "count": 214980,
+        "sha256": "3be30ca6beb22f05a0e99ca1d5d0b807353fed3009ea42864b6eebcda576c819"
+      }
+    },
+    "ft_extended": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_b14c44954e304538_ft_extended",
+      "columns": [
+        "snapshot_id",
+        "module",
+        "payload_id"
+      ],
+      "stats": {
+        "count": 10728,
+        "sha256": "fb14ce0859d5bf40fa8aed17165097c2002667a13c66c3c80646f53b16c18bd4"
+      }
+    },
+    "ft_financials": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_b14c44954e304538_ft_financials",
+      "columns": [
+        "id",
+        "company_id",
+        "metric_id",
+        "period_id",
+        "unit_id",
+        "value_text"
+      ],
+      "stats": {
+        "count": 882100,
+        "sha256": "f9ecc2c5eb84f7386cfe0a922c887eadee2510c785f01d1ea6dd4b1f04f87e02"
+      }
+    },
+    "ft_index_daily_price": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_f47ed37e3b7c4427_ft_index_daily_price",
+      "columns": [
+        "entity_id",
+        "trading_date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adjusted_close",
+        "volume",
+        "source",
+        "retrieved"
+      ],
+      "stats": {
+        "count": 49760,
+        "sha256": "af8eba82b9d12674cb86373519f7674ad923d67bdc8f080e7eed59ed8714aa62"
+      }
+    },
+    "ft_index_event": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_c1147e41855a499a_ft_index_event",
+      "columns": [
+        "snapshot_id",
+        "company_id",
+        "present"
+      ],
+      "stats": {
+        "count": 1976,
+        "sha256": "68fd9877f0e813511f5bbf5663a05e075d74d736ed287701570b3cb95f37f976"
+      }
+    },
+    "ft_index_snapshot": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_c1147e41855a499a_ft_index_snapshot",
+      "columns": [
+        "id",
+        "index_id",
+        "source_id",
+        "observed",
+        "sha",
+        "member_count",
+        "status"
+      ],
+      "stats": {
+        "count": 35,
+        "sha256": "93539a6a1672682af5c9df4a74645f4d070470b7003fc0078b77e01c5763dea6"
+      }
+    },
+    "ft_source_reference": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_b14c44954e304538_ft_source_reference",
+      "columns": [
+        "fact_id",
+        "snapshot_id"
+      ],
+      "stats": {
+        "count": 1376919,
+        "sha256": "d58afc7b686722b1cc4e18acc07ad91ab612cdaae547b8d87a54c3b7793f92f2"
+      }
+    },
+    "misc_asset_queue": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_f47ed37e3b7c4427_misc_asset_queue",
+      "columns": [
+        "code",
+        "status",
+        "next_retry",
+        "first_date",
+        "last_date",
+        "sessions",
+        "source",
+        "error"
+      ],
+      "stats": {
+        "count": 95,
+        "sha256": "11f3e1c44180a7cb512844dd8de92ad08b9ad18654b7434e03f4f99ddd196f2b"
+      }
+    },
+    "misc_constituent_reconciliation": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_4701a94702104d9e_misc_constituent_reconciliation",
+      "columns": [
+        "source_id",
+        "isin",
+        "symbol",
+        "name",
+        "reason",
+        "observed"
+      ],
+      "stats": {
+        "count": 4,
+        "sha256": "535d6ab5a4dde2d584fc58c26308b0325acfb7d91d7d3a0dcc29277fa2720908"
+      }
+    },
+    "misc_market_data_queue": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_e8279777efc94cb7_misc_market_data_queue",
+      "columns": [
+        "kind",
+        "entity_id",
+        "status",
+        "next_retry",
+        "payload_id",
+        "last_attempt"
+      ],
+      "stats": {
+        "count": 800,
+        "sha256": "a17740781f40cef3f8f4d21085653a0e353dc650271474bae79ccdf2e0a2af2e"
+      }
+    },
+    "misc_module": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_2024876cd65045db_misc_module",
+      "columns": [
+        "company_id",
+        "module",
+        "status",
+        "next_retry",
+        "last_attempt"
+      ],
+      "stats": {
+        "count": 7510,
+        "sha256": "ef7f6f082a260a0f4a5895636f8c598e57ea5b2939a0e9f214780e5c10dc9f2e"
+      }
+    },
+    "misc_quality": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_b14c44954e304538_misc_quality",
+      "columns": [
+        "snapshot_id",
+        "report"
+      ],
+      "stats": {
+        "count": 2904,
+        "sha256": "ae46215b8538c71331081253cc17c3a58b09b58a238a93d2aa78af902758d904"
+      }
+    },
+    "misc_queue": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_b14c44954e304538_misc_queue",
+      "columns": [
+        "company_id",
+        "dataset_group",
+        "status",
+        "attempts",
+        "last_attempt",
+        "last_success",
+        "next_retry",
+        "error"
+      ],
+      "stats": {
+        "count": 1502,
+        "sha256": "7b745ba2a10d27ea7944fee3ed7cdb4c2ce112ec73233e310bbdfc03a11ccace"
+      }
+    },
+    "misc_schema_version": {
+      "target": "market-intelligence-us.fundamental_us.ind_g_7cc839d3b7ff4130_misc_schema_version",
+      "columns": [
+        "version"
+      ],
+      "stats": {
+        "count": 1,
+        "sha256": "681a07e40e29a8cebcf5abd3fa4bea668813f0d6b953e07cd1b8ff610bf6c714"
+      }
+    }
+  }
+}
