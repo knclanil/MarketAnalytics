@@ -1,0 +1,4359 @@
+{
+  "schema": 1,
+  "generation": "c8108517a25780f6a6311dc12297850266996041df93949c7d654603799d2ef7",
+  "published_at": "2027-01-02T10:13:27.565025+00:00",
+  "groups": [
+    {
+      "scope": "Global",
+      "category": "asset",
+      "first": "2021-11-30",
+      "last": "2026-12-31",
+      "instruments": 20,
+      "current": 20
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "first": "2021-11-30",
+      "last": "2026-12-31",
+      "instruments": 20,
+      "current": 20
+    },
+    {
+      "scope": "Global",
+      "category": "factor",
+      "first": "2021-12-01",
+      "last": "2026-12-31",
+      "instruments": 5,
+      "current": 5
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "first": "2021-12-01",
+      "last": "2026-12-31",
+      "instruments": 11,
+      "current": 11
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "first": "2021-12-01",
+      "last": "2027-01-01",
+      "instruments": 25,
+      "current": 25
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "first": "2021-12-01",
+      "last": "2027-01-01",
+      "instruments": 12,
+      "current": 12
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "first": "2021-12-01",
+      "last": "2027-01-01",
+      "instruments": 18,
+      "current": 18
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "first": "2021-12-01",
+      "last": "2027-01-01",
+      "instruments": 12,
+      "current": 12
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "first": "2021-11-30",
+      "last": "2026-12-31",
+      "instruments": 60,
+      "current": 60
+    },
+    {
+      "scope": "USA",
+      "category": "factor",
+      "first": "2021-11-30",
+      "last": "2026-12-31",
+      "instruments": 7,
+      "current": 7
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "first": "2021-11-30",
+      "last": "2026-12-31",
+      "instruments": 11,
+      "current": 11
+    }
+  ],
+  "files": {
+    "Global/asset/current.parquet": {
+      "bytes": 47224,
+      "sha256": "89d44fc58943705f35670b65b2ad3d5591ddc589df5285b7e4413e9c69f63d93",
+      "rows": 20
+    },
+    "Global/asset/daily-2021.parquet": {
+      "bytes": 59641,
+      "sha256": "683376f4b51e04ff2329801b8f64987bf437daee0d56ecc046c700a2ed56885e",
+      "rows": 447
+    },
+    "Global/asset/daily-2022.parquet": {
+      "bytes": 1164276,
+      "sha256": "40dde654c88f008fc3a4de8feb8ea706dd6b705d203d1c1f1055b25380f82ce1",
+      "rows": 5248
+    },
+    "Global/asset/daily-2023.parquet": {
+      "bytes": 1701565,
+      "sha256": "226a6d87105c750723835e1eec6a6ff8e92b9265d6b0f3a363a1f3dd001a14cb",
+      "rows": 5230
+    },
+    "Global/asset/daily-2024.parquet": {
+      "bytes": 1759200,
+      "sha256": "fd22172b88d3b47661399669d7e5ad7124955a6ded226c64a693bda3d3316727",
+      "rows": 5268
+    },
+    "Global/asset/daily-2025.parquet": {
+      "bytes": 1828617,
+      "sha256": "0b2b8f38bb50d2ae5747a5c5b7e5c4975e53f0d33aba0f12b16ade95d08174cf",
+      "rows": 5230
+    },
+    "Global/asset/daily-2026.parquet": {
+      "bytes": 1845621,
+      "sha256": "bd885e8ae0049384bb105976abdeb0b8a7e6e0d0f87af0a36b5aa7a6981b76da",
+      "rows": 5248
+    },
+    "Global/country/current.parquet": {
+      "bytes": 47161,
+      "sha256": "d4e549083c0442eeaf376528de15d2b405f22d32d195d874f6ee635a961858f1",
+      "rows": 20
+    },
+    "Global/country/daily-2021.parquet": {
+      "bytes": 59709,
+      "sha256": "8e6e143bd4c940c65074f91b2720cdf71a0a751097bfc3004fb9ea0a535e67f8",
+      "rows": 441
+    },
+    "Global/country/daily-2022.parquet": {
+      "bytes": 1178044,
+      "sha256": "fed926a9108a990a234eb2c93f0a711ceb51355dab7f6cb7595cc4c4bf8000a0",
+      "rows": 5020
+    },
+    "Global/country/daily-2023.parquet": {
+      "bytes": 1740197,
+      "sha256": "b0151f5e527cfafc0fbc29c45bcee801cc89f7ac3dc4380fd6324171869b70df",
+      "rows": 5000
+    },
+    "Global/country/daily-2024.parquet": {
+      "bytes": 1795145,
+      "sha256": "dcebb1e92874659ada9b077fdb9740de900ab89eee05817d5455c3e717c03348",
+      "rows": 5040
+    },
+    "Global/country/daily-2025.parquet": {
+      "bytes": 1864697,
+      "sha256": "26d3fba685419760884c34d85989cb442bf25c17001f022de3cd71f96b217ec7",
+      "rows": 5000
+    },
+    "Global/country/daily-2026.parquet": {
+      "bytes": 1882494,
+      "sha256": "cfc6c00189f43ae0337b782ab13c13210e175730c18404957f2d1f714c1e5a4b",
+      "rows": 5020
+    },
+    "Global/factor/current.parquet": {
+      "bytes": 40916,
+      "sha256": "3ab7bfec45714a008bc05f9ff7c6933f6ba9f976b051335a8ae18809ea0ea213",
+      "rows": 5
+    },
+    "Global/factor/daily-2021.parquet": {
+      "bytes": 42804,
+      "sha256": "f77aa1d8f21d99a71dfd06914864beb3c99e5b5253d28c1c0aefc671d98f2322",
+      "rows": 110
+    },
+    "Global/factor/daily-2022.parquet": {
+      "bytes": 322085,
+      "sha256": "ac91e9f053dc60bff09c23b367647951988e0df598d09ee717836b0163addfb5",
+      "rows": 1255
+    },
+    "Global/factor/daily-2023.parquet": {
+      "bytes": 456995,
+      "sha256": "fa9e20148e97b4c1ae4b76515b740f5615b94e0436c75cf1c7b86b31cf614b24",
+      "rows": 1250
+    },
+    "Global/factor/daily-2024.parquet": {
+      "bytes": 468948,
+      "sha256": "d5d27e469e79f62a1bc992f36114200dd14767b36fb8e132f43b746db787f628",
+      "rows": 1260
+    },
+    "Global/factor/daily-2025.parquet": {
+      "bytes": 486074,
+      "sha256": "bd4cfd5619d6d5a97435b9d4e76a18533f432001e3090ee1a5faa6850c58ccad",
+      "rows": 1250
+    },
+    "Global/factor/daily-2026.parquet": {
+      "bytes": 491092,
+      "sha256": "bdba728c6029a3cad34fa09daadd9e9fe2da8e0d80171cf86f1acf63cca9a471",
+      "rows": 1255
+    },
+    "Global/sector/current.parquet": {
+      "bytes": 43580,
+      "sha256": "521719bdf287c278a99ada63d6d2f9e17b276bc9063231c8d65b40b2d2fb4eb9",
+      "rows": 11
+    },
+    "Global/sector/daily-2021.parquet": {
+      "bytes": 49526,
+      "sha256": "11ab2cf477e536aca1f9a9a7e709b7e58fee7d05eb2d1a834f17533bc4e2e115",
+      "rows": 242
+    },
+    "Global/sector/daily-2022.parquet": {
+      "bytes": 662545,
+      "sha256": "ac540cd014bc32c43e3a21dd6f43c288deeb9f5cd6e7e6119e5ebfb9398e8fbe",
+      "rows": 2761
+    },
+    "Global/sector/daily-2023.parquet": {
+      "bytes": 971948,
+      "sha256": "0cb6afed53c6b59dca65baa3e08d6d7b87216e9ac02b464bd1dfe79cdc76870b",
+      "rows": 2750
+    },
+    "Global/sector/daily-2024.parquet": {
+      "bytes": 999073,
+      "sha256": "ee71c8f95793c9e85c604765e169c368d1ec8c45d4c9d0f124cee3fcd02f1d61",
+      "rows": 2772
+    },
+    "Global/sector/daily-2025.parquet": {
+      "bytes": 1040155,
+      "sha256": "131b91632f5a8de795e38b362ca6ab023a08d11ab97f861080c65bc6935a08da",
+      "rows": 2750
+    },
+    "Global/sector/daily-2026.parquet": {
+      "bytes": 1048000,
+      "sha256": "2f1e71be056decf781cb9ea34fa22f4f973c2db48ab8654223d15d2a7869ad0a",
+      "rows": 2761
+    },
+    "India/asset/current.parquet": {
+      "bytes": 46472,
+      "sha256": "239316a6503b29f2e180ff28e80ecd9e3d23b7f3cd1d9603657dc219ca321f3a",
+      "rows": 25
+    },
+    "India/asset/daily-2021.parquet": {
+      "bytes": 54143,
+      "sha256": "382a1055d3ec07dc04d395fea796ef5b9c00731f0743eefeba65a13b30c3ac26",
+      "rows": 344
+    },
+    "India/asset/daily-2022.parquet": {
+      "bytes": 847728,
+      "sha256": "3565a61645af73074742822b2b9624f5bb9f2c3f77413451528594596a26c086",
+      "rows": 3989
+    },
+    "India/asset/daily-2023.parquet": {
+      "bytes": 1242747,
+      "sha256": "d6fd84b3e5e98f5a871789eedefd14e0103cd3f3dba4ebdb163f48346f294140",
+      "rows": 3914
+    },
+    "India/asset/daily-2024.parquet": {
+      "bytes": 1248863,
+      "sha256": "d9e111a8d7fa28d01d62dd3352fda230a7570776174f71064dd3a72b06c17d2d",
+      "rows": 3957
+    },
+    "India/asset/daily-2025.parquet": {
+      "bytes": 1339258,
+      "sha256": "6919763f4e47cfd02a50a3cd6e0ea508a3423797be84521e23e9f3a6a6973cba",
+      "rows": 3978
+    },
+    "India/asset/daily-2026.parquet": {
+      "bytes": 1316207,
+      "sha256": "3999781b8c2838cffd7a31f70ce16407744a9ee137053278d19c8ca86019c5be",
+      "rows": 3937
+    },
+    "India/asset/daily-2027.parquet": {
+      "bytes": 45168,
+      "sha256": "ad242d0a47723da9dc07ad217aa1dfdb2c0d27b3d3802bd6d6e0647f254e29a3",
+      "rows": 15
+    },
+    "India/benchmark/current.parquet": {
+      "bytes": 43862,
+      "sha256": "75f3cfe47b4c59650d16f3784f86c8445427a2c10131dad4abe071451ab1b3fa",
+      "rows": 12
+    },
+    "India/benchmark/daily-2021.parquet": {
+      "bytes": 51059,
+      "sha256": "4a4f47565abbc73fd4bef4ee555bb4f50161633ce3b8e86d667c1df80b9747b6",
+      "rows": 276
+    },
+    "India/benchmark/daily-2022.parquet": {
+      "bytes": 672845,
+      "sha256": "2ae8ad8f6d60f201fc2fc4a40b685268cc6e4d880c607660b83d2b3424ae1ba6",
+      "rows": 2976
+    },
+    "India/benchmark/daily-2023.parquet": {
+      "bytes": 974478,
+      "sha256": "655b7cc79ac5321db2c06525959d557fff30a9e6aee634406687f0da8beb405a",
+      "rows": 2951
+    },
+    "India/benchmark/daily-2024.parquet": {
+      "bytes": 973911,
+      "sha256": "6f3ee1d8ad6715db258cf1563db199eb211446b8fb4e7a8100065c68045883c3",
+      "rows": 2985
+    },
+    "India/benchmark/daily-2025.parquet": {
+      "bytes": 1053786,
+      "sha256": "fd232f34f7c13d3aa775a1dd599bded1f1bb8769a1ff4ba6f0f6af35cc2a4e99",
+      "rows": 2988
+    },
+    "India/benchmark/daily-2026.parquet": {
+      "bytes": 1043768,
+      "sha256": "b0ee37359c0ef98abb92f74aad1eed63b3c37766289bc2f85b926c257ddaeec8",
+      "rows": 2962
+    },
+    "India/benchmark/daily-2027.parquet": {
+      "bytes": 43860,
+      "sha256": "3234e7486468a6e57dcf312dbacab49a992d0ddcfb8d0c9c538bfb911cb6d8b7",
+      "rows": 12
+    },
+    "India/factor/current.parquet": {
+      "bytes": 46235,
+      "sha256": "afae17e3167d5b9977420aac298facb11288547f7615875e15bdf9ebd76c787c",
+      "rows": 18
+    },
+    "India/factor/daily-2021.parquet": {
+      "bytes": 52417,
+      "sha256": "bed6a179f156da94de83de45e4a0ffbba5e1c9fd713b259d82ea9ea90fff1b53",
+      "rows": 299
+    },
+    "India/factor/daily-2022.parquet": {
+      "bytes": 732999,
+      "sha256": "47b910af07d4513fd844870fca8392ab2cf1fcb534835f70e78c201e941fd7b8",
+      "rows": 3224
+    },
+    "India/factor/daily-2023.parquet": {
+      "bytes": 1064197,
+      "sha256": "32cd633336cb4545dba746aa558555bd99dd4ca23394f880aaa7cb0b663ff09e",
+      "rows": 3198
+    },
+    "India/factor/daily-2024.parquet": {
+      "bytes": 1058371,
+      "sha256": "42837f9e81190379e6c3a6836a08eb5a3a300d65261194f9cc961695aeae3f58",
+      "rows": 3237
+    },
+    "India/factor/daily-2025.parquet": {
+      "bytes": 1163128,
+      "sha256": "3b3f336a667f147f41f5d509dfe5da8f717b7336becb23642affdc9b7fc3781e",
+      "rows": 3467
+    },
+    "India/factor/daily-2026.parquet": {
+      "bytes": 1423824,
+      "sha256": "9ab92ed87e6f0c9b845ad39c80aeb33a0eaf37edbf84f769c1421a354d41e0b0",
+      "rows": 4446
+    },
+    "India/factor/daily-2027.parquet": {
+      "bytes": 40062,
+      "sha256": "70e00b87fd71bb786584544531a666563e18f0bff5d3647b7b9bd0dfffccb09f",
+      "rows": 3
+    },
+    "India/sector/current.parquet": {
+      "bytes": 43535,
+      "sha256": "c12871bd25d8be6fec80187c10e4aea66cb9fa775d8fb4f51616c5eee14c6454",
+      "rows": 12
+    },
+    "India/sector/daily-2021.parquet": {
+      "bytes": 48675,
+      "sha256": "fd257a15ae194f471497f92adc252c9b35c54180bc3a95975b82adabc3e850ad",
+      "rows": 230
+    },
+    "India/sector/daily-2022.parquet": {
+      "bytes": 571809,
+      "sha256": "a4e435e2692f430c94dc02c5ff66faf0f76c4ceee8af9a7ed3020ecbdc97be2d",
+      "rows": 2473
+    },
+    "India/sector/daily-2023.parquet": {
+      "bytes": 831752,
+      "sha256": "52c4d62b2bd14ea6547a1bf37bfc3ad6515124a6b4dd4db909fe45ce3dc23e29",
+      "rows": 2450
+    },
+    "India/sector/daily-2024.parquet": {
+      "bytes": 846087,
+      "sha256": "cc0476fdfde9660d318d5ddb469f17df0a77c5da0bf17c23d8d25ff72f3b929c",
+      "rows": 2446
+    },
+    "India/sector/daily-2025.parquet": {
+      "bytes": 910738,
+      "sha256": "fc6b44c59692a6cafad7f20941eec646959007646f12804c94aaa895c803a4e5",
+      "rows": 2565
+    },
+    "India/sector/daily-2026.parquet": {
+      "bytes": 1013667,
+      "sha256": "eb71c50bfb961d3c451e37f5427b9da7410e5f4cd9aa0ea15fa5f0ef01b2a3b6",
+      "rows": 2936
+    },
+    "India/sector/daily-2027.parquet": {
+      "bytes": 42897,
+      "sha256": "7c8d3a4474f77ced3da4f72ef37acff3204d79057baea74b309051da2c2ad4ad",
+      "rows": 10
+    },
+    "USA/asset/current.parquet": {
+      "bytes": 62702,
+      "sha256": "f18c871af3e0f5916b1352d701254529982b94ad4c806439f32b0678afcb00f5",
+      "rows": 60
+    },
+    "USA/asset/daily-2021.parquet": {
+      "bytes": 100245,
+      "sha256": "f2570a3fde4c882318e12bfb342db81cb313d7226e7677118efcd7e299299613",
+      "rows": 1301
+    },
+    "USA/asset/daily-2022.parquet": {
+      "bytes": 3422834,
+      "sha256": "96ddc345494b1808698888b297cd794dbc8ce5c96dee3f9319e5b1cc878ba946",
+      "rows": 15060
+    },
+    "USA/asset/daily-2023.parquet": {
+      "bytes": 5154796,
+      "sha256": "93a34f3370449e28aa84ba0ec7e3e23514ed9cacc705b43109b36e0a25c8d2f6",
+      "rows": 15000
+    },
+    "USA/asset/daily-2024.parquet": {
+      "bytes": 5309655,
+      "sha256": "ea3defd8d9e40f43eb3372c1b97d569e73cc2362d9819a7eaa9e5cb438ac536c",
+      "rows": 15120
+    },
+    "USA/asset/daily-2025.parquet": {
+      "bytes": 5521931,
+      "sha256": "d284bcbb6ff3f9a56523b33bff89b5e27487ec2026f6f273938ce9dee667ab0d",
+      "rows": 15000
+    },
+    "USA/asset/daily-2026.parquet": {
+      "bytes": 5561991,
+      "sha256": "dd10a20fad6126a54cf88ac8924ee32e357897b56e5042951b1d04276772a21f",
+      "rows": 15060
+    },
+    "USA/factor/current.parquet": {
+      "bytes": 41470,
+      "sha256": "b437510e89f7f5a8d0cdcb60750dea485dc0f3f0b01b34673827d8072002c7f7",
+      "rows": 7
+    },
+    "USA/factor/daily-2021.parquet": {
+      "bytes": 45439,
+      "sha256": "f430c54d18efc801e625dfe0f71dc8d1ac0efe5345711ef78adab2c9431a813d",
+      "rows": 161
+    },
+    "USA/factor/daily-2022.parquet": {
+      "bytes": 435142,
+      "sha256": "e2e9d6bd4257072d526045679b2251ac563fd110bc376f624101b0e5faa3dcfb",
+      "rows": 1757
+    },
+    "USA/factor/daily-2023.parquet": {
+      "bytes": 625212,
+      "sha256": "def1097868dca5e0b42eb61efe7b279930069618ee21e1794341015ecf033adb",
+      "rows": 1750
+    },
+    "USA/factor/daily-2024.parquet": {
+      "bytes": 643235,
+      "sha256": "e4eee59273fe105b523073189634f49bdf647a2d483a6f0ea108cfe3b9cd76c9",
+      "rows": 1764
+    },
+    "USA/factor/daily-2025.parquet": {
+      "bytes": 669077,
+      "sha256": "ecaf10238d371ab8105dcba9c512a9e1fa842c2e4b4c108aaab49ada6fa40baa",
+      "rows": 1750
+    },
+    "USA/factor/daily-2026.parquet": {
+      "bytes": 673320,
+      "sha256": "39c717ed83671855822e29767a3ebb6d934d20df679ec2a6384a5d6593658a5e",
+      "rows": 1757
+    },
+    "USA/sector/current.parquet": {
+      "bytes": 43372,
+      "sha256": "205f6cbe158155cceaa1f4b5a1be99863ca0ebd140a43db2371a8ed11fc818c1",
+      "rows": 11
+    },
+    "USA/sector/daily-2021.parquet": {
+      "bytes": 50067,
+      "sha256": "7348c238b8f9a3cb2685f88d23e56cf59bd04ff73d6929faf77fdf46c76dd602",
+      "rows": 253
+    },
+    "USA/sector/daily-2022.parquet": {
+      "bytes": 663034,
+      "sha256": "aaa3266f347c9bce614336d5d83af9d98e0e4625b220ea53b50b153011fe4c42",
+      "rows": 2761
+    },
+    "USA/sector/daily-2023.parquet": {
+      "bytes": 972315,
+      "sha256": "ce732442bad0e849d7110ccb1debfb7bef00d00737843c35081c3dc051f74f65",
+      "rows": 2750
+    },
+    "USA/sector/daily-2024.parquet": {
+      "bytes": 1000284,
+      "sha256": "adadeff2b0bd39ac9e54e3b3e39648a9035f29b2be65b2faf4767ad59a45a8a4",
+      "rows": 2772
+    },
+    "USA/sector/daily-2025.parquet": {
+      "bytes": 1042030,
+      "sha256": "a32d271cac61db6119c48b6ee1d033c3b24511d144b826a2ab083b97816c99e7",
+      "rows": 2750
+    },
+    "USA/sector/daily-2026.parquet": {
+      "bytes": 1049313,
+      "sha256": "c3abae56bde81aa9f269c39c7b61a5424ef62776e19749d534bd861b545a0552",
+      "rows": 2761
+    },
+    "overview.parquet": {
+      "bytes": 110316,
+      "sha256": "09cd3b5f2cc3689b457aebfb1f5f52916b2505010a01989118594c27b4ff9c3a",
+      "rows": 201
+    },
+    "intelligence/validation.parquet": {
+      "bytes": 3415401,
+      "sha256": "b31da38658ef60539a7c465999fea100737978df0eedb8a8d51ed06cb612e3e3",
+      "rows": 178042
+    },
+    "holdings/india-membership.parquet": {
+      "bytes": 24083,
+      "sha256": "9a33420332f946a2101846561b9f4ce8c906ca37ced90464191c8c2da383b42f",
+      "rows": 1296
+    },
+    "holdings/india-prices-2025.parquet": {
+      "bytes": 138281,
+      "sha256": "1ceecacf818987b1214ced9226b5b1f0aa30169ddaa2a6d24ea22d1df78cb387",
+      "rows": 22935
+    },
+    "holdings/india-prices-2026.parquet": {
+      "bytes": 629089,
+      "sha256": "b0eb701a662a3fcc9cfee0d9734293984d7b34c45845b6ecff229ced03728470",
+      "rows": 123858
+    },
+    "holdings/usa-membership.parquet": {
+      "bytes": 127648,
+      "sha256": "40d21af39ff0c2f5470af7caf3570711ac62d07ec81c288d8961a7e1ce7ea380",
+      "rows": 7020
+    },
+    "holdings/global-membership.parquet": {
+      "bytes": 94674,
+      "sha256": "a776abfb74f23b83a1a45a021457bffa252baf31e4a708d8f7aec84e7b7a05c1",
+      "rows": 5508
+    },
+    "holdings/us-shared-prices-2024.parquet": {
+      "bytes": 329216,
+      "sha256": "1e3dadb471f5382d6daaca04eeaf5397c9406ca1b60b69e5571c464efc9ecbd7",
+      "rows": 58240
+    },
+    "holdings/us-shared-prices-2025.parquet": {
+      "bytes": 2872301,
+      "sha256": "e1ed8d27df1baade3ea0f19b431f4ea1a8b6a323745539811509bc04466e4f7e",
+      "rows": 679758
+    },
+    "holdings/us-shared-prices-2026.parquet": {
+      "bytes": 2839649,
+      "sha256": "b76cd4c84243314deed9317b97c4f5355819121e9b0bfe87fff15282b60d5d04",
+      "rows": 699210
+    },
+    "holdings/usa-price-coverage.parquet": {
+      "bytes": 52691,
+      "sha256": "480c0a2dce54e046b77cd37cecb222c1540fcbac486859bca6fdda4fcca989f3",
+      "rows": 2934
+    },
+    "flow/india-latest.parquet": {
+      "bytes": 260226,
+      "sha256": "2ed03f0916e3315b3edea0a3785ba930a67ae0169385690b6832839bff39d6f4",
+      "rows": 507
+    },
+    "flow/india-individual.parquet": {
+      "bytes": 133405,
+      "sha256": "16b179d623143dfdca5ad485dcfdc96d0a5611ec322f42176d74ac5944fb34d2",
+      "rows": 507
+    },
+    "flow/india-mapping.parquet": {
+      "bytes": 16804,
+      "sha256": "4894c08fb527fb26ba96450a3c10743251b38804d41ee18ef6f517b220db072b",
+      "rows": 2817
+    },
+    "flow/india-history.parquet": {
+      "bytes": 556310,
+      "sha256": "9d021c658b86422d7b964fa83882399b61c651477ce37b9c4688c621594a49fa",
+      "rows": 15235
+    },
+    "flow/india-company-2025.parquet": {
+      "bytes": 777389,
+      "sha256": "8620ae0b1a015579edb4765c22c67d4705c1e3e4da136f6798048416f40226d9",
+      "rows": 22935
+    },
+    "flow/india-company-2026.parquet": {
+      "bytes": 4256558,
+      "sha256": "6a5b674dcaf76aba00b8465fec45abbe6e02ed33cc73eb4f5a8a19fadbbf9e74",
+      "rows": 123858
+    },
+    "flow/usa-latest.parquet": {
+      "bytes": 1338039,
+      "sha256": "b51f8c1703dcf087f2cce6721ae3f0cb42c3aab630b6f30b5975927eef3e84c2",
+      "rows": 2921
+    },
+    "flow/usa-individual.parquet": {
+      "bytes": 679096,
+      "sha256": "a0da8cfadc5fba0c8a573021886d7f558d4784ae99c586fbcec03e5c2655a419",
+      "rows": 2921
+    },
+    "flow/usa-mapping.parquet": {
+      "bytes": 60359,
+      "sha256": "76f44d8417d19014f7e72411a6999367be5a42a1e3b304958c0c349cc825d550",
+      "rows": 12829
+    },
+    "flow/usa-history.parquet": {
+      "bytes": 604027,
+      "sha256": "ce4edec8e14ea5082803a8952f330055a85b953088893e2f36606804cfded724",
+      "rows": 16213
+    },
+    "flow/usa-company-2024.parquet": {
+      "bytes": 1792572,
+      "sha256": "6af821920dcbece8ddf09a4ff6bf96903a08fec99cfa2451f5634b76b39b9d8d",
+      "rows": 58240
+    },
+    "flow/usa-company-2025.parquet": {
+      "bytes": 16972047,
+      "sha256": "485bac86775708da9ed1e58254402ddbf4982a12ec729b0047049aa317d277f7",
+      "rows": 679758
+    },
+    "flow/usa-company-2026.parquet": {
+      "bytes": 17601910,
+      "sha256": "ed6efa55212a5cfb5d782fd30e72ac5be7d6d86383510c77e8c1326380b6b836",
+      "rows": 699210
+    },
+    "intelligence/relationship_nodes.parquet": {
+      "bytes": 121259,
+      "sha256": "ee1f3be84318075ab7e0cee188359ffcbaceaa9f13349fd2fe0470d183c9d62b",
+      "rows": 6335
+    },
+    "intelligence/relationship_edges.parquet": {
+      "bytes": 119994,
+      "sha256": "59607524386c2ca6f5c4e5ecc23cbe15a54d82662bff66f477cd1ec2d9f2d99c",
+      "rows": 27528
+    },
+    "intelligence/fact_membership.parquet": {
+      "bytes": 63386,
+      "sha256": "bc88aa1dba535c57c2911d7192c0621d9348d34de04a206da4ff89b3700cb590",
+      "rows": 7640
+    },
+    "intelligence/relationship_coverage.parquet": {
+      "bytes": 3558,
+      "sha256": "226b56d0378bffdc84c145ad3bd8d0ed3a1446c79e49cfcfedfbc49e240ecc64",
+      "rows": 3
+    },
+    "intelligence/kg_rotation.parquet": {
+      "bytes": 474780,
+      "sha256": "2f675103870f2c18fdd28fd4f38d7c5a6fcb83c938745846957e3b7eb2dcd08f",
+      "rows": 31675
+    },
+    "coverage/instruments.parquet": {
+      "bytes": 14381,
+      "sha256": "ac7c83563e0b99051928e0bffc7e5bc6253db9bed0319b1bd3df8fc1f833fe67",
+      "rows": 202
+    }
+  },
+  "coverage": [
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "ALUMINIUM",
+      "status": "NON_INR",
+      "asset_class": "INDUSTRIAL_METAL",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "BBETF0430.NS",
+      "status": "NOT_IN_DASHBOARD_REGISTRY",
+      "asset_class": "CORPORATE_BOND",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "BRENT",
+      "status": "NON_INR",
+      "asset_class": "ENERGY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "CNY_INR",
+      "status": "FX_NOT_ASSET",
+      "asset_class": "CURRENCY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "COPPER",
+      "status": "NON_INR",
+      "asset_class": "INDUSTRIAL_METAL",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "COTTON",
+      "status": "NON_INR",
+      "asset_class": "AGRICULTURE",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "EUR_INR",
+      "status": "FX_NOT_ASSET",
+      "asset_class": "CURRENCY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "GBP_INR",
+      "status": "FX_NOT_ASSET",
+      "asset_class": "CURRENCY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "GOLD",
+      "status": "NON_INR",
+      "asset_class": "PRECIOUS_METAL",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "GOLDADD.NS",
+      "status": "NOT_IN_DASHBOARD_REGISTRY",
+      "asset_class": "GOLD",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "JPY_INR",
+      "status": "FX_NOT_ASSET",
+      "asset_class": "CURRENCY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "LEAD_GLOBAL",
+      "status": "NON_INR",
+      "asset_class": "INDUSTRIAL_METAL",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "MYRINR",
+      "status": "FX_NOT_ASSET",
+      "asset_class": "CURRENCY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NATURAL_GAS",
+      "status": "NON_INR",
+      "asset_class": "ENERGY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NICKEL_GLOBAL",
+      "status": "NON_INR",
+      "asset_class": "INDUSTRIAL_METAL",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY100_LOW_VOLATILITY_30",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY100_QUALITY_30",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY200_ALPHA_30",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY200_MOMENTUM_30",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY200_QUALITY_30",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY200_VALUE_30",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY500_GROWTH_50",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY500_LOW_VOLATILITY_50",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY500_MOMENTUM_50",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY500_QUALITY_50",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY500_VALUE_50",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY50_EQUAL_WEIGHT",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY50_VALUE_20",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_ALPHA_INDEX",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_AUTO",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_BANK",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_DIVIDEND_OPPORTUNITIES_50",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_ENERGY",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_FINANCIAL_SERVICES",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_FMCG",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_INDIA_DEFENCE",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_INDIA_MANUFACTURING",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_INFRASTRUCTURE",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_IT",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_LOW_VOLATILITY_50",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_MEDIA",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_METAL",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_MIDCAP_100",
+      "status": "NOT_IN_DASHBOARD_REGISTRY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_MIDCAP_50",
+      "status": "NOT_IN_DASHBOARD_REGISTRY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_OIL_GAS",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_PHARMA",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_PSU_BANK",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_REALTY",
+      "status": "OTHER_ROTATION_CATEGORY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_SMALLCAP_100",
+      "status": "NOT_IN_DASHBOARD_REGISTRY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_SMALLCAP_50",
+      "status": "NOT_IN_DASHBOARD_REGISTRY",
+      "asset_class": "EQUITY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "PALM_OIL_FCPO",
+      "status": "NON_INR",
+      "asset_class": "AGRICULTURE",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "PALM_OIL_GLOBAL",
+      "status": "NON_INR",
+      "asset_class": "AGRICULTURE",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "RICE",
+      "status": "NON_INR",
+      "asset_class": "AGRICULTURE",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "SBISILVER.NS",
+      "status": "NOT_IN_DASHBOARD_REGISTRY",
+      "asset_class": "SILVER",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "SILVER",
+      "status": "NON_INR",
+      "asset_class": "PRECIOUS_METAL",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "SILVERADD.NS",
+      "status": "NOT_IN_DASHBOARD_REGISTRY",
+      "asset_class": "SILVER",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "SUGAR",
+      "status": "NON_INR",
+      "asset_class": "AGRICULTURE",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "USD_INR",
+      "status": "FX_NOT_ASSET",
+      "asset_class": "CURRENCY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "WHEAT",
+      "status": "NON_INR",
+      "asset_class": "AGRICULTURE",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "WTI",
+      "status": "NON_INR",
+      "asset_class": "ENERGY",
+      "observations": 0
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "ZINC_GLOBAL",
+      "status": "NON_INR",
+      "asset_class": "INDUSTRIAL_METAL",
+      "observations": 0
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "SPY",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "INDA",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWJ",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "MCHI",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWU",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWG",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWQ",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWL",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWC",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWA",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWY",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWZ",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWW",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EZA",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EIDO",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "THD",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "EWM",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "KSA",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "country",
+      "ticker": "UAE",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "VT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "GLD",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "DBC",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "REET",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "BNDW",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "SLV",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "URTH",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "VWO",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "IGF",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "PPLT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "PALL",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "EMB",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "EMLC",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "BTC-USD",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1856,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "ETH-USD",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1856,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "ACWI",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "VEA",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "IEMG",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "GHYG",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "asset",
+      "ticker": "BWX",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "IXN",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "IXG",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "IXJ",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "IXC",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "KXI",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "RXI",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "EXI",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "MXI",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "JXI",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "IXP",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "sector",
+      "ticker": "REET",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "factor",
+      "ticker": "IVLU",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "factor",
+      "ticker": "IMTM",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "factor",
+      "ticker": "IQLT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "factor",
+      "ticker": "ACWV",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "Global",
+      "category": "factor",
+      "ticker": "IDV",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "VTI",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1276,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "SPTM",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "IWV",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "ITOT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "MGC",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "OEF",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "SPY",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "IWB",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "RSP",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "IJH",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "MDY",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "IWR",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "IJR",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "IWM",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "IWC",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "QQQ",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "DIA",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "AGG",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "BND",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "GOVT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "SHY",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "IEF",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "TLT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "EDV",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "LQD",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "VCSH",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "VCIT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "VCLT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "HYG",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "TIP",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "VTIP",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "MUB",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "MBB",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "FLOT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "BKLN",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "PFF",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "DBC",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "GLD",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "SLV",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "PPLT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "PALL",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "CPER",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "USO",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "UNG",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "DBA",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "CORN",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "WEAT",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "SOYB",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "CANE",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "VNQ",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "IYR",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "REM",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "IFRA",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "AMLP",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "BIL",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "SGOV",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "BILS",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "UUP",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "USFR",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "asset",
+      "ticker": "JPST",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1275,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLC",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLY",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLP",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLE",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLF",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLV",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLI",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLB",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLRE",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLK",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "sector",
+      "ticker": "XLU",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "factor",
+      "ticker": "IVE",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "factor",
+      "ticker": "IVW",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "factor",
+      "ticker": "MTUM",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "factor",
+      "ticker": "QUAL",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "factor",
+      "ticker": "USMV",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "factor",
+      "ticker": "IWM",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "USA",
+      "category": "factor",
+      "ticker": "VYM",
+      "asset_class": "",
+      "return_basis": "USD adjusted price",
+      "observations": 1277,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY100_LOW_VOLATILITY_30",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 293,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY100_QUALITY_30",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1262,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY200_ALPHA_30",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1262,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY200_MOMENTUM_30",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 293,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY200_QUALITY_30",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 293,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY200_VALUE_30",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1262,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY500_GROWTH_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1262,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY500_LOW_VOLATILITY_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1262,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY500_MOMENTUM_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 293,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY500_QUALITY_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1262,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY500_VALUE_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1262,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY50_VALUE_20",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1262,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_100",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_200",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1257,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY_ALPHA_INDEX",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 293,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_AUTO",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1251,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_BANK",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1256,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY_DIVIDEND_OPPORTUNITIES_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1262,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_ENERGY",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1251,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_FINANCIAL_SERVICES",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1251,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_FMCG",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1251,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_IT",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1256,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY_LOW_VOLATILITY_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1262,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_MEDIA",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 293,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_METAL",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1251,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_MICROCAP_250",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_MIDCAP_100",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_MIDCAP_150",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_MIDCAP_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_NEXT_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_OIL_GAS",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 293,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_PHARMA",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1255,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_PSU_BANK",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1251,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "sector",
+      "ticker": "NIFTY_REALTY",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1251,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_SMALLCAP_100",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_SMALLCAP_250",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_SMALLCAP_50",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "benchmark",
+      "ticker": "NIFTY_TOTAL_MARKET",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "AAA_LONG",
+      "asset_class": "CORPORATE_BOND",
+      "return_basis": "INR total return index",
+      "observations": 6,
+      "status": "INSUFFICIENT_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2022-03-03"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "AAA_MEDIUM",
+      "asset_class": "CORPORATE_BOND",
+      "return_basis": "INR total return index",
+      "observations": 6,
+      "status": "INSUFFICIENT_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2022-03-03"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "AAA_SHORT",
+      "asset_class": "CORPORATE_BOND",
+      "return_basis": "INR total return index",
+      "observations": 6,
+      "status": "INSUFFICIENT_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2022-03-03"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "AA_CORPORATE",
+      "asset_class": "CORPORATE_BOND",
+      "return_basis": "INR total return index",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "BANKING_PSU_DEBT",
+      "asset_class": "CORPORATE_BOND",
+      "return_basis": "INR total return index",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "CORPORATE_B1",
+      "asset_class": "CORPORATE_BOND",
+      "return_basis": "INR total return index",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "CORPORATE_B2",
+      "asset_class": "CORPORATE_BOND",
+      "return_basis": "INR total return index",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "EBBETF0430.NS",
+      "asset_class": "CORPORATE_BOND",
+      "return_basis": "INR adjusted ETF price",
+      "observations": 1255,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "GOLDBEES.NS",
+      "asset_class": "GOLD",
+      "return_basis": "INR adjusted ETF price",
+      "observations": 1256,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "GSEC_10Y",
+      "asset_class": "GOVERNMENT_BOND",
+      "return_basis": "INR total return index",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "GSEC_LONG",
+      "asset_class": "GOVERNMENT_BOND",
+      "return_basis": "INR total return index",
+      "observations": 6,
+      "status": "INSUFFICIENT_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2022-03-03"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "GSEC_MEDIUM",
+      "asset_class": "GOVERNMENT_BOND",
+      "return_basis": "INR total return index",
+      "observations": 6,
+      "status": "INSUFFICIENT_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2022-03-03"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "GSEC_SHORT",
+      "asset_class": "GOVERNMENT_BOND",
+      "return_basis": "INR total return index",
+      "observations": 6,
+      "status": "INSUFFICIENT_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2022-03-03"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "LEAD_MCX",
+      "asset_class": "INDUSTRIAL_METAL",
+      "return_basis": "INR spot price",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "LIQUIDBEES.NS",
+      "asset_class": "CASH",
+      "return_basis": "INR adjusted ETF price",
+      "observations": 1256,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "LIQUID_INDEX",
+      "asset_class": "MONEY_MARKET",
+      "return_basis": "INR total return index",
+      "observations": 6,
+      "status": "INSUFFICIENT_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2022-03-03"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "LTGILTBEES.NS",
+      "asset_class": "GOVERNMENT_BOND",
+      "return_basis": "INR adjusted ETF price",
+      "observations": 1236,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NICKEL_MCX",
+      "asset_class": "INDUSTRIAL_METAL",
+      "return_basis": "INR spot price",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_100",
+      "asset_class": "EQUITY",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_200",
+      "asset_class": "EQUITY",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_50",
+      "asset_class": "EQUITY",
+      "return_basis": "INR price index",
+      "observations": 1257,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_500",
+      "asset_class": "EQUITY",
+      "return_basis": "INR price index",
+      "observations": 1251,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_MICROCAP_250",
+      "asset_class": "EQUITY",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_MIDCAP_150",
+      "asset_class": "EQUITY",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_NEXT_50",
+      "asset_class": "EQUITY",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_REITS_INVITS",
+      "asset_class": "REAL_ASSET",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_SMALLCAP_250",
+      "asset_class": "EQUITY",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "NIFTY_TOTAL_MARKET",
+      "asset_class": "EQUITY",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "OVERNIGHT_INDEX",
+      "asset_class": "MONEY_MARKET",
+      "return_basis": "INR total return index",
+      "observations": 1255,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2026-12-31"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "SDL_10Y",
+      "asset_class": "GOVERNMENT_BOND",
+      "return_basis": "INR total return index",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "SDL_3Y",
+      "asset_class": "GOVERNMENT_BOND",
+      "return_basis": "INR total return index",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "SDL_5Y",
+      "asset_class": "GOVERNMENT_BOND",
+      "return_basis": "INR total return index",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "SILVERBEES.NS",
+      "asset_class": "SILVER",
+      "return_basis": "INR adjusted ETF price",
+      "observations": 1210,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "TBILL_182D",
+      "asset_class": "MONEY_MARKET",
+      "return_basis": "INR total return index",
+      "observations": 6,
+      "status": "INSUFFICIENT_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2022-03-03"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "TBILL_364D",
+      "asset_class": "MONEY_MARKET",
+      "return_basis": "INR total return index",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "TBILL_91D",
+      "asset_class": "MONEY_MARKET",
+      "return_basis": "INR total return index",
+      "observations": 6,
+      "status": "INSUFFICIENT_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": "2022-03-03"
+    },
+    {
+      "scope": "India",
+      "category": "asset",
+      "ticker": "ZINC_MCX",
+      "asset_class": "INDUSTRIAL_METAL",
+      "return_basis": "INR spot price",
+      "observations": 0,
+      "status": "NO_PRICE_HISTORY",
+      "horizons": {
+        "tactical": "INSUFFICIENT_HISTORY",
+        "intermediate": "INSUFFICIENT_HISTORY",
+        "strategic": "INSUFFICIENT_HISTORY"
+      },
+      "last_date": null
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY_100",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY_MIDCAP_150",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "India",
+      "category": "factor",
+      "ticker": "NIFTY_SMALLCAP_250",
+      "asset_class": "",
+      "return_basis": "INR price index",
+      "observations": 1263,
+      "status": "AVAILABLE",
+      "horizons": {
+        "tactical": "AVAILABLE",
+        "intermediate": "AVAILABLE",
+        "strategic": "AVAILABLE"
+      },
+      "last_date": "2027-01-01"
+    },
+    {
+      "scope": "Global",
+      "category": "factor",
+      "ticker": "ISZE",
+      "observations": 0,
+      "status": "DISABLED"
+    }
+  ],
+  "independent_prices": true,
+  "instrument_audit": "coverage/instruments.parquet",
+  "storage": {
+    "total_bytes": 134552793,
+    "limit_bytes": 524288000,
+    "file_limit_bytes": 94371840
+  },
+  "intelligence": [
+    "validation",
+    "relationship_nodes",
+    "relationship_edges",
+    "fact_membership",
+    "relationship_coverage",
+    "kg_rotation"
+  ]
+}
